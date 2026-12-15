@@ -1,0 +1,124 @@
+/* Portfolio content — data only, no presentation.
+   Photography: Shoaib's own captures in public/photography/.
+   Add a photo by dropping the file there and adding one PHOTOS entry;
+   moods drive the gallery filters (Golden hour / Monochrome / Street / Flora). */
+
+export const BASE = '/shoaib-portfolio';
+export const EMAIL = 'shoaibullakhan15@gmail.com';
+export const GH = 'https://github.com/shoaibkhan188626';
+export const LI = 'https://www.linkedin.com/in/shoaib-ulla-khan-80302033a';
+
+export const PROJECTS = [
+  { id:'wallsync', no:'№ 01 — Current build', cat:'Mobile · Product', title:'Wall', em:'Sync', sub:'React Native wallpaper app + backend · Personal product',
+    desc:'A wallpaper experience built end-to-end — a polished React Native app backed by its own API service, with curated discovery, favourites and scheduled rotation. My playground for craft: performance, detail, and shipping like a founder.',
+    tags:['React Native','Node.js','Express.js','REST APIs'], cls:'v-wallsync', glyph:'W', phone:true, link:GH+'/WallSync',
+    cs:{ problem:'Wallpaper apps are either ad-riddled galleries of stolen images or beautiful shells with no engineering underneath. I wanted a product that treats curation, licensing and performance as first-class citizens.',
+      build:'A React Native Android app with masonry discovery, photographer profiles, favourites, collections, a customisation studio and scheduled rotation — backed by my own Node.js/Express API aggregating seven licence-clean image providers.',
+      arch:'The backend normalises every provider behind one adapter factory, fails closed on licensing, gates quality (portrait, minimum resolution, blocked keywords), extracts real dominant colours, and caches with honest partial-result semantics under a hard deadline. The app keeps favourites, history and an offline vault locally, rotating wallpapers via WorkManager.',
+      decisions:'No Redux — Context for client state, disciplined local state for UI. Curated quality gate over "restriction-free" volume. Three external code reviews (Claude, ChatGPT, Grok) processed claim-by-claim; every valid finding shipped. Founder approval before every merge — even when the founder is me.',
+      results:'288 automated tests green across app and backend. Seven providers, sub-second cached feeds, and a product I use on my own phone every day.' } },
+  { id:'simplechime', no:'№ 02', cat:'Healthcare', title:'Simple', em:'Chime', sub:'Falkondata · Healthcare CRM & appointment platform',
+    desc:'Full-stack work on a healthcare CRM and appointment platform — where reliability isn\'t a feature, it\'s the product. Built and refined the interfaces and APIs clinics rely on daily.',
+    tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-health', glyph:'✚',
+    cs:{ problem:'Clinics run on appointments, reminders and records that cannot silently fail. A missed slot is a patient turned away.',
+      build:'Full-stack features across React interfaces and Node.js APIs for a healthcare CRM and appointment platform at Falkon Data Solutions, plus Playwright QA automation to guard the flows that matter.',
+      arch:'REST APIs over MongoDB with careful validation at the edges; interfaces designed for front-desk speed — few clicks, clear states, no ambiguity about what is booked.',
+      decisions:'Reliability over novelty: predictable data flow, tested critical paths, and honest error states instead of silent failures.',
+      results:'Production healthcare software shipped in a domain where uptime and accuracy are non-negotiable — and the seed of my own healthcare ecosystem work.' } },
+  { id:'shahen', no:'№ 03', cat:'Mobility', title:'Shahen', em:'apps', sub:'Intware Technology · Rider + Captain/driver apps',
+    desc:'Two-sided mobility, built for both ends of the trip: the Shahen user app and the Captain driver app in React Native, powered by Node.js services handling real daily demand.',
+    tags:['React Native','Redux','Node.js','Express.js','JWT / OAuth'], cls:'v-mobility', glyph:'➤',
+    cs:{ problem:'A ride platform lives or dies on both sides of the trip — riders need certainty, drivers need clarity, and the backend needs to keep up with real daily demand.',
+      build:'React Native rider and Captain/driver apps plus the MERN services behind them, across two years at Intware Technology.',
+      arch:'Redux for predictable cross-screen state, JWT/OAuth-secured APIs, Node.js/Express services with MongoDB, optimised until API response times dropped by up to 50%.',
+      decisions:'Optimise the hot paths first, measure before and after, and never let a pretty screen hide a slow request.',
+      results:'Platforms scaled from 10,000 to 20,000 users, 10,000+ daily API requests, 99.9% uptime maintained.' } },
+  { id:'evershop', no:'№ 04', cat:'E-commerce', title:'Ever', em:'Shop', sub:'Tekisky Pvt. Ltd. · E-commerce storefront',
+    desc:'Where it began — a complete e-commerce front end, obsessing over the details shoppers feel: speed, clarity, and a checkout flow that never gets in the way.',
+    tags:['React','JavaScript','Tailwind CSS','Bootstrap'], cls:'v-shop', glyph:'✦',
+    cs:{ problem:'Shoppers abandon slow, confusing storefronts in seconds. The front end is the business.',
+      build:'A complete e-commerce front end at Tekisky — catalogue, product and checkout experiences in React.',
+      arch:'Component-driven React with Tailwind CSS and Bootstrap, tuned for fast first paint and clear hierarchy.',
+      decisions:'Every pixel earns its place: speed, clarity, and a checkout that never gets in the way.',
+      results:'The foundation of four years of front-end craft — and proof that great interfaces are equal parts engineering and empathy.' } },
+  { id:'hitradio', no:'№ 05', cat:'Media · Streaming', title:'Hit', em:'Radio', sub:'Live streaming platform + CMS',
+    desc:'A live radio streaming experience with a content management system behind it — letting a station publish, schedule and broadcast without touching code.',
+    tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-radio', glyph:'♪',
+    cs:{ problem:'A radio station should publish and broadcast on its own schedule — not wait on a developer for every change.',
+      build:'A live streaming front end with a CMS behind it for publishing, scheduling and broadcast management.',
+      arch:'React client over Node.js/MongoDB REST APIs, with content modelled so non-technical staff can run the station.',
+      decisions:'Design the CMS for the people who use it daily, not for the people who built it.',
+      results:'A station that publishes, schedules and broadcasts without touching code.' } },
+];
+
+export const METRICS = [
+  { v:20000, fmt:'comma', label:'Users on platforms I scaled — grown from 10,000' },
+  { v:10000, suffix:'+', fmt:'comma', label:'Daily API requests handled in production' },
+  { v:99.9, suffix:'%', dec:1, label:'Uptime maintained across live services' },
+  { v:50, prefix:'−', suffix:'%', label:'API response times, cut through optimisation' },
+  { v:95, suffix:'%', label:'Jest test coverage — 30% fewer production bugs' },
+  { v:40, prefix:'−', suffix:'%', label:'Release cycle time via CI/CD automation' },
+];
+
+export const REPOS = [
+  { name:'wallsync_backend', desc:'The API service behind WallSync — providers, curation and scheduled rotation.', lang:'JavaScript', when:'15 Dec 2026' },
+  { name:'WallSync', desc:'React Native wallpaper app — masonry discovery, favourites, photographer profiles.', lang:'JavaScript', when:'15 Dec 2026' },
+  { name:'appt_sys', desc:'Appointment-system build, drawing on the healthcare platform work.', lang:'', when:'12 Nov 2026' },
+  { name:'islandsFly', desc:'IslandsFly — a Maldives travel project.', lang:'HTML', when:'1 Jul 2026' },
+  { name:'ecome_microservice_BE', desc:'White-label multi-vendor e-commerce backend, split into microservices.', lang:'JavaScript', when:'20 Feb 2026' },
+  { name:'ecom-backend', desc:'E-commerce backend services — catalogue, orders and APIs.', lang:'JavaScript', when:'22 Jan 2026' },
+];
+
+export const SECTIONS = [['top','Top'],['impact','Impact'],['work','Work'],['github','GitHub'],['experience','Experience'],['craft','Craft'],['about','About'],['photography','Photography'],['contact','Contact']];
+
+/* Photography — Shoaib's own captures.
+   Drop his photos into public/photography/ and add one entry per photo:
+     { src:'photography/01.jpg', title:'...', caption:'...', meta:'Shot on ...' }
+   src is relative to BASE; title/caption/meta are optional. The gallery and
+   lightbox render automatically once entries exist. Until then the section
+   shows an honest "frames being selected" placeholder — never stock. */
+export const PHOTOS = [
+  { src:'photography/01.jpg', title:'River at First Light', caption:'Dawn breaking over the river, birds crossing a sky still deciding its colours.', meta:'Golden hour · Riverbank' , moods:['Golden hour'] },
+  { src:'photography/02.jpg', title:'Green Hills, Open Sky', caption:'Clouds drifting over green hills — the kind of light that makes you stop walking.', meta:'Golden hour · Hills' , moods:['Golden hour'] },
+  { src:'photography/03.jpg', title:'The Bridge at Dusk', caption:'A long bridge silhouetted against a burning sunset, mirrored in still water.', meta:'Sunset · River' , moods:['Golden hour'] },
+  { src:'photography/04.jpg', title:'Chimney & a Passing Bird', caption:'An orange evening sky, a lone chimney, and one bird crossing the frame.', meta:'Sunset · Silhouette' , moods:['Golden hour'] },
+  { src:'photography/05.jpg', title:'Mist & Yellow Blooms', caption:'Yellow flowers glowing through cold mist in a quiet forest.', meta:'Mist · Forest' , moods:['Flora'] },
+  { src:'photography/06.jpg', title:'Red Blooms in the Fog', caption:'Red flowers holding their colour against a wall of fog and green.', meta:'Mist · Forest' , moods:['Flora'] },
+  { src:'photography/07.jpg', title:'Rain, a Bicycle, Two Boys', caption:'Monsoon street life in black and white — childhood, unbothered by the rain.', meta:'Monochrome · Street' , moods:['Monochrome','Street'] },
+  { src:'photography/08.jpg', title:'Broken, Still Golden', caption:'A storm-split tree catching the last gold of the day.', meta:'Golden hour · Detail' , moods:['Golden hour'] },
+  { src:'photography/09.jpg', title:'Bougainvillea', caption:'Magenta bougainvillea against deep green and a clear sky.', meta:'Daylight · Flora' , moods:['Flora'] },
+  { src:'photography/10.jpg', title:'Canopy', caption:'Looking up through a tree canopy, leaves lit from behind.', meta:'Daylight · Canopy' , moods:['Flora'] },
+  { src:'photography/11.jpg', title:'Treetops in Golden Cloud', caption:'Evening light catching the treetops beneath a sky full of golden clouds.', meta:'Golden hour · Sky' , moods:['Golden hour'] },
+  { src:'photography/12.jpg', title:'Bare Branches, Blue Sky', caption:'A leafless tree drawn in fine lines against an unbroken blue sky.', meta:'Daylight · Minimal' , moods:['Flora'] },
+  { src:'photography/13.jpg', title:'Bougainvillea & the Cracked Wall', caption:'Magenta blooms and long shadows against a sun-warmed, cracked wall.', meta:'Golden hour · Flora' , moods:['Golden hour','Flora'] },
+  { src:'photography/14.jpg', title:'Up the Trunk', caption:'Looking straight up a tree trunk into a canopy scattered with sky.', meta:'Daylight · Canopy' , moods:['Flora'] },
+  { src:'photography/15.jpg', title:'Gulmohar in Bloom', caption:'Orange gulmohar flowers blazing against a clear blue sky.', meta:'Daylight · Flora' , moods:['Flora'] },
+  { src:'photography/16.jpg', title:'Green Buds & Bokeh', caption:'Fresh green buds in soft focus, the forest dissolving into bokeh behind.', meta:'Daylight · Detail' , moods:['Flora'] },
+  { src:'photography/17.jpg', title:'The Valley River', caption:'A turquoise river winding through a Himalayan valley village.', meta:'Landscape · Mountains' , moods:[] },
+  { src:'photography/18.jpg', title:'White Blossom, Deep Blue', caption:'A single stem of white blossom reaching into a deep blue evening sky.', meta:'Dusk · Flora' , moods:['Golden hour','Flora'] },
+  { src:'photography/19.jpg', title:'Blossom & a Passing Flock', caption:'White blossom in the foreground, a flock of birds crossing the evening sky.', meta:'Dusk · Birds' , moods:['Golden hour','Flora'] },
+  { src:'photography/20.jpg', title:'White Oleander in the Dark', caption:'White oleander blooms and buds emerging from near-black shadow.', meta:'Low light · Flora' , moods:['Flora'] },
+  { src:'photography/21.jpg', title:'Through the Arch', caption:'Charminar framed through its own arch — stone, shadow and symmetry in black and white.', meta:'Monochrome · Architecture' , moods:['Monochrome','Street'] },
+  { src:'photography/22.jpg', title:'Golden Eyes', caption:'A cat resting its chin on warm stone, golden eyes holding the camera.', meta:'Portrait · Cat' , moods:['Street'] },
+  { src:'photography/23.jpg', title:'Cat in the Ferns', caption:'Perched on a branch deep in green ferns, caught mid-yawn.', meta:'Daylight · Cat' , moods:[] },
+  { src:'photography/24.jpg', title:'Charminar & the Crowd', caption:'The old city moving beneath Charminar, rendered in monochrome.', meta:'Monochrome · Street' , moods:['Monochrome','Street'] },
+  { src:'photography/25.jpg', title:'Sleeping in the Light', caption:'A cat asleep by the window, whiskers lit by a blade of sunlight.', meta:'Monochrome · Cat' , moods:['Monochrome'] },
+  { src:'photography/26.jpg', title:'Palm Against the Blue', caption:'A lone coconut palm reaching into an unbroken blue sky.', meta:'Daylight · Minimal' , moods:['Flora'] },
+  { src:'photography/27.jpg', title:'Platform Rush', caption:'A crowded railway platform in black and white — journeys beginning, ending, waiting.', meta:'Monochrome · Street' , moods:['Monochrome','Street'] },
+  { src:'photography/28.jpg', title:'That Smile', caption:'A boy folded into himself, grinning straight into the lens.', meta:'Monochrome · Portrait' , moods:['Monochrome','Street'] },
+  { src:'photography/29.jpg', title:'Bus Stand, Midday', caption:'Travellers crossing the bus stand under hard midday light and long shadows.', meta:'Monochrome · Street' , moods:['Monochrome','Street'] },
+  { src:'photography/30.jpg', title:'Half Asleep', caption:'A tabby resting its chin on stone, one eye barely open for the camera.', meta:'Portrait · Cat' , moods:['Street'] },
+  { src:'photography/31.jpg', title:'Evening Over the Ground', caption:'Golden clouds streaking over an empty ground as the day lets go.', meta:'Sunset · Sky' , moods:['Golden hour'] },
+  { src:'photography/32.jpg', title:'Sunlit Slumber', caption:'A cat asleep on the windowsill, sunlight striping its fur.', meta:'Daylight · Cat' , moods:[] },
+  { src:'photography/33.jpg', title:'Stone Steps, Small Feast', caption:'A street cat eating on worn stone steps, the city passing above.', meta:'Monochrome · Cat' , moods:['Monochrome','Street'] },
+  { src:'photography/34.jpg', title:'Guarding the Steps', caption:'Standing over its meal on the steps, tail curled, entirely unbothered.', meta:'Monochrome · Cat' , moods:['Monochrome','Street'] },
+  { src:'photography/35.jpg', title:'Charminar, Once More', caption:'The crowd flowing toward Charminar under a bright, cloud-scattered sky.', meta:'Monochrome · Street' , moods:['Monochrome','Street'] },
+  { src:'photography/36.jpg', title:'The Market Below', caption:'The old city from above — a river of people pouring through the great arch and its bazaars.', meta:'Monochrome · Aerial' , moods:['Monochrome','Street'] },
+  { src:'photography/37.jpg', title:'Domes Over the Bazaar', caption:'Onion domes and old facades watching over a market street that never sits still.', meta:'Monochrome · Architecture' , moods:['Monochrome','Street'] },
+  { src:'photography/38.jpg', title:'The Red Wall Road', caption:'A wet road between a red wall and still water, vanishing into fog.', meta:'Fog · Minimal' , moods:['Street'] },
+  { src:'photography/39.jpg', title:'Her Doll, the Dark', caption:'A little girl looking up from the shadows, her doll held tight over one shoulder.', meta:'Monochrome · Portrait' , moods:['Monochrome','Street'] },
+  { src:'photography/40.jpg', title:'Green Behind the Fence', caption:'Trees glowing green behind a wire fence under a hard blue sky.', meta:'Daylight · Detail' , moods:['Flora'] },
+  { src:'photography/41.jpg', title:'Moon Through Branches', caption:'The moon burning through thin cloud, framed by night branches.', meta:'Night · Sky' , moods:[] },
+  { src:'photography/42.jpg', title:'Minaret in Grey', caption:'A white minaret with a golden crown standing quiet against a grey sky.', meta:'Overcast · Architecture' , moods:['Street'] },
+];
+
