@@ -1,0 +1,42 @@
+name: Extract portfolio bundle
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract-portfolio.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle to repo root
+        run: |
+          set -e
+          ls -lh portfolio-deploy.zip
+          unzip -l portfolio-deploy.zip | head -n 200
+          rm -rf /tmp/bundle
+          mkdir -p /tmp/bundle
+          unzip -o portfolio-deploy.zip -d /tmp/bundle
+          if [ -f /tmp/bundle/index.html ]; then
+            SRC=/tmp/bundle
+          else
+            FOUND=$(find /tmp/bundle -maxdepth 3 -name index.html | head -n 1)
+            if [ -z "$FOUND" ]; then echo "index.html not found in bundle"; find /tmp/bundle -maxdepth 3 | head -n 200; exit 1; fi
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "Bundle root: $SRC"
+          ls -la "$SRC"
+          cp -a "$SRC"/. .
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Deploy portfolio bundle with photography gallery"
+            git push
+          fi
