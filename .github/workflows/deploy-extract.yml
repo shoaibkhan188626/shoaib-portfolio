@@ -1,0 +1,37 @@
+name: Deploy portfolio bundle
+on:
+  push:
+    paths:
+      - portfolio-deploy.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle to root
+        run: |
+          set -e
+          test -f portfolio-deploy.zip
+          rm -rf /tmp/bundle && mkdir -p /tmp/bundle
+          unzip -o portfolio-deploy.zip -d /tmp/bundle
+          if [ -f /tmp/bundle/index.html ]; then src=/tmp/bundle; else src=$(dirname "$(find /tmp/bundle -maxdepth 3 -name index.html | head -n 1)"); fi
+          echo "Bundle source: $src"
+          ls -la "$src"
+          cp -a "$src"/. .
+          for f in _next/static/css/*.css; do [ -e "$f" ] || continue; base=$(basename "$f"); if ! grep -R -q "$base" index.html 404.html _next/static/chunks 2>/dev/null; then echo "Removing stale CSS $f"; rm -f "$f"; fi; done
+          rm -f portfolio-deploy.zip .github/workflows/deploy-extract.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          ls -la
+          ls -la _next/static/css || true
+          grep -o '_next/static/css/[^" ]*\.css' index.html | sort -u || true
+      - name: Commit deployed files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy fixed Next.js portfolio to GitHub Pages"
+          git push
