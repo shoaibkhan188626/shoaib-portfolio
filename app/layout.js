@@ -1,5 +1,7 @@
 import './globals.css';
 
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+
 export const metadata = {
   title: 'Shoaib Ullah Khan — Full Stack MERN Developer',
   description: 'Full Stack MERN Developer crafting delightful interfaces. React, React Native, Node.js — 20,000 users, 99.9% uptime. Open to remote worldwide, immediate joiner.',
