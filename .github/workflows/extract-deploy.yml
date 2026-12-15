@@ -1,0 +1,17 @@
+name: Extract deploy bundle
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip bundle
+        run: rm -rf /tmp/extract && mkdir -p /tmp/extract && unzip -q portfolio-deploy.zip -d /tmp/extract && find /tmp/extract -maxdepth 2 -print | sort
+      - name: Locate site root
+        run: SRC=/tmp/extract; if [ ! -f "$SRC/index.html" ]; then COUNT=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' '); FILES=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type f | wc -l | tr -d ' '); if [ "$COUNT" -eq 1 ] && [ "$FILES" -eq 0 ]; then SRC=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d); fi; fi; test -f "$SRC/index.html"; test -d "$SRC/_next"; echo "SRC=$SRC" >> "$GITHUB_ENV"
+      - name: Copy site to repository root
+        run: cp -a "$SRC"/. . && touch .nojekyll && rm -f portfolio-deploy.zip .github/workflows/extract-deploy.yml && ls -la
+      - name: Commit extracted site
+        run: git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add -A && git status --short && git commit -m "Deploy Next.js portfolio to GitHub Pages" && git push
