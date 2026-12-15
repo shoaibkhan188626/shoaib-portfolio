@@ -1,25 +1,21 @@
 # Shoaib Ullah Khan — Portfolio
 
-Full Stack MERN Developer (4 yrs) · React, React Native, Node.js, Express, MongoDB
+State-of-the-art portfolio built with **Next.js (static export)**, React, Framer Motion,
+GSAP ScrollTrigger, Lenis smooth scroll and a Three.js particle hero.
 
-Open to remote roles worldwide and relocation. Immediate joiner.
+Features: cinematic preloader, light/dark theme switcher, custom cursor, magnetic buttons,
+3D tilt cards, animated skill constellation, case-study modals, GitHub activity snapshot,
+résumé download, live IST availability clock, scroll progress + section dots,
+Ctrl+K command palette, terminal easter egg (type `shoaib`), WallSync phone demo,
+prefilled-email contact form. Fully responsive, reduced-motion aware.
 
-## Live
+Live: https://shoaibkhan188626.github.io/shoaib-portfolio/
 
-GitHub Pages: https://shoaibkhan188626.github.io/shoaib-portfolio/
-
-## About this site
-
-Single-file static portfolio (`index.html`) — no build step, no backend.
-Features: light/dark theme switcher, custom cursor, cinematic preloader,
-3D tilt project cards, magnetic buttons, animated skill constellation,
-live WallSync phone demo, Ctrl+K command palette, terminal easter egg
-(type `shoaib`), project case-study modals, GitHub activity,
-downloadable resume, and a contact form that opens a prefilled email.
-Fully responsive; respects reduced-motion and touch devices.
-
-## Contact
-
-- GitHub: https://github.com/shoaibkhan188626
-- LinkedIn: https://linkedin.com/in/shoaib-ulla-khan-80302033a
-- Email: shoaibullakhan15@gmail.com
+## Develop
+```bash
+npm install
+npm run dev
+npm run build   # static export to out/ (basePath /shoaib-portfolio)
+```
+The repository root contains the exported site (index.html + _next/) so GitHub Pages
+serves it directly from `main`, alongside the full Next.js source in `app/`.
