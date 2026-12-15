@@ -71,7 +71,26 @@ const REPOS = [
   { name:'ecom-backend', desc:'E-commerce backend services — catalogue, orders and APIs.', lang:'JavaScript', when:'22 Jan 2026' },
 ];
 
-const SECTIONS = [['top','Top'],['impact','Impact'],['work','Work'],['github','GitHub'],['experience','Experience'],['craft','Craft'],['about','About'],['contact','Contact']];
+const SECTIONS = [['top','Top'],['impact','Impact'],['work','Work'],['github','GitHub'],['experience','Experience'],['craft','Craft'],['about','About'],['photography','Photography'],['contact','Contact']];
+
+/* Photography — Shoaib's own captures.
+   Drop his photos into public/photography/ and add one entry per photo:
+     { src:'photography/01.jpg', title:'...', caption:'...', meta:'Shot on ...' }
+   src is relative to BASE; title/caption/meta are optional. The gallery and
+   lightbox render automatically once entries exist. Until then the section
+   shows an honest "frames being selected" placeholder — never stock. */
+const PHOTOS = [
+  { src:'photography/01.jpg', title:'River at First Light', caption:'Dawn breaking over the river, birds crossing a sky still deciding its colours.', meta:'Golden hour · Riverbank' },
+  { src:'photography/02.jpg', title:'Green Hills, Open Sky', caption:'Clouds drifting over green hills — the kind of light that makes you stop walking.', meta:'Golden hour · Hills' },
+  { src:'photography/03.jpg', title:'The Bridge at Dusk', caption:'A long bridge silhouetted against a burning sunset, mirrored in still water.', meta:'Sunset · River' },
+  { src:'photography/04.jpg', title:'Chimney & a Passing Bird', caption:'An orange evening sky, a lone chimney, and one bird crossing the frame.', meta:'Sunset · Silhouette' },
+  { src:'photography/05.jpg', title:'Mist & Yellow Blooms', caption:'Yellow flowers glowing through cold mist in a quiet forest.', meta:'Mist · Forest' },
+  { src:'photography/06.jpg', title:'Red Blooms in the Fog', caption:'Red flowers holding their colour against a wall of fog and green.', meta:'Mist · Forest' },
+  { src:'photography/07.jpg', title:'Rain, a Bicycle, Two Boys', caption:'Monsoon street life in black and white — childhood, unbothered by the rain.', meta:'Monochrome · Street' },
+  { src:'photography/08.jpg', title:'Broken, Still Golden', caption:'A storm-split tree catching the last gold of the day.', meta:'Golden hour · Detail' },
+  { src:'photography/09.jpg', title:'Bougainvillea', caption:'Magenta bougainvillea against deep green and a clear sky.', meta:'Daylight · Flora' },
+  { src:'photography/10.jpg', title:'Canopy', caption:'Looking up through a tree canopy, leaves lit from behind.', meta:'Daylight · Canopy' },
+];
 const WALLS = [
   { name:'Aurora', css:'linear-gradient(160deg,#042f2e,#0f766e 45%,#a3e635 130%)' },
   { name:'Dusk', css:'linear-gradient(160deg,#1e1b4b,#7c3aed 55%,#f472b6 130%)' },
@@ -165,6 +184,7 @@ export default function Page() {
   const [loading, setLoading] = useState(true);
   const [theme, setTheme] = useState('dark');
   const [modal, setModal] = useState(null);
+  const [photo, setPhoto] = useState(null);
   const [palette, setPalette] = useState(false);
   const [terminal, setTerminal] = useState(false);
   const [active, setActive] = useState('top');
@@ -213,7 +233,7 @@ export default function Page() {
     let typed = '';
     const onKey = e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette(p => !p); return; }
-      if (e.key === 'Escape') { setPalette(false); setModal(null); setTerminal(false); return; }
+      if (e.key === 'Escape') { setPalette(false); setModal(null); setTerminal(false); setPhoto(null); return; }
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       typed = (typed + e.key.toLowerCase()).slice(-6);
@@ -401,8 +421,24 @@ export default function Page() {
         <b>Bachelor of Computer Applications</b><span>Sabarmati University</span></div>
     </div></section>
 
+
+    <section id="photography"><div className="wrap">
+      <p className="eyebrow reveal">07 · Photography</p>
+      <h2 className="title reveal">Through<br/>my <em>lens</em></h2>
+      <p className="lede reveal">Photography is my other craft — the same obsession with light, composition and detail that shapes my interfaces, pointed at the real world. I shoot, I edit in Lightroom, and I chase the frames most people walk past. These are my own captures; click any frame to see it full-screen.</p>
+      {PHOTOS.length ? <div className="gallery">
+        {PHOTOS.map((ph,i) => <button key={ph.src} className={'frame reveal f'+(i%6)} onClick={()=>setPhoto(i)} aria-label={'Open photo: '+(ph.title||('Frame '+(i+1)))}>
+          <img src={BASE+'/'+ph.src} alt={ph.title||('Photograph by Shoaib Ullah Khan')} loading="lazy" />
+          <span className="frame-cap"><b>{ph.title||('Frame '+String(i+1).padStart(2,'0'))}</b>{ph.meta && <span>{ph.meta}</span>}</span>
+        </button>)}
+      </div> : <div className="gallery-empty reveal">
+        <span className="mono">FRAMES BEING SELECTED</span>
+        <p>The gallery is being curated from my own captures — no stock, no placeholders pretending to be mine. Check back shortly.</p>
+      </div>}
+    </div></section>
+
     <section id="contact"><div className="wrap">
-      <p className="eyebrow reveal">07 · Contact</p>
+      <p className="eyebrow reveal">08 · Contact</p>
       <div className="contact-grid">
         <div>
           <h2 className="title reveal">Let's build<br/>something <em>beautiful.</em></h2>
@@ -441,6 +477,7 @@ export default function Page() {
       </motion.div>
     </motion.div>}</AnimatePresence>
 
+    <AnimatePresence>{photo !== null && PHOTOS[photo] && <Lightbox photos={PHOTOS} index={photo} setIndex={setPhoto} close={()=>setPhoto(null)} />}</AnimatePresence>
     <AnimatePresence>{palette && <Palette close={()=>setPalette(false)} go={go} toggleTheme={toggleTheme}
       openTerminal={()=>{setPalette(false);setTerminal(true);}} />}</AnimatePresence>
     <AnimatePresence>{terminal && <Terminal close={()=>setTerminal(false)} go={go} />}</AnimatePresence>
@@ -535,10 +572,11 @@ function Terminal({ close, go }) {
   const [cmd, setCmd] = useState(''); const bodyRef = useRef(null);
   useEffect(() => { bodyRef.current?.scrollTo(0, 99999); }, [lines]);
   const run = e => { e.preventDefault(); const c = cmd.trim().toLowerCase(); setCmd('');
-    const out = { help:'whoami · skills · projects · contact · hire --now · clear · exit',
+    const out = { help:'whoami · skills · projects · photography · contact · hire --now · clear · exit',
       whoami:'Shoaib Ullah Khan — Full Stack MERN Developer, Nanded, India. 4 years, 20,000 users, 99.9% uptime.',
       skills:'React · React Native · Node.js · Express · MongoDB · Redux · Jest · Docker · CI/CD',
       projects:'WallSync · SimpleChime · Shahen apps · Ever Shop · Hit Radio — scroll to Selected work.',
+      photography:'My other craft — opening the gallery…',
       contact:EMAIL + ' · ' + GH,
       'hire --now':'Excellent decision. Opening contact section…',
       sudo:'Nice try. This portfolio runs on charm, not root.' }[c];
@@ -546,7 +584,8 @@ function Terminal({ close, go }) {
     if (c === 'exit') return close();
     setLines(l => [...l, '➜ ~ ' + cmd, out || `command not found: ${c} — try "help"`]);
     if (c === 'hire --now') setTimeout(() => { close(); go('contact'); }, 900);
-    if (c === 'projects') setTimeout(() => { close(); go('work'); }, 900); };
+    if (c === 'projects') setTimeout(() => { close(); go('work'); }, 900);
+    if (c === 'photography') setTimeout(() => { close(); go('photography'); }, 900); };
   return <motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={close}>
     <motion.div className="terminal" initial={{y:44,opacity:0,scale:.97}} animate={{y:0,opacity:1,scale:1}} exit={{y:30,opacity:0}} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
       <div className="tbar"><span>shoaib@portfolio: ~</span><button onClick={close} aria-label="Close terminal" style={{color:'#a7f3d0'}}>✕</button></div>
@@ -554,5 +593,35 @@ function Terminal({ close, go }) {
       <form className="tinput" onSubmit={run}><span>➜ ~</span>
         <input autoFocus value={cmd} onChange={e=>setCmd(e.target.value)} aria-label="Terminal command" placeholder="whoami" /></form>
     </motion.div>
+  </motion.div>;
+}
+
+function Lightbox({ photos, index, setIndex, close }) {
+  const ph = photos[index];
+  const prev = useCallback(() => setIndex((index - 1 + photos.length) % photos.length), [index, photos.length, setIndex]);
+  const next = useCallback(() => setIndex((index + 1) % photos.length), [index, photos.length, setIndex]);
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'ArrowLeft') prev(); if (e.key === 'ArrowRight') next(); };
+    addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey);
+  }, [prev, next]);
+  return <motion.div className="overlay lightbox" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={close}>
+    <motion.figure className="lightbox-fig" initial={{y:36,opacity:0,scale:.98}} animate={{y:0,opacity:1,scale:1}} exit={{y:24,opacity:0}}
+      transition={{type:'spring',stiffness:210,damping:26}} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true"
+      aria-label={ph.title || 'Photograph by Shoaib Ullah Khan'}>
+      <button className="close-x" onClick={close} aria-label="Close photo">✕</button>
+      <AnimatePresence mode="wait">
+        <motion.img key={ph.src} src={BASE+'/'+ph.src} alt={ph.title||'Photograph by Shoaib Ullah Khan'}
+          initial={{opacity:0,scale:.985}} animate={{opacity:1,scale:1}} exit={{opacity:0}} transition={{duration:.35}} />
+      </AnimatePresence>
+      <figcaption>
+        <div><b>{ph.title || ('Frame ' + String(index+1).padStart(2,'0'))}</b>
+          {ph.caption && <p>{ph.caption}</p>}{ph.meta && <span className="mono">{ph.meta}</span>}</div>
+        <div className="lightbox-nav">
+          <button onClick={prev} aria-label="Previous photo">←</button>
+          <span className="mono">{index+1} / {photos.length}</span>
+          <button onClick={next} aria-label="Next photo">→</button>
+        </div>
+      </figcaption>
+    </motion.figure>
   </motion.div>;
 }
