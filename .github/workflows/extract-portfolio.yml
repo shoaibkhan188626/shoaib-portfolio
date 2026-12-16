@@ -1,0 +1,36 @@
+name: Extract portfolio bundle
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download deploy-performance-20261216 --pattern portfolio-deploy.zip
+      - name: Verify bundle layout
+        run: |
+          unzip -Z1 portfolio-deploy.zip | head -n 100
+          unzip -Z1 portfolio-deploy.zip | grep -Eq '^(\./)?index\.html$'
+      - name: Delete stale folders and extract
+        run: |
+          rm -rf _next photography public/photography
+          unzip -o portfolio-deploy.zip
+          rm -rf __MACOSX
+          rm -f portfolio-deploy.zip .github/workflows/extract-portfolio.yml
+      - name: Commit deployment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy performance portfolio bundle"
+          git push
+      - name: Remove temporary release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete deploy-performance-20261216 --yes --cleanup-tag || true
