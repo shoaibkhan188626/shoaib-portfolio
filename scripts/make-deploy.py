@@ -53,7 +53,8 @@ def main():
 
     # public/: small assets only — photo originals already at root photography/.
     (DEPLOY / "public" / "photography").mkdir(parents=True)
-    for name in ["Shoaib-Ullah-Khan-Resume.pdf", "shoaib-portrait.webp"]:
+    for name in ["Shoaib-Ullah-Khan-Resume.pdf", "shoaib-portrait.webp",
+                 "og-image.png"]:
         shutil.copy2(ROOT / "public" / name, DEPLOY / "public" / name)
     shutil.copy2(ROOT / "public" / "photography" / "README.md",
                  DEPLOY / "public" / "photography" / "README.md")
