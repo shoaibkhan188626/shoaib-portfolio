@@ -151,7 +151,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(10px);b
 .phone .time{position:absolute;left:16px;top:36px;z-index:4;color:#fff;font-size:13px;font-family:var(--font-mono),ui-monospace,monospace;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 
 /* github */
-.gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.gh-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;margin-top:30px;align-items:start}
+.gh-grid .card{padding:24px}
+.gh-grid .card h4{font-size:22px}
+.contrib{margin:16px 0 8px}
 @media(max-width:900px){.gh-grid{grid-template-columns:1fr}}
 .card{border:1px solid var(--border);border-radius:24px;padding:30px;background:var(--surface)}
 .card h4{font-family:var(--font-fraunces),Georgia,serif;font-weight:450;font-size:26px;margin-bottom:8px}
@@ -563,10 +566,10 @@ footer{position:relative;overflow:hidden}
 .skill-sphere{position:relative;margin-top:36px;border:1px solid var(--border);
   border-radius:28px;overflow:hidden;
   background:linear-gradient(160deg,var(--surface2),transparent 62%),var(--bg2)}
-.ascii-sphere{inset:0;opacity:.22;
-  -webkit-mask-image:radial-gradient(72% 72% at 50% 50%,transparent 34%,#000 88%);
-  mask-image:radial-gradient(72% 72% at 50% 50%,transparent 34%,#000 88%)}
-.sphere-stage{position:relative;z-index:1;height:clamp(430px,56vw,560px);
+.ascii-sphere{inset:0;opacity:.3;width:100%;height:100%;
+  -webkit-mask-image:radial-gradient(88% 88% at 50% 50%,#000 55%,transparent 96%);
+  mask-image:radial-gradient(88% 88% at 50% 50%,#000 55%,transparent 96%)}
+.sphere-stage{position:relative;z-index:1;height:clamp(400px,48vw,500px);
   cursor:grab;touch-action:pan-y;outline-offset:-3px}
 .sphere-stage.dragging{cursor:grabbing}
 .sphere-stage.hovering-skill{cursor:pointer}

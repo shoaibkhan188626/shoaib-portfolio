@@ -251,7 +251,7 @@ const SkillSphere = memo(function SkillSphere() {
 
   return (
     <div className="skill-sphere reveal">
-      <Ascii variant="rings" cols={110} rows={26} className="ascii-sphere" />
+      <Ascii variant="rings" cols={150} rows={42} className="ascii-sphere" />
       <div className="sphere-corner tl">Fig. 01 — Toolkit</div>
       <div className="sphere-corner tr">23 tools · production-proven</div>
       <div
