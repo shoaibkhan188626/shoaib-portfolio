@@ -138,7 +138,7 @@ export default function Page() {
       </div>
     </div></section>
 
-    <section id="craft" className="has-ascii"><Ascii variant="rain" cols={170} rows={90} className="ascii-craft" /><div className="wrap">
+    <section id="craft" className="has-ascii"><Ascii variant="rain" cols={124} rows={34} className="ascii-craft" /><div className="wrap">
       <p className="eyebrow reveal">05 · Craft</p>
       <h2 className="title reveal">The<br /><em>craft</em></h2>
       <p className="lede reveal">A focused toolkit, honed in production — every tool here has shipped real features to real users.</p>
