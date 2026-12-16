@@ -20,6 +20,7 @@ export const PROJECTS = [
   { id:'simplechime', no:'№ 02', cat:'Healthcare', title:'Simple', em:'Chime', sub:'Falkondata · Healthcare CRM & appointment platform',
     desc:'Full-stack work on a healthcare CRM and appointment platform — where reliability isn\'t a feature, it\'s the product. Built and refined the interfaces and APIs clinics rely on daily.',
     tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-health', glyph:'✚',
+    shots:['/apps/simplechime.webp','/apps/simplechime2.webp'], shotAlt:'SimpleChime patient messaging on simplechime.com',
     stats:'Live product · US healthcare practices · Utah, USA',
     site:'https://www.simplechime.com/',
     cs:{ problem:'Clinics run on appointments, reminders and records that cannot silently fail. A missed slot is a patient turned away.',
