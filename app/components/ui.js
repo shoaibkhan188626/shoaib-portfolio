@@ -133,15 +133,23 @@ export function Cursor() {
   useEffect(() => {
     if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.body.classList.add('custom-cursor');
-    let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf=0,hov=false;
-    const loop = () => { raf=0; rx+=(x-rx)*.22; ry+=(y-ry)*.22;
-      if (ring.current) ring.current.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-      if (Math.abs(x-rx)>.4 || Math.abs(y-ry)>.4) raf=requestAnimationFrame(loop); };
+    let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf=0,hov=false,scale=1;
+    /* Dot tracks the pointer instantly in the event handler (no rAF, no
+       transition). Ring follows with a tight .55 lerp — settles in ~3-4
+       frames — and its hover growth is a transform scale, not a
+       width/height transition, so nothing lags or triggers layout. */
+    const loop = () => { raf=0; rx+=(x-rx)*.55; ry+=(y-ry)*.55;
+      const target = hov ? 1.65 : 1; scale += (target-scale)*.45;
+      if (Math.abs(x-rx)<1.5) rx=x; if (Math.abs(y-ry)<1.5) ry=y;
+      if (Math.abs(target-scale)<.02) scale=target;
+      if (ring.current) ring.current.style.transform=
+        `translate(${rx}px,${ry}px) translate(-50%,-50%) scale(${scale})`;
+      if (rx!==x || ry!==y || scale!==target) raf=requestAnimationFrame(loop); };
     const move = e => { x=e.clientX; y=e.clientY;
       if (dot.current) dot.current.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
       const h = !!(e.target.closest && e.target.closest('a,button,input,select,textarea,.visual'));
       if (h !== hov) { hov = h; ring.current?.classList.toggle('hovering', h); }
-      if (!raf) raf=requestAnimationFrame(loop); };
+      if (!raf) loop(); };
     addEventListener('pointermove', move, { passive:true });
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); document.body.classList.remove('custom-cursor'); };
   }, []);

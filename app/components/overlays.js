@@ -61,19 +61,38 @@ export function Terminal({ close, go }) {
 
 export function Lightbox({ photos, index, setIndex, close }) {
   const ph = photos[index];
+  const [loadedSrc, setLoadedSrc] = useState(null);
+  const loaded = loadedSrc === ph.src;
   const prev = useCallback(() => setIndex((index - 1 + photos.length) % photos.length), [index, photos.length, setIndex]);
   const next = useCallback(() => setIndex((index + 1) % photos.length), [index, photos.length, setIndex]);
   useEffect(() => {
     const onKey = e => { if (e.key === 'ArrowLeft') prev(); if (e.key === 'ArrowRight') next(); };
     addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey);
   }, [prev, next]);
+  /* Warm the neighbours once this frame is in, so stepping through the
+     gallery rarely waits on the network (and rarely sees the spinner). */
+  useEffect(() => {
+    if (!loaded || photos.length < 2) return;
+    const warm = [photos[(index + 1) % photos.length], photos[(index - 1 + photos.length) % photos.length]]
+      .map(p => { const im = new Image(); im.src = BASE + '/' + p.src; return im; });
+    return () => warm.forEach(im => { im.src = ''; });
+  }, [loaded, index, photos]);
+  const ratio = ph.w && ph.h ? ph.w / ph.h : 4 / 3;
+  const thumb = ph.src.replace('photography/', 'photography/thumbs/').replace(/\.jpg$/, '.webp');
   return <div className="overlay lightbox" onClick={close}>
-    <figure className="lightbox-fig" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true"
-      aria-label={ph.title || 'Photograph by Shoaib Ullah Khan'}>
-      <button className="close-x" onClick={close} aria-label="Close photo">✕</button>
-      
-        <img key={ph.src} src={BASE+'/'+ph.src} alt={ph.title||'Photograph by Shoaib Ullah Khan'} />
-      
+    <figure className={'lightbox-fig' + (ratio < 0.85 ? ' is-tall' : '')} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true"
+      aria-label={ph.title || 'Photograph by Shoaib Ullah Khan'}
+      style={{ '--lb-ratio': ratio, '--lb-reserve': ratio < 0.85 ? '272px' : '196px' }}>
+      <button className="close-x lightbox-close" onClick={close} aria-label="Close photo">✕</button>
+      <div className="lightbox-media" style={{ aspectRatio: `${ph.w || 4} / ${ph.h || 3}` }}>
+        <img className="lightbox-thumb" src={BASE+'/'+thumb} alt="" aria-hidden="true" />
+        <img key={ph.src} className={'lightbox-img' + (loaded ? ' is-loaded' : '')}
+          src={BASE+'/'+ph.src} alt={ph.title||'Photograph by Shoaib Ullah Khan'}
+          width={ph.w} height={ph.h} decoding="async" fetchPriority="high"
+          onLoad={() => setLoadedSrc(ph.src)} onError={() => setLoadedSrc(ph.src)} />
+        {!loaded && <span className="lightbox-loader" role="status" aria-label="Loading photo" />}
+      </div>
+
       <figcaption>
         <div><b>{ph.title || ('Frame ' + String(index+1).padStart(2,'0'))}</b>
           {ph.caption && <p>{ph.caption}</p>}{ph.meta && <span className="mono">{ph.meta}</span>}</div>
