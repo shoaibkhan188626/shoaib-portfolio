@@ -3,7 +3,7 @@
    The section heading around it is server-rendered in app/page.js. */
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { PROJECTS } from '../data/portfolio';
+import { BASE, PROJECTS } from '../data/portfolio';
 import { Tilt } from './ui';
 import WallSyncPhone from './WallSyncPhone';
 
@@ -27,11 +27,17 @@ export default function Work() {
         <p className="sub">{p.sub}</p>
         <p className="desc">{p.desc}</p>
         <div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
+        {p.stats && <p className="play-stats">{p.stats}</p>}
         <button className="link-btn" onClick={() => setModal(p)}>Read the case study →</button>
         {p.link && <a className="link-btn plain" href={p.link} target="_blank" rel="noreferrer">View on GitHub ↗</a>}
+        {p.play && <a className="link-btn plain" href={p.play} target="_blank" rel="noreferrer">View on Google Play ↗</a>}
       </div>
       <Tilt className={'visual reveal ' + p.cls}>
-        <div className="art">{p.phone ? <WallSyncPhone /> : <span className="big">{p.glyph}</span>}</div>
+        <div className="art">{p.phone ? <WallSyncPhone /> : p.shots
+          ? <div className="shots">{p.shots.map((src, i) =>
+              <img key={src} src={BASE + src} alt={p.shotAlt + ' — screenshot ' + (i + 1)}
+                loading="lazy" decoding="async" />)}</div>
+          : <span className="big">{p.glyph}</span>}</div>
       </Tilt>
     </article>)}
     {modal && <CaseStudy key={modal.id} project={modal} close={() => setModal(null)} />}
