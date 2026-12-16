@@ -72,7 +72,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(10px);b
 @media(max-width:900px){.dots{display:none}}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 52px;overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;padding:112px 0 52px;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
 .hero canvas.hero-canvas,.hero canvas.three{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
 .hero-glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,var(--accent-dim),transparent 62%);top:-30vmax;right:-20vmax;pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,80px);align-items:center;width:100%}
@@ -494,10 +495,16 @@ html.js .reveal.in{opacity:1;transform:none}
 .hero-corner.tl{top:88px;left:clamp(20px,5vw,64px)}.hero-corner.tr{top:88px;right:clamp(20px,5vw,64px)}
 .hero-corner.bl{bottom:22px;left:clamp(20px,5vw,64px)}.hero-corner.br{bottom:22px;right:clamp(20px,5vw,64px);color:var(--accent)}
 @media(max-width:900px){.hero-corner{display:none}}
-.global-arcs{position:absolute;inset:auto 0 0 0;width:100%;height:62%;opacity:.35;pointer-events:none}
-.global-arcs path{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 7;animation:arcFlow 24s linear infinite}
-.global-arcs circle{fill:var(--accent)}
-@keyframes arcFlow{to{stroke-dashoffset:-400}}
+.global-arcs{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:1;pointer-events:none}
+.global-arcs .arc{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.global-arcs .arc-main{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 7;opacity:.85;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 55%,transparent));animation:arcFlow 28s linear infinite}
+.global-arcs .arc-echo{stroke:var(--text);stroke-width:1.2;stroke-dasharray:2 8;opacity:.38;animation:arcFlow 36s linear infinite reverse}
+.global-arcs .arc-faint{stroke:var(--accent);stroke-width:1.1;opacity:.28}
+.global-arcs .arc-node circle{fill:var(--accent)}
+.global-arcs .arc-node .halo{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.55;vector-effect:non-scaling-stroke}
+[data-theme="light"] .global-arcs .arc-main{opacity:.75}
+[data-theme="light"] .global-arcs .arc-echo{opacity:.3}
+@keyframes arcFlow{to{stroke-dashoffset:-560}}
 .ethos{padding:clamp(40px,6vw,72px) 0 8px}
 .ethos-line{font-family:var(--font-fraunces),Georgia,serif;font-weight:340;font-size:clamp(30px,4.8vw,56px);line-height:1.22;max-width:980px;margin-top:18px}
 .ethos-line em{font-style:italic;color:var(--accent)}

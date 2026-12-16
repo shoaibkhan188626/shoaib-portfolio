@@ -34,7 +34,14 @@ export default function Page() {
 
     <header className="hero" id="top">
       <HeroCanvas /><div className="hero-glow" />
-      <svg className="global-arcs" viewBox="0 0 1200 520" aria-hidden="true"><path d="M80 430 Q600 -80 1120 400"/><path d="M180 470 Q620 40 1040 440"/><circle cx="600" cy="210" r="5"/><circle cx="80" cy="430" r="4"/><circle cx="1120" cy="400" r="4"/></svg>
+      <svg className="global-arcs" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path className="arc arc-main" d="M-40 620 Q600 -140 1240 560"/>
+        <path className="arc arc-echo" d="M60 680 Q620 30 1160 630"/>
+        <path className="arc arc-faint" d="M-80 470 Q560 -260 1280 420"/>
+        <g className="arc-node"><circle className="halo" cx="600" cy="225" r="16"/><circle cx="600" cy="225" r="5"/></g>
+        <g className="arc-node"><circle className="halo" cx="190" cy="394" r="13"/><circle cx="190" cy="394" r="4"/></g>
+        <g className="arc-node"><circle className="halo" cx="1010" cy="355" r="13"/><circle cx="1010" cy="355" r="4"/></g>
+      </svg>
       <div className="hero-corner tl">Portfolio © {new Date().getFullYear()}</div><div className="hero-corner tr">19.15° N · 77.32° E</div>
       <div className="hero-corner bl">React · Node · React Native</div><div className="hero-corner br">Scroll ↓</div>
       <div className="wrap" style={{ width: '100%' }}>
