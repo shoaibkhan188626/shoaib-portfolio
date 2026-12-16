@@ -9,6 +9,8 @@ import Chrome from './components/Chrome';
 import Work from './components/Work';
 import Gallery from './components/Gallery';
 import GitHubCards from './components/GitHubLive';
+import Ascii from './components/Ascii';
+import SkillSphere from './components/SkillSphere';
 import { Clock, RoleLine, Counter, Magnetic, HeroCanvas,
   ContactForm, CopyEmail } from './components/ui';
 
@@ -34,6 +36,7 @@ export default function Page() {
 
     <header className="hero" id="top">
       <HeroCanvas /><div className="hero-glow" />
+      <Ascii variant="rings" cols={116} rows={34} className="ascii-hero" />
       <svg className="global-arcs" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path className="arc arc-main" d="M-40 620 Q600 -140 1240 560"/>
         <path className="arc arc-echo" d="M60 680 Q620 30 1160 630"/>
@@ -79,7 +82,7 @@ export default function Page() {
       </div>
     </header>
 
-    <div className="ethos"><div className="wrap"><p className="eyebrow">Ethos</p><p className="ethos-line reveal">I build for the <em>weird, hard problems</em> — where uptime, trust and craft actually matter.</p>
+    <div className="ethos"><Ascii variant="waves" cols={124} rows={26} className="ascii-ethos" /><div className="wrap"><p className="eyebrow">Ethos</p><p className="ethos-line reveal">I build for the <em>weird, hard problems</em> — where uptime, trust and craft actually matter.</p>
       <div className="domain-marquee" aria-hidden="true"><div className="skill-track">{[0,1].map(d=><span key={d} className="skill-track-half">{['Healthcare','Mobility','Commerce','Media','WallSync','Photography'].map(x=><span key={x}>{x}<i>✦</i></span>)}</span>)}</div></div></div></div>
     <section id="impact"><div className="wrap">
       <p className="eyebrow reveal">01 · Impact</p>
@@ -132,7 +135,7 @@ export default function Page() {
       </div>
     </div></section>
 
-    <section id="craft"><div className="wrap">
+    <section id="craft" className="has-ascii"><Ascii variant="rain" cols={124} rows={34} className="ascii-craft" /><div className="wrap">
       <p className="eyebrow reveal">05 · Craft</p>
       <h2 className="title reveal">The<br /><em>craft</em></h2>
       <p className="lede reveal">A focused toolkit, honed in production — every tool here has shipped real features to real users.</p>
@@ -142,6 +145,7 @@ export default function Page() {
             <span key={skill}>{skill}<i>/</i></span>)}
         </span>)}
       </div></div>
+      <SkillSphere />
       <div className="skill-index">
         {[
           ['01','Front End','Interfaces people remember — component systems, state architecture and motion with restraint.',
@@ -177,7 +181,7 @@ export default function Page() {
     </div></section>
 
 
-    <section id="contact"><div className="wrap">
+    <section id="contact" className="has-ascii"><Ascii variant="waves" cols={124} rows={30} className="ascii-contact" /><div className="wrap">
       <p className="eyebrow reveal">07 · Contact</p>
       <div className="contact-grid">
         <div>
@@ -200,7 +204,7 @@ export default function Page() {
       <Gallery />
     </div></section>
 
-    <footer><div className="wrap"><div className="foot-mark" aria-hidden="true">SHOAIB<em>.</em></div></div><div className="wrap foot">
+    <footer><Ascii variant="rain" cols={150} rows={20} className="ascii-foot" /><div className="wrap"><div className="foot-mark" aria-hidden="true">SHOAIB<em>.</em></div></div><div className="wrap foot">
       <span>© {new Date().getFullYear()} Shoaib Ullah Khan · Nanded, Maharashtra, India</span>
       <span>Psst — type <b className="mono">shoaib</b> anywhere, or press <span className="kbd">Ctrl K</span></span>
       <span style={{ display: 'flex', gap: 24 }}>

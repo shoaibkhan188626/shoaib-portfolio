@@ -522,3 +522,73 @@ html.js .reveal.in{opacity:1;transform:none}
 .foot-mark{font-family:var(--font-fraunces),Georgia,serif;font-weight:320;font-size:clamp(72px,14vw,190px);line-height:.95;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--text) 42%,transparent);margin-bottom:26px;user-select:none}
 .foot-mark em{font-style:normal;color:var(--accent);-webkit-text-stroke:0}
 @media(prefers-reduced-motion:reduce){.global-arcs path{animation:none}.domain-marquee .skill-track{animation:none}}
+
+/* ---- Dragonfly ASCII backgrounds + interactive skill sphere ----
+   ASCII is pre-rendered server text (components/Ascii.js): no JS, no
+   images. Masked so it fades into the ground instead of ending in a
+   hard rectangle. Sphere is canvas-2D projection (components/
+   SkillSphere.js), pauses offscreen, B/W/R in both themes. */
+.ascii-bg{position:absolute;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--font-mono),ui-monospace,monospace;font-size:10.5px;
+  line-height:1.08;letter-spacing:.16em;white-space:pre;overflow:hidden;
+  color:color-mix(in srgb,var(--accent) 52%,var(--muted));opacity:.34}
+[data-theme="light"] .ascii-bg{opacity:.26}
+.has-ascii{overflow:hidden}
+.has-ascii>.wrap,.ethos>.wrap,footer>.wrap{position:relative;z-index:1}
+.ascii-hero{top:64px;right:-120px;
+  -webkit-mask-image:radial-gradient(640px 460px at 68% 38%,#000 30%,transparent 72%);
+  mask-image:radial-gradient(640px 460px at 68% 38%,#000 30%,transparent 72%)}
+.ethos{position:relative;overflow:hidden}
+.ascii-ethos{top:-30px;right:-160px;opacity:.3;
+  -webkit-mask-image:radial-gradient(720px 380px at 72% 30%,#000 22%,transparent 70%);
+  mask-image:radial-gradient(720px 380px at 72% 30%,#000 22%,transparent 70%)}
+.ascii-craft{bottom:-70px;left:-180px;opacity:.28;
+  -webkit-mask-image:radial-gradient(680px 440px at 30% 72%,#000 20%,transparent 70%);
+  mask-image:radial-gradient(680px 440px at 30% 72%,#000 20%,transparent 70%)}
+.ascii-contact{top:-40px;right:-150px;opacity:.3;
+  -webkit-mask-image:radial-gradient(660px 420px at 70% 32%,#000 22%,transparent 70%);
+  mask-image:radial-gradient(660px 420px at 70% 32%,#000 22%,transparent 70%)}
+footer{position:relative;overflow:hidden}
+.ascii-foot{bottom:-90px;left:50%;transform:translateX(-50%);opacity:.2;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);
+  mask-image:linear-gradient(180deg,transparent,#000 55%)}
+@media(max-width:700px){
+  .ascii-bg{font-size:9px;opacity:.24}
+  .ascii-hero{right:-260px}
+  .ascii-ethos,.ascii-contact{right:-300px}
+  .ascii-craft{left:-320px}
+}
+
+/* skill sphere panel */
+.skill-sphere{position:relative;margin-top:36px;border:1px solid var(--border);
+  border-radius:28px;overflow:hidden;
+  background:linear-gradient(160deg,var(--surface2),transparent 62%),var(--bg2)}
+.ascii-sphere{inset:0;opacity:.22;
+  -webkit-mask-image:radial-gradient(72% 72% at 50% 50%,transparent 34%,#000 88%);
+  mask-image:radial-gradient(72% 72% at 50% 50%,transparent 34%,#000 88%)}
+.sphere-stage{position:relative;z-index:1;height:clamp(430px,56vw,560px);
+  cursor:grab;touch-action:pan-y;outline-offset:-3px}
+.sphere-stage.dragging{cursor:grabbing}
+.sphere-stage.hovering-skill{cursor:pointer}
+.sphere-stage canvas{display:block}
+.sphere-corner{position:absolute;z-index:2;top:20px;
+  font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.sphere-corner.tl{left:24px}.sphere-corner.tr{right:24px;color:var(--accent)}
+.sphere-hint{position:absolute;z-index:2;left:0;right:0;bottom:18px;
+  text-align:center;font-family:var(--font-mono),ui-monospace,monospace;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);pointer-events:none}
+.sphere-hint span{color:var(--accent)}
+.sphere-fallback{list-style:none;display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;align-content:center;height:100%;
+  padding:64px clamp(20px,6vw,90px)}
+.sphere-fallback li{font-family:var(--font-mono),ui-monospace,monospace;
+  font-size:12px;padding:7px 13px;border:1px solid var(--border);
+  border-radius:999px;color:var(--muted)}
+html.js .sphere-fallback{display:none}
+@media(max-width:640px){
+  .sphere-stage{height:clamp(380px,108vw,460px)}
+  .sphere-corner{top:16px;font-size:10px}
+  .sphere-corner.tl{left:16px}.sphere-corner.tr{display:none}
+}
