@@ -596,29 +596,11 @@ html.js .sphere-fallback{display:none}
   .sphere-corner.tl{left:16px}.sphere-corner.tr{display:none}
 }
 
-/* ---- hover colour-shift everywhere (skill-row invert, extended) ---- */
-.project,.job,.repo,.metric{transition:background .35s,color .35s}
-.project{padding-left:18px;padding-right:18px;border-radius:4px}
-.project:hover{background:var(--text);color:var(--bg)}
-.project:hover .sub,.project:hover p.desc{color:color-mix(in srgb,var(--bg) 68%,transparent)}
-.project:hover .tag{background:transparent;border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}
-.job{padding:18px 18px 30px;border-radius:4px}
-.job:hover{background:var(--text);color:var(--bg)}
-.job:hover .where,.job:hover p{color:color-mix(in srgb,var(--bg) 68%,transparent)}
-.job:hover p b{color:var(--bg)}
-.job:hover .stack-line{color:var(--accent)}
-.repo{padding-left:12px;padding-right:12px;border-radius:4px}
-.repo:hover{background:var(--text);color:var(--bg)}
-.repo:hover p,.repo:hover .meta{color:color-mix(in srgb,var(--bg) 68%,transparent)}
-.metric{padding:18px;border-radius:4px}
-.metric:hover{background:var(--text);color:var(--bg)}
-.metric:hover p{color:color-mix(in srgb,var(--bg) 68%,transparent)}
-.gh-grid .card{transition:background .35s,color .35s}
-.gh-grid .card:hover{background:var(--text);color:var(--bg)}
-.gh-grid .card:hover .muted{color:color-mix(in srgb,var(--bg) 68%,transparent)}
-.gh-grid .card:hover .contrib i{background:color-mix(in srgb,var(--bg) 16%,transparent)}
-.gh-grid .card:hover .contrib i.l1{background:rgba(255,43,43,.35)}
-.gh-grid .card:hover .contrib i.l2{background:rgba(255,43,43,.58)}
-.gh-grid .card:hover .contrib i.l3{background:rgba(255,43,43,.82)}
-.gh-grid .card:hover .repo:hover{background:transparent;color:inherit}
-.gh-grid .card:hover .repo:hover p,.gh-grid .card:hover .repo:hover .meta{color:color-mix(in srgb,var(--bg) 68%,transparent)}
+
+/* ---- cursor invert spotlight: only the circle under the pointer inverts,
+   across the whole site, every element. mix-blend-mode:difference on a
+   white disc = true colour inversion of whatever is beneath. ---- */
+.cursor-invert{position:fixed;top:0;left:0;width:110px;height:110px;border-radius:50%;
+  background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:290;
+  display:none;will-change:transform;transform:translate(-200px,-200px) translate(-50%,-50%)}
+@media(pointer:fine){.cursor-invert{display:block}}

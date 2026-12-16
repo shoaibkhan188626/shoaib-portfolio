@@ -129,7 +129,7 @@ export function HeroCanvas() {
 }
 
 export function Cursor() {
-  const dot = useRef(null), ring = useRef(null);
+  const dot = useRef(null), ring = useRef(null), invert = useRef(null);
   useEffect(() => {
     if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.body.classList.add('custom-cursor');
@@ -144,6 +144,9 @@ export function Cursor() {
       if (Math.abs(target-scale)<.02) scale=target;
       if (ring.current) ring.current.style.transform=
         `translate(${rx}px,${ry}px) translate(-50%,-50%) scale(${scale})`;
+      /* Invert spotlight follows the ring's eased position, grows on hover. */
+      if (invert.current) invert.current.style.transform=
+        `translate(${rx}px,${ry}px) translate(-50%,-50%) scale(${0.85 + (scale - 1) * 0.9})`;
       if (rx!==x || ry!==y || scale!==target) raf=requestAnimationFrame(loop); };
     const move = e => { x=e.clientX; y=e.clientY;
       if (dot.current) dot.current.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
@@ -153,7 +156,7 @@ export function Cursor() {
     addEventListener('pointermove', move, { passive:true });
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); document.body.classList.remove('custom-cursor'); };
   }, []);
-  return <><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring} /></>;
+  return <><div className="cursor-invert" ref={invert} aria-hidden="true" /><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring} /></>;
 }
 
 export function ContactForm() {
