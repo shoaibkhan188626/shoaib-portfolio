@@ -34,6 +34,9 @@ export default function Page() {
 
     <header className="hero" id="top">
       <HeroCanvas /><div className="hero-glow" />
+      <svg className="global-arcs" viewBox="0 0 1200 520" aria-hidden="true"><path d="M80 430 Q600 -80 1120 400"/><path d="M180 470 Q620 40 1040 440"/><circle cx="600" cy="210" r="5"/><circle cx="80" cy="430" r="4"/><circle cx="1120" cy="400" r="4"/></svg>
+      <div className="hero-corner tl">Portfolio © {new Date().getFullYear()}</div><div className="hero-corner tr">19.15° N · 77.32° E</div>
+      <div className="hero-corner bl">React · Node · React Native</div><div className="hero-corner br">Scroll ↓</div>
       <div className="wrap" style={{ width: '100%' }}>
         <div className="hero-grid">
           <div>
@@ -69,6 +72,8 @@ export default function Page() {
       </div>
     </header>
 
+    <div className="ethos"><div className="wrap"><p className="eyebrow">Ethos</p><p className="ethos-line reveal">I build for the <em>weird, hard problems</em> — where uptime, trust and craft actually matter.</p>
+      <div className="domain-marquee" aria-hidden="true"><div className="skill-track">{[0,1].map(d=><span key={d} className="skill-track-half">{['Healthcare','Mobility','Commerce','Media','WallSync','Photography'].map(x=><span key={x}>{x}<i>✦</i></span>)}</span>)}</div></div></div></div>
     <section id="impact"><div className="wrap">
       <p className="eyebrow reveal">01 · Impact</p>
       <h2 className="title reveal">Impact,<br />in <em>numbers</em></h2>
@@ -83,6 +88,10 @@ export default function Page() {
       <Work />
     </div></section>
 
+    <section className="archive"><div className="wrap"><p className="eyebrow reveal">Index</p>
+      {[['WallSync','Product · Android + backend','2026'],['SimpleChime','Healthcare CRM','2025'],['Shahen','Mobility apps','2022—25'],['Ever Shop','E-commerce','2021—22'],['Photography','42 frames, own captures','Ongoing']].map(([t,c,y])=>
+      <div className="archive-row reveal" key={t}><b>{t}</b><span>{c}</span><span className="mono">{y}</span></div>)}
+      </div></section>
     <section id="github"><div className="wrap">
       <p className="eyebrow reveal">03 · GitHub</p>
       <h2 className="title reveal">GitHub,<br />in the <em>open</em></h2>
@@ -106,13 +115,13 @@ export default function Page() {
       <div className="timeline">
         <div className="job reveal"><p className="when">Apr 2025 — May 2025 · Remote</p>
           <h4>Full Stack Developer <span>· Falkondata</span></h4><p className="where">Falkon Data Solutions</p>
-          <p>Built on <b>SimpleChime</b>, a healthcare CRM and appointment platform — full-stack features across React interfaces and Node.js APIs in a domain where uptime and accuracy are non-negotiable.</p></div>
+          <p>Built on <b>SimpleChime</b>, a healthcare CRM and appointment platform — full-stack features across React interfaces and Node.js APIs in a domain where uptime and accuracy are non-negotiable.</p><p className="stack-line">Stack: React · Node.js · Express · MongoDB · REST APIs</p></div>
         <div className="job reveal"><p className="when">Nov 2022 — Feb 2025 · Hyderabad</p>
           <h4>Full Stack (MERN) Developer <span>· Intware Technology</span></h4><p className="where">Mobility products — Shahen</p>
-          <p>The deep end: <b>React Native rider and Captain/driver apps</b> plus the MERN services behind them. Scaled platforms from <b>10,000 to 20,000 users</b>, handled <b>10,000+ daily API requests</b>, held <b>99.9% uptime</b> and cut API response times by up to <b>50%</b>.</p></div>
+          <p>The deep end: <b>React Native rider and Captain/driver apps</b> plus the MERN services behind them. Scaled platforms from <b>10,000 to 20,000 users</b>, handled <b>10,000+ daily API requests</b>, held <b>99.9% uptime</b> and cut API response times by up to <b>50%</b>.</p><p className="stack-line">Stack: React Native · React · Node.js · MongoDB · Redux</p></div>
         <div className="job reveal"><p className="when">Sep 2021 — Nov 2022 · Nanded</p>
           <h4>Front End Developer <span>· Tekisky Pvt. Ltd.</span></h4><p className="where">E-commerce — Ever Shop</p>
-          <p>Started in the browser and fell for it — crafting the <b>Ever Shop</b> e-commerce experience and learning that great front ends are equal parts engineering and empathy.</p></div>
+          <p>Started in the browser and fell for it — crafting the <b>Ever Shop</b> e-commerce experience and learning that great front ends are equal parts engineering and empathy.</p><p className="stack-line">Stack: React · JavaScript · HTML · CSS · REST APIs</p></div>
       </div>
     </div></section>
 
@@ -184,7 +193,7 @@ export default function Page() {
       <Gallery />
     </div></section>
 
-    <footer><div className="wrap foot">
+    <footer><div className="wrap"><div className="foot-mark" aria-hidden="true">SHOAIB<em>.</em></div></div><div className="wrap foot">
       <span>© {new Date().getFullYear()} Shoaib Ullah Khan · Nanded, Maharashtra, India</span>
       <span>Psst — type <b className="mono">shoaib</b> anywhere, or press <span className="kbd">Ctrl K</span></span>
       <span style={{ display: 'flex', gap: 24 }}>

@@ -487,3 +487,31 @@ html.js .reveal.in{opacity:1;transform:none}
 :root{--grain-opacity:.045;--card-glow:rgba(255,43,43,.12)}
 [data-theme="light"]{--grain-opacity:.035;--card-glow:rgba(217,4,41,.1)}
 @media(prefers-reduced-motion:reduce){.skill-track{animation:none}}
+
+/* ---- Inspiration pass: ennisz corners, Dragonfly ethos, Kocoro marquee,
+   Andrey stack lines, niceunderground index, Dribbble arcs as SVG ---- */
+.hero-corner{position:absolute;z-index:2;font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.hero-corner.tl{top:88px;left:clamp(20px,5vw,64px)}.hero-corner.tr{top:88px;right:clamp(20px,5vw,64px)}
+.hero-corner.bl{bottom:22px;left:clamp(20px,5vw,64px)}.hero-corner.br{bottom:22px;right:clamp(20px,5vw,64px);color:var(--accent)}
+@media(max-width:900px){.hero-corner{display:none}}
+.global-arcs{position:absolute;inset:auto 0 0 0;width:100%;height:62%;opacity:.35;pointer-events:none}
+.global-arcs path{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 7;animation:arcFlow 24s linear infinite}
+.global-arcs circle{fill:var(--accent)}
+@keyframes arcFlow{to{stroke-dashoffset:-400}}
+.ethos{padding:clamp(40px,6vw,72px) 0 8px}
+.ethos-line{font-family:var(--font-fraunces),Georgia,serif;font-weight:340;font-size:clamp(30px,4.8vw,56px);line-height:1.22;max-width:980px;margin-top:18px}
+.ethos-line em{font-style:italic;color:var(--accent)}
+.domain-marquee{margin-top:36px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:14px 0}
+.domain-marquee:hover .skill-track{animation-play-state:paused}
+.archive{padding-top:20px;padding-bottom:20px}
+.archive-row{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:baseline;padding:18px 6px;border-top:1px solid var(--border);transition:background .3s,color .3s,padding-left .3s}
+.archive-row:last-child{border-bottom:1px solid var(--border)}
+.archive-row:hover{background:var(--text);color:var(--bg);padding-left:18px}
+.archive-row b{font-family:var(--font-fraunces),Georgia,serif;font-style:italic;font-weight:450;font-size:clamp(22px,3vw,32px)}
+.archive-row span{color:var(--muted);font-size:14px}
+.archive-row:hover span{color:inherit}
+.archive-row .mono{font-size:12px;letter-spacing:.18em;color:var(--accent)}
+.stack-line{font-family:var(--font-mono),ui-monospace,monospace;font-size:12.5px;letter-spacing:.06em;color:var(--accent)!important;margin-top:14px}
+.foot-mark{font-family:var(--font-fraunces),Georgia,serif;font-weight:320;font-size:clamp(72px,14vw,190px);line-height:.95;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--text) 42%,transparent);margin-bottom:26px;user-select:none}
+.foot-mark em{font-style:normal;color:var(--accent);-webkit-text-stroke:0}
+@media(prefers-reduced-motion:reduce){.global-arcs path{animation:none}.domain-marquee .skill-track{animation:none}}
