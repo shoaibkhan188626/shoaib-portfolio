@@ -1,0 +1,26 @@
+name: Extract deploy bundle
+on:
+  push:
+    paths:
+      - 'portfolio-deploy.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle over repo root
+        run: |
+          set -e
+          mkdir -p /tmp/bundle
+          unzip -o portfolio-deploy.zip -d /tmp/bundle
+          rm -rf _next photography public/photography
+          cp -a /tmp/bundle/. ./
+          rm -f portfolio-deploy.zip .github/workflows/extract-bundle.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy arcs-fix portfolio bundle"
+          git push
