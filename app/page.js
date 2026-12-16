@@ -184,7 +184,7 @@ export default function Page() {
     </div></section>
 
 
-    <section id="contact" className="has-ascii"><Ascii variant="waves" cols={170} rows={60} className="ascii-contact" /><div className="wrap">
+    <section id="contact" className="has-ascii"><Ascii variant="waves" cols={124} rows={30} className="ascii-contact" /><div className="wrap">
       <p className="eyebrow reveal">07 · Contact</p>
       <div className="contact-grid">
         <div>
