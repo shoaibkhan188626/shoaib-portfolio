@@ -7,8 +7,12 @@ photography gallery, live GitHub, WallSync mockup). No animation libraries
 and no Three.js: motion is CSS + IntersectionObserver, and the hero particle
 field is a lightweight 2D canvas that pauses offscreen.
 
+Design: strict black / white / red in both themes (dark: black ground,
+white type, red accent; light: white ground, black type, red accent).
+
 Features: brief non-blocking cinematic intro, light/dark theme switcher,
-custom cursor, magnetic buttons, 3D tilt cards, animated skill constellation,
+custom cursor, magnetic buttons, 3D tilt cards, editorial skill index
+(numbered rows that invert on hover, with a skills marquee),
 tabbed case studies (Problem / Process / Solution / Results), live GitHub
 data from the public API (with dated snapshot fallback), résumé download,
 live IST availability clock, scroll progress + section dots, Ctrl+K command

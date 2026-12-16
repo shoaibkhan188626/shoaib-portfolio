@@ -76,7 +76,7 @@ export function HeroCanvas() {
       r: .8 + Math.random() * 1.7,
       vx: (Math.random() - .5) * .00022,
       vy: -(.00012 + Math.random() * .0003),
-      gold: i % 3 === 0,
+      red: i % 3 === 0,
       a: .35 + Math.random() * .45,
       depth: .4 + Math.random() * .6,
     }));
@@ -100,9 +100,10 @@ export function HeroCanvas() {
           const py = d.y * h + my * 12 * d.depth;
           ctx.beginPath();
           ctx.arc(px, py, d.r, 0, Math.PI * 2);
-          ctx.fillStyle = d.gold
-            ? `rgba(212,175,106,${d.a})`
-            : `rgba(45,212,191,${d.a})`;
+          const light = document.documentElement.dataset.theme === 'light';
+          ctx.fillStyle = d.red
+            ? `rgba(217,4,41,${d.a})`
+            : light ? `rgba(0,0,0,${d.a*.55})` : `rgba(255,255,255,${d.a*.8})`;
           ctx.fill();
         }
       }
@@ -147,25 +148,6 @@ export function Cursor() {
   return <><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring} /></>;
 }
 
-export const Constellation = memo(function Constellation() {
-  const ref = useRef(null);
-  useEffect(() => { const el = ref.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('paused', !e.isIntersecting));
-    io.observe(el); return () => io.disconnect(); }, []);
-  const rings = [
-    { cls:'o1', items:['React Native','Redux'] },
-    { cls:'o2', items:['Node.js','JavaScript','Express.js','MongoDB'] },
-    { cls:'o3', items:['Jest','REST APIs','Tailwind CSS','Docker · CI/CD','Microservices'] },
-  ];
-  return <div ref={ref} className="constellation reveal paused" aria-label="Skill constellation centred on React">
-    {rings.map(r => <div key={r.cls} className={'orbit '+r.cls}>
-      {r.items.map((s,i) => { const a=(i/r.items.length)*Math.PI*2;
-        return <span key={s} className="node" style={{ left:(50+50*Math.cos(a))+'%', top:(50+50*Math.sin(a))+'%' }}>{s}</span>; })}
-    </div>)}
-    <span className="node core">React</span>
-  </div>;
-});
-
 export function ContactForm() {
   const [f, setF] = useState({ name:'', company:'', about:'A full-time role', msg:'' });
   const set = k => e => setF({ ...f, [k]:e.target.value });
@@ -174,7 +156,7 @@ export function ContactForm() {
     const body = encodeURIComponent(`Hi Shoaib,\n\n${f.msg}\n\n— ${f.name}${f.company ? ', ' + f.company : ''}`);
     location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`; };
   return <form className="card reveal" onSubmit={submit}>
-    <div><h4>Write to me, <em className="serif" style={{color:'var(--gold)'}}>properly.</em></h4>
+    <div><h4>Write to me, <em className="serif" style={{color:'var(--accent)'}}>properly.</em></h4>
     <p className="muted">Tell me about the role or the product. This opens your email app with everything prefilled — review it, hit send, done.</p></div>
     <div><label htmlFor="cf-name">Your name</label><input id="cf-name" value={f.name} onChange={set('name')} required placeholder="Jane Recruiter" /></div>
     <div><label htmlFor="cf-company">Company / team</label><input id="cf-company" value={f.company} onChange={set('company')} placeholder="Acme (Remote)" /></div>

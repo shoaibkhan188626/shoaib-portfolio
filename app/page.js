@@ -9,7 +9,7 @@ import Chrome from './components/Chrome';
 import Work from './components/Work';
 import Gallery from './components/Gallery';
 import GitHubCards from './components/GitHubLive';
-import { Clock, RoleLine, Counter, Magnetic, HeroCanvas, Constellation,
+import { Clock, RoleLine, Counter, Magnetic, HeroCanvas,
   ContactForm, CopyEmail } from './components/ui';
 
 /* Deterministic contribution-graph snapshot visual (labelled as such). */
@@ -120,15 +120,32 @@ export default function Page() {
       <p className="eyebrow reveal">05 · Craft</p>
       <h2 className="title reveal">The<br /><em>craft</em></h2>
       <p className="lede reveal">A focused toolkit, honed in production — every tool here has shipped real features to real users.</p>
-      <Constellation />
-      <div className="craft-grid">
-        {[['i.', 'Front End', ['React', 'JavaScript', 'Redux', 'Tailwind CSS', 'Material UI', 'Bootstrap']],
-          ['ii.', 'Mobile', ['React Native', 'Redux', 'REST integration', 'JWT / OAuth flows']],
-          ['iii.', 'Back End', ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'SQL', 'Microservices']],
-          ['iv.', 'Delivery', ['Docker', 'Jenkins · CI/CD', 'Git / GitHub', 'Jest testing', 'Agile / Scrum']]].map(([rn, h, items]) =>
-          <div className="craft reveal" key={h}><span className="rn">{rn}</span><h4>{h}</h4>
-            <ul>{items.map(i => <li key={i}>{i}</li>)}</ul></div>)}
+      <div className="skill-marquee reveal" aria-hidden="true"><div className="skill-track">
+        {[0,1].map(dup => <span key={dup} className="skill-track-half">
+          {['React','Node.js','React Native','JavaScript','Express','MongoDB','Redux','Docker','CI/CD','Jest'].map(skill =>
+            <span key={skill}>{skill}<i>/</i></span>)}
+        </span>)}
+      </div></div>
+      <div className="skill-index">
+        {[
+          ['01','Front End','Interfaces people remember — component systems, state architecture and motion with restraint.',
+            [['React','home ground'],['JavaScript'],['Redux'],['Tailwind CSS'],['Material UI'],['Bootstrap']]],
+          ['02','Mobile','Rider and driver apps shipped to real users, wired to the same APIs as the web.',
+            [['React Native','shipped'],['Redux'],['REST integration'],['JWT / OAuth']]],
+          ['03','Back End','The scale layer — 10,000+ daily API requests held at 99.9% uptime.',
+            [['Node.js','scale'],['Express.js'],['REST APIs'],['MongoDB'],['SQL'],['Microservices']]],
+          ['04','Delivery','Tested, containerised and shipped properly — not thrown over the wall.',
+            [['Docker'],['Jenkins · CI/CD'],['Git / GitHub'],['Jest'],['Agile / Scrum']]],
+        ].map(([no, name, context, skills]) =>
+          <article className="skill-row reveal" key={name} tabIndex={0}>
+            <span className="s-no">{no}</span>
+            <div className="s-main"><h3>{name}</h3><p>{context}</p></div>
+            <ul className="s-list">{skills.map(([skill, note]) =>
+              <li key={skill}>{skill}{note && <em>{note}</em>}</li>)}</ul>
+            <span className="s-arrow" aria-hidden="true">↗</span>
+          </article>)}
       </div>
+      <p className="skill-note reveal">Depth where it counts — <b>React deepest</b>, Node.js close behind, everything else proven in production. No percentage bars; the work above is the evidence.</p>
     </div></section>
 
     <section id="about"><div className="wrap">

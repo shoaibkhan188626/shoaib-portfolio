@@ -51,7 +51,7 @@ export function Terminal({ close, go }) {
     if (c === 'photography') setTimeout(() => { close(); go('photography'); }, 900); };
   return <div className="overlay" onClick={close}>
     <div className="terminal" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
-      <div className="tbar"><span>shoaib@portfolio: ~</span><button onClick={close} aria-label="Close terminal" style={{color:'#a7f3d0'}}>✕</button></div>
+      <div className="tbar"><span>shoaib@portfolio: ~</span><button onClick={close} aria-label="Close terminal" style={{color:'#ffffff'}}>✕</button></div>
       <div className="tbody" ref={bodyRef}>{lines.join('\n')}</div>
       <form className="tinput" onSubmit={run}><span>➜ ~</span>
         <input autoFocus value={cmd} onChange={e=>setCmd(e.target.value)} aria-label="Terminal command" placeholder="whoami" /></form>
@@ -100,7 +100,7 @@ export function CaseStudy({ project: p, close }) {
     <div className="modal" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true"
       aria-label={p.title + p.em + ' case study'}>
       <button className="close-x" onClick={close} aria-label="Close case study">✕</button>
-      <p className="no mono" style={{color:'var(--gold)',fontSize:12,letterSpacing:'.3em',textTransform:'uppercase'}}>{p.no} · {p.cat}</p>
+      <p className="no mono" style={{color:'var(--accent)',fontSize:12,letterSpacing:'.3em',textTransform:'uppercase'}}>{p.no} · {p.cat}</p>
       <h3>{p.title}<em>{p.em}</em></h3>
       <p style={{color:'var(--muted)',marginTop:8}}>{p.sub}</p>
       <div className="tags">{p.tags.map(t=><span className="tag" key={t}>{t}</span>)}</div>
