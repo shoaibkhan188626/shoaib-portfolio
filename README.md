@@ -1,7 +1,7 @@
 # Shoaib Ullah Khan — Portfolio
 
-State-of-the-art portfolio built with **Next.js (static export)**, React, Framer Motion,
-GSAP ScrollTrigger, Lenis smooth scroll and a Three.js particle hero.
+State-of-the-art portfolio built with **Next.js (static export)**, React, CSS motion (no animation libraries),
+IntersectionObserver reveals and a lazy, pausing Three.js particle hero.
 
 Features: cinematic preloader, light/dark theme switcher, custom cursor, magnetic buttons,
 3D tilt cards, animated skill constellation, tabbed case studies

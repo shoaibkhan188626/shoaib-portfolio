@@ -44,7 +44,7 @@ h2.title em{font-style:italic;color:var(--gold)}
 @keyframes orbit{to{transform:rotate(360deg)}}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:var(--nav);border-bottom:1px solid var(--border)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(10px);background:var(--nav);border-bottom:1px solid var(--border)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.02em}
 .logo .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:#04211c;background:linear-gradient(135deg,var(--teal),var(--gold))}
@@ -101,7 +101,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);b
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:saturate(.92)}
 .portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,12,24,.45))}
 .portrait-ring{position:absolute;inset:-16px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:210px 210px 40px 40px;pointer-events:none}
-.chip{position:absolute;z-index:2;padding:12px 18px;border-radius:16px;background:var(--nav);backdrop-filter:blur(12px);border:1px solid var(--border);box-shadow:var(--shadow)}
+.chip{position:absolute;z-index:2;padding:12px 18px;border-radius:16px;background:var(--nav);border:1px solid var(--border);box-shadow:var(--shadow)}
 .chip b{font-family:'Fraunces',serif;font-size:24px;font-weight:500;display:block;line-height:1}
 .chip span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .chip.c1{left:-46px;bottom:64px}
@@ -136,7 +136,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);b
 .link-btn:hover{background:var(--teal);color:#03211c}
 .link-btn.plain{border-color:var(--border);color:var(--muted);margin-left:10px}
 .link-btn.plain:hover{color:var(--text);background:var(--surface2)}
-.visual{border-radius:28px;border:1px solid var(--border);min-height:380px;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;background:var(--bg2)}
+.visual{border-radius:28px;border:1px solid var(--border);min-height:380px;position:relative;overflow:hidden;background:var(--bg2)}
 .visual .glint{position:absolute;inset:0;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%);pointer-events:none;z-index:3}
 .visual .art{position:absolute;inset:0;display:grid;place-items:center}
 .visual .big{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(90px,12vw,150px);color:rgba(255,255,255,.14);line-height:1}
@@ -194,7 +194,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);b
 .orbit.o3{width:540px;height:540px;max-width:92vw;max-height:92vw;animation:spin 58s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinR{to{transform:rotate(-360deg)}}
-.node{position:absolute;transform:translate(-50%,-50%);padding:8px 15px;border-radius:999px;background:var(--nav);border:1px solid var(--border);font-size:13px;font-weight:540;white-space:nowrap;backdrop-filter:blur(8px)}
+.node{position:absolute;transform:translate(-50%,-50%);padding:8px 15px;border-radius:999px;background:var(--nav);border:1px solid var(--border);font-size:13px;font-weight:540;white-space:nowrap}
 .node.core{left:50%;top:50%;font-family:'Fraunces',serif;font-style:italic;font-size:30px;padding:26px 34px;border-color:var(--teal);color:var(--teal);box-shadow:0 0 60px var(--teal-dim)}
 @media(max-width:640px){.constellation{height:380px}.orbit.o3{display:none}.node{font-size:11.5px;padding:6px 11px}}
 .craft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--border);padding:38px 0 46px;color:var(--muted)
 .foot a:hover{color:var(--teal)}
 
 /* modal / palette / terminal */
-.overlay{position:fixed;inset:0;z-index:150;background:rgba(3,8,17,.72);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
+.overlay{position:fixed;inset:0;z-index:150;background:rgba(3,8,17,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .modal{width:min(760px,100%);max-height:88svh;overflow:auto;border-radius:28px;border:1px solid var(--border);background:var(--bg2);padding:clamp(28px,5vw,52px);box-shadow:var(--shadow)}
 .modal h3{font-family:'Fraunces',serif;font-weight:380;font-size:clamp(36px,6vw,58px);line-height:1.05}
 .modal h3 em{font-style:italic;color:var(--teal)}
@@ -381,7 +381,7 @@ body::after{content:'';position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .ws-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ws-hd{position:absolute;top:40px;left:12px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 9px;border-radius:999px;background:rgba(3,10,20,.62);border:1px solid rgba(45,212,191,.5);color:#a7f3d0;backdrop-filter:blur(6px)}
 .ws-count{position:absolute;top:40px;right:12px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 9px;border-radius:999px;background:rgba(3,10,20,.55);color:#eef4f8}
-.ws-sheet{position:relative;z-index:2;margin-top:auto;background:rgba(6,15,28,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:7px}
+.ws-sheet{position:relative;z-index:2;margin-top:auto;background:rgba(6,15,28,.88);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:7px}
 .ws-sheet b{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:19px}
 .ws-by{color:#9db4c6;font-size:12px}
 .ws-actions{display:flex;gap:8px;align-items:center;margin-top:6px}
@@ -423,3 +423,36 @@ body::after{content:'';position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite;vertical-align:middle}
 .repo b a:hover{color:var(--teal)}
 @media(max-width:540px){.ws-phone{width:min(215px,72vw)}.cs-tab{padding:9px 13px;font-size:13px}.mood-btn{padding:9px 15px;font-size:13px}}
+
+/* ---- Performance overhaul: CSS motion, no animation libraries ---- */
+section,header.hero{scroll-margin-top:64px}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.preloader .name span{animation:preUp .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes preUp{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.preloader .bar i{display:block;height:100%;transform-origin:left;animation:preBar 1.15s ease-in-out both}
+@keyframes preBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-anim,.hero-line{opacity:0}
+.hero.ready .hero-anim{animation:heroUp .95s cubic-bezier(.2,.8,.2,1) both}
+.hero.ready .hero-line{display:inline-block;animation:heroLine .95s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes heroLine{from{opacity:0;transform:translateY(108%)}to{opacity:1;transform:none}}
+.chip.float{animation:floatY 5s ease-in-out infinite}
+.chip.c2.float{animation-duration:5.8s;animation-direction:reverse}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.overlay{animation:fadeIn .25s ease both}
+.modal,.palette,.terminal,.lightbox-fig{animation:popIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(36px) scale(.98)}to{opacity:1;transform:none}}
+.ws-anim{animation:wsIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wsIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.cs-anim{animation:fadeUp .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.constellation.paused .orbit{animation-play-state:paused}
+.gallery .frame{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.progress{transform:scaleX(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero-anim,.hero-line{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+  .chip.float,.orbit,.cursor-ring .tick,.pill .dot,.live-dot{animation:none!important}
+  html{scroll-behavior:auto!important}
+}

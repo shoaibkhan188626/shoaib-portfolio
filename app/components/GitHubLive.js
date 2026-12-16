@@ -2,15 +2,16 @@
 /* Live GitHub data from the public REST API (no token, client-side).
    Falls back to the dated snapshot in app/data/portfolio.js if the API
    is unreachable or rate-limited — and says which one you're looking at. */
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { GH, REPOS } from '../data/portfolio';
 
 const fmtDate = iso => new Date(iso).toLocaleDateString('en-IN',
   { day: 'numeric', month: 'short', year: 'numeric' });
 
-export function useGitHub() {
+export function useGitHub(enabled) {
   const [state, setState] = useState({ live: false, user: null, repos: REPOS });
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
     (async () => {
       try {
@@ -35,13 +36,17 @@ export function useGitHub() {
       } catch (e) { /* snapshot fallback stays */ }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [enabled]);
   return state;
 }
 
-export default function GitHubCards({ contrib }) {
-  const { live, user, repos } = useGitHub();
-  return <div className="gh-grid">
+export default memo(function GitHubCards({ contrib }) {
+  const ref = useRef(null); const [near, setNear] = useState(false);
+  useEffect(() => { const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin:'400px' });
+    io.observe(el); return () => io.disconnect(); }, []);
+  const { live, user, repos } = useGitHub(near);
+  return <div className="gh-grid" ref={ref}>
     <div className="card reveal">
       <h4>{live && user
         ? `${user.public_repos} public repositories`
@@ -71,4 +76,4 @@ export default function GitHubCards({ contrib }) {
       </div>)}
     </div>
   </div>;
-}
+});

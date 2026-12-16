@@ -1,9 +1,8 @@
 'use client';
 /* Shared UI primitives + overlays (cursor, palette, terminal, lightbox).
    Page composition lives in app/page.js; content in app/data/portfolio.js. */
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, AnimatePresence, useInView, animate } from 'framer-motion';
-import { BASE, EMAIL, GH, LI, SECTIONS } from '../data/portfolio';
+import { memo, useEffect, useRef, useState } from 'react';
+import { EMAIL } from '../data/portfolio';
 
 export function useClock() {
   const [t, setT] = useState('');
@@ -14,16 +13,29 @@ export function useClock() {
   return t;
 }
 
-export function Counter({ m }) {
-  const ref = useRef(null); const inView = useInView(ref, { once:true, margin:'-60px' }); const [val, setVal] = useState(0);
-  useEffect(() => { if (!inView) return; const c = animate(0, m.v, { duration:1.8, ease:[.16,1,.3,1], onUpdate:v => setVal(v) }); return () => c.stop(); }, [inView, m.v]);
+export const Counter = memo(function Counter({ m }) {
+  const ref = useRef(null); const [val, setVal] = useState(0);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setVal(m.v); return; }
+    let raf;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now();
+      const tick = t => { const k = Math.min(1, (t - t0) / 1600); const ease = 1 - Math.pow(1 - k, 4);
+        setVal(m.v * ease); if (k < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    }, { rootMargin: '-60px' });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [m.v]);
   const shown = m.dec ? val.toFixed(m.dec) : Math.round(val).toLocaleString('en-IN');
   return <div className="metric" ref={ref}><div className="num">{m.prefix||''}{shown}{m.suffix||''}</div><p>{m.label}</p></div>;
-}
+});
 
 export function Magnetic({ children, className, href, download, onClick }) {
   const ref = useRef(null);
-  const move = e => { const r = ref.current.getBoundingClientRect(); ref.current.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`; };
+  let raf=0; const move = e => { if (raf) return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); ref.current.style.transform = `translate(${(clientX-r.left-r.width/2)*.18}px,${(clientY-r.top-r.height/2)*.28}px)`; }); };
   const leave = () => { ref.current.style.transform = ''; };
   const Tag = href ? 'a' : 'button';
   return <Tag ref={ref} href={href} download={download} onClick={onClick} className={className} onMouseMove={move} onMouseLeave={leave} style={{ transition:'transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s' }}>{children}</Tag>;
@@ -31,9 +43,9 @@ export function Magnetic({ children, className, href, download, onClick }) {
 
 export function Tilt({ children, className }) {
   const ref = useRef(null);
-  const move = e => { const r = ref.current.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+  let raf=0; const move = e => { if (raf) return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); const x=(clientX-r.left)/r.width, y=(clientY-r.top)/r.height;
     ref.current.style.transform = `perspective(1100px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg)`;
-    ref.current.style.setProperty('--gx', x*100+'%'); ref.current.style.setProperty('--gy', y*100+'%'); };
+    ref.current.style.setProperty('--gx', x*100+'%'); ref.current.style.setProperty('--gy', y*100+'%'); }); };
   const leave = () => { ref.current.style.transform = ''; };
   return <div ref={ref} className={className} onMouseMove={move} onMouseLeave={leave} style={{ transition:'transform .35s cubic-bezier(.2,.8,.2,1)' }}>{children}<div className="glint" /></div>;
 }
@@ -41,38 +53,50 @@ export function Tilt({ children, className }) {
 export function HeroCanvas() {
   const ref = useRef(null);
   useEffect(() => {
-    let renderer, raf, disposed = false;
-    (async () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let renderer, raf = 0, disposed = false, visible = true, last = 0, cleanup = null;
+    const start = async () => {
       const THREE = await import('three');
       if (disposed || !ref.current) return;
       const canvas = ref.current;
-      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:false, powerPreference:'low-power' });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
       const scene = new THREE.Scene();
       const cam = new THREE.PerspectiveCamera(58, 1, .1, 100); cam.position.z = 15;
-      const N = innerWidth < 700 ? 420 : 900;
-      const pos = new Float32Array(N*3);
+      const N = innerWidth < 700 ? 220 : 380;
+      const pos = new Float32Array(N*3), col = new Float32Array(N*3);
+      const teal = new THREE.Color(0x2dd4bf), gold = new THREE.Color(0xd4af6a);
       for (let i=0;i<N;i++){ const r=4+Math.random()*8, th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
-        pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=r*Math.sin(ph)*Math.sin(th)*.62; pos[i*3+2]=r*Math.cos(ph)-2; }
-      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
-      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color:0x2dd4bf, size:.055, transparent:true, opacity:.75 }));
-      const gold = new THREE.Points(geo.clone(), new THREE.PointsMaterial({ color:0xd4af6a, size:.035, transparent:true, opacity:.5 }));
-      gold.rotation.z = 2.1; scene.add(pts, gold);
+        pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=r*Math.sin(ph)*Math.sin(th)*.62; pos[i*3+2]=r*Math.cos(ph)-2;
+        const c = i % 3 === 0 ? gold : teal; col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b; }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size:.06, transparent:true, opacity:.7, vertexColors:true, depthWrite:false }));
+      scene.add(pts);
       let mx=0,my=0;
       const onMove = e => { mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); };
-      addEventListener('pointermove', onMove);
-      const resize = () => { const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); };
+      addEventListener('pointermove', onMove, { passive:true });
+      const resize = () => { const w=canvas.clientWidth,h=canvas.clientHeight; if(w&&h){ renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); } };
       resize(); addEventListener('resize', resize);
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const tick = t => { if (disposed) return;
-        pts.rotation.y = t*.000045 + mx*.5; pts.rotation.x = my*.35;
-        gold.rotation.y = -t*.00003 + mx*.3;
-        renderer.render(scene, cam);
-        if (!reduced) raf = requestAnimationFrame(tick); };
-      raf = requestAnimationFrame(tick);
-      canvas._cleanup = () => { removeEventListener('pointermove', onMove); removeEventListener('resize', resize); geo.dispose(); renderer.dispose(); };
-    })();
-    return () => { disposed = true; cancelAnimationFrame(raf); ref.current?._cleanup?.(); };
+      const tick = t => { raf = 0; if (disposed || !visible || document.hidden) return;
+        if (t - last >= 33) { last = t;
+          pts.rotation.y = t*.000045 + mx*.5; pts.rotation.x = my*.35;
+          renderer.render(scene, cam); }
+        raf = requestAnimationFrame(tick); };
+      const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
+      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); });
+      io.observe(canvas);
+      document.addEventListener('visibilitychange', kick);
+      kick();
+      cleanup = () => { io.disconnect(); document.removeEventListener('visibilitychange', kick);
+        removeEventListener('pointermove', onMove); removeEventListener('resize', resize);
+        geo.dispose(); renderer.dispose(); };
+    };
+    const idle = window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 350);
+    return () => { disposed = true; cancelAnimationFrame(raf);
+      if (window.cancelIdleCallback) cancelIdleCallback(idle); else clearTimeout(idle);
+      cleanup?.(); };
   }, []);
   return <canvas ref={ref} className="three" aria-hidden="true" />;
 }
@@ -82,34 +106,39 @@ export function Cursor() {
   useEffect(() => {
     if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.body.classList.add('custom-cursor');
-    let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf;
+    let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf=0,hov=false;
+    const loop = () => { raf=0; rx+=(x-rx)*.16; ry+=(y-ry)*.16;
+      if (ring.current) ring.current.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      if (Math.abs(x-rx)>.4 || Math.abs(y-ry)>.4) raf=requestAnimationFrame(loop); };
     const move = e => { x=e.clientX; y=e.clientY;
       if (dot.current) dot.current.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
-      const hov = e.target.closest('a,button,input,select,textarea,.visual');
-      ring.current?.classList.toggle('hovering', !!hov); };
-    const loop = () => { rx+=(x-rx)*.16; ry+=(y-ry)*.16;
-      if (ring.current) ring.current.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-      raf=requestAnimationFrame(loop); };
-    addEventListener('pointermove', move); raf=requestAnimationFrame(loop);
+      const h = !!(e.target.closest && e.target.closest('a,button,input,select,textarea,.visual'));
+      if (h !== hov) { hov = h; ring.current?.classList.toggle('hovering', h); }
+      if (!raf) raf=requestAnimationFrame(loop); };
+    addEventListener('pointermove', move, { passive:true });
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); document.body.classList.remove('custom-cursor'); };
   }, []);
   return <><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring}><span className="tick" /></div></>;
 }
 
-export function Constellation() {
+export const Constellation = memo(function Constellation() {
+  const ref = useRef(null);
+  useEffect(() => { const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('paused', !e.isIntersecting));
+    io.observe(el); return () => io.disconnect(); }, []);
   const rings = [
     { cls:'o1', items:['React Native','Redux'] },
     { cls:'o2', items:['Node.js','JavaScript','Express.js','MongoDB'] },
     { cls:'o3', items:['Jest','REST APIs','Tailwind CSS','Docker · CI/CD','Microservices'] },
   ];
-  return <div className="constellation reveal" aria-label="Skill constellation centred on React">
+  return <div ref={ref} className="constellation reveal paused" aria-label="Skill constellation centred on React">
     {rings.map(r => <div key={r.cls} className={'orbit '+r.cls}>
       {r.items.map((s,i) => { const a=(i/r.items.length)*Math.PI*2;
         return <span key={s} className="node" style={{ left:(50+50*Math.cos(a))+'%', top:(50+50*Math.sin(a))+'%' }}>{s}</span>; })}
     </div>)}
     <span className="node core">React</span>
   </div>;
-}
+});
 
 export function ContactForm() {
   const [f, setF] = useState({ name:'', company:'', about:'A full-time role', msg:'' });
@@ -133,88 +162,35 @@ export function ContactForm() {
   </form>;
 }
 
-export function Palette({ close, go, toggleTheme, openTerminal }) {
-  const [q, setQ] = useState(''); const [sel, setSel] = useState(0);
-  const actions = [
-    ...SECTIONS.map(([id,label]) => ({ label:'Go to ' + label, hint:'section', run:()=>go(id) })),
-    { label:'Download résumé (PDF)', hint:'file', run:()=>{ close(); location.href = BASE + '/Shoaib-Ullah-Khan-Resume.pdf'; } },
-    { label:'Copy email address', hint:EMAIL, run:()=>{ navigator.clipboard?.writeText(EMAIL); close(); } },
-    { label:'Open GitHub', hint:'external', run:()=>{ close(); open(GH,'_blank'); } },
-    { label:'Open LinkedIn', hint:'external', run:()=>{ close(); open(LI,'_blank'); } },
-    { label:'Toggle light / dark theme', hint:'theme', run:()=>{ toggleTheme(); close(); } },
-    { label:'Open terminal', hint:'easter egg', run:openTerminal },
-  ];
-  const filtered = actions.filter(a => a.label.toLowerCase().includes(q.toLowerCase()));
-  useEffect(() => setSel(0), [q]);
-  const key = e => { if (e.key==='ArrowDown'){e.preventDefault();setSel(s=>Math.min(s+1,filtered.length-1));}
-    if (e.key==='ArrowUp'){e.preventDefault();setSel(s=>Math.max(s-1,0));}
-    if (e.key==='Enter' && filtered[sel]) filtered[sel].run(); };
-  return <motion.div className="overlay" style={{placeItems:'start center'}} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={close}>
-    <motion.div className="palette" initial={{y:-24,opacity:0}} animate={{y:0,opacity:1}} exit={{y:-16,opacity:0}} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
-      <input autoFocus value={q} onChange={e=>setQ(e.target.value)} onKeyDown={key} placeholder="Jump to a section, download the résumé…" aria-label="Command palette" />
-      <div>{filtered.map((a,i) => <button key={a.label} className={'item'+(i===sel?' sel':'')} onMouseEnter={()=>setSel(i)} onClick={a.run}>
-        <span>{a.label}</span><span className="kbd">{a.hint}</span></button>)}
-        {!filtered.length && <p className="item">Nothing matches — try “work” or “resume”.</p>}</div>
-      <div className="foot-hint"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
-    </motion.div>
-  </motion.div>;
-}
 
-export function Terminal({ close, go }) {
-  const [lines, setLines] = useState(['Welcome to shoaib@portfolio — type "help" to begin.']);
-  const [cmd, setCmd] = useState(''); const bodyRef = useRef(null);
-  useEffect(() => { bodyRef.current?.scrollTo(0, 99999); }, [lines]);
-  const run = e => { e.preventDefault(); const c = cmd.trim().toLowerCase(); setCmd('');
-    const out = { help:'whoami · skills · projects · photography · contact · hire --now · clear · exit',
-      whoami:'Shoaib Ullah Khan — Full Stack MERN Developer, Nanded, India. 4 years, 20,000 users, 99.9% uptime.',
-      skills:'React · React Native · Node.js · Express · MongoDB · Redux · Jest · Docker · CI/CD',
-      projects:'WallSync · SimpleChime · Shahen apps · Ever Shop · Hit Radio — scroll to Selected work.',
-      photography:'My other craft — opening the gallery…',
-      contact:EMAIL + ' · ' + GH,
-      'hire --now':'Excellent decision. Opening contact section…',
-      sudo:'Nice try. This portfolio runs on charm, not root.' }[c];
-    if (c === 'clear') return setLines([]);
-    if (c === 'exit') return close();
-    setLines(l => [...l, '➜ ~ ' + cmd, out || `command not found: ${c} — try "help"`]);
-    if (c === 'hire --now') setTimeout(() => { close(); go('contact'); }, 900);
-    if (c === 'projects') setTimeout(() => { close(); go('work'); }, 900);
-    if (c === 'photography') setTimeout(() => { close(); go('photography'); }, 900); };
-  return <motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={close}>
-    <motion.div className="terminal" initial={{y:44,opacity:0,scale:.97}} animate={{y:0,opacity:1,scale:1}} exit={{y:30,opacity:0}} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
-      <div className="tbar"><span>shoaib@portfolio: ~</span><button onClick={close} aria-label="Close terminal" style={{color:'#a7f3d0'}}>✕</button></div>
-      <div className="tbody" ref={bodyRef}>{lines.join('\n')}</div>
-      <form className="tinput" onSubmit={run}><span>➜ ~</span>
-        <input autoFocus value={cmd} onChange={e=>setCmd(e.target.value)} aria-label="Terminal command" placeholder="whoami" /></form>
-    </motion.div>
-  </motion.div>;
-}
-
-export function Lightbox({ photos, index, setIndex, close }) {
-  const ph = photos[index];
-  const prev = useCallback(() => setIndex((index - 1 + photos.length) % photos.length), [index, photos.length, setIndex]);
-  const next = useCallback(() => setIndex((index + 1) % photos.length), [index, photos.length, setIndex]);
+export const Clock = memo(function Clock({ className }) {
+  const t = useClock();
+  return <span className={className}>{t} IST</span>;
+});
+const ROLES = ['Full Stack MERN Developer','React \u00b7 React Native \u00b7 Node.js','crafting delightful interfaces','shipping like a founder'];
+export const RoleLine = memo(function RoleLine() {
+  const [role, setRole] = useState('');
   useEffect(() => {
-    const onKey = e => { if (e.key === 'ArrowLeft') prev(); if (e.key === 'ArrowRight') next(); };
-    addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey);
-  }, [prev, next]);
-  return <motion.div className="overlay lightbox" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={close}>
-    <motion.figure className="lightbox-fig" initial={{y:36,opacity:0,scale:.98}} animate={{y:0,opacity:1,scale:1}} exit={{y:24,opacity:0}}
-      transition={{type:'spring',stiffness:210,damping:26}} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true"
-      aria-label={ph.title || 'Photograph by Shoaib Ullah Khan'}>
-      <button className="close-x" onClick={close} aria-label="Close photo">✕</button>
-      <AnimatePresence mode="wait">
-        <motion.img key={ph.src} src={BASE+'/'+ph.src} alt={ph.title||'Photograph by Shoaib Ullah Khan'}
-          initial={{opacity:0,scale:.985}} animate={{opacity:1,scale:1}} exit={{opacity:0}} transition={{duration:.35}} />
-      </AnimatePresence>
-      <figcaption>
-        <div><b>{ph.title || ('Frame ' + String(index+1).padStart(2,'0'))}</b>
-          {ph.caption && <p>{ph.caption}</p>}{ph.meta && <span className="mono">{ph.meta}</span>}</div>
-        <div className="lightbox-nav">
-          <button onClick={prev} aria-label="Previous photo">←</button>
-          <span className="mono">{index+1} / {photos.length}</span>
-          <button onClick={next} aria-label="Next photo">→</button>
-        </div>
-      </figcaption>
-    </motion.figure>
-  </motion.div>;
-}
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setRole(ROLES[0]); return; }
+    let ri=0, ci=0, del=false, timer;
+    const step = () => { const word = ROLES[ri];
+      if (!del) { ci++; setRole(word.slice(0,ci)); if (ci===word.length){ del=true; timer=setTimeout(step,1900); return; } timer=setTimeout(step,52); }
+      else { ci--; setRole(word.slice(0,ci)); if (ci===0){ del=false; ri=(ri+1)%ROLES.length; timer=setTimeout(step,320); return; } timer=setTimeout(step,26); } };
+    timer = setTimeout(step, 900); return () => clearTimeout(timer);
+  }, []);
+  return <div className="role-line">{role}<span className="caret" /></div>;
+});
+export const ProgressBar = memo(function ProgressBar() {
+  const ref = useRef(null);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => { raf = 0; const h = document.documentElement;
+      const max = h.scrollHeight - innerHeight;
+      if (ref.current) ref.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update(); addEventListener('scroll', onScroll, { passive:true });
+    addEventListener('resize', onScroll);
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  return <div className="progress" ref={ref} />;
+});
