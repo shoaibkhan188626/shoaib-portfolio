@@ -56,7 +56,7 @@ export default function Page() {
               <span className="line"><span className="hero-line" style={{ animationDelay: '.2s' }}><em>Ullah Khan</em></span></span>
             </h1>
             <RoleLine />
-            <p className="intro">Four years turning ambitious ideas into production software — healthcare platforms, mobility apps and commerce systems serving <b>20,000 users</b> at <b>99.9% uptime</b>. React is my home ground; Node.js is where I make it scale.</p>
+            <p className="intro">Four years turning ambitious ideas into production software — healthcare platforms, mobility apps and commerce systems — platforms scaled to <b>20,000 active users</b> at <b>99.9% uptime</b>, with apps at 50K+ and 100K+ Play Store downloads. React is my home ground; Node.js is where I make it scale.</p>
             <div className="cta-row">
               <Magnetic className="btn primary" href="#work">Explore my work ↓</Magnetic>
               <Magnetic className="btn ghost" href={BASE + '/Shoaib-Ullah-Khan-Resume.pdf'} download>Download résumé · PDF</Magnetic>
@@ -71,13 +71,13 @@ export default function Page() {
             <div className="portrait-ring" />
             <div className="portrait"><img src={BASE + '/shoaib-portrait.webp'} fetchPriority="high" decoding="async" alt="Shoaib Ullah Khan in a suit and tie" /></div>
             <div className="chip c1 float"><b>~4 years</b><span>Shipping products</span></div>
-            <div className="chip c2 float"><b>20,000</b><span>Users served</span></div>
+            <div className="chip c2 float"><b>20,000</b><span>Active users scaled to</span></div>
           </div>
         </div>
         <div className="avail">
           <span><b>Open to remote worldwide</b> · IST (UTC+5:30), flexible overlap across time zones</span>
           <Clock className="clock" />
-          <span><b>Immediate joiner</b> · relocation open · Nanded, India</span>
+          <span>Relocation open · Nanded, India</span>
         </div>
       </div>
     </header>
@@ -121,14 +121,17 @@ export default function Page() {
     <section id="experience"><div className="wrap">
       <p className="eyebrow reveal">04 · Experience</p>
       <h2 className="title reveal">The<br /><em>journey</em></h2>
-      <p className="lede reveal">From first storefront to full-stack ownership — four years, three teams, one standard: ship it properly.</p>
+      <p className="lede reveal">From first storefront to full-stack ownership — four years, three teams, and an independent build since — one standard: ship it properly.</p>
       <div className="timeline">
+        <div className="job reveal"><p className="when">Jun 2025 — Now · Independent</p>
+          <h4>Founder-Developer <span>· WallSync</span></h4><p className="where">Independent product build</p>
+          <p>Building <b>WallSync</b> end to end since Falkondata — a React Native wallpaper app and its Node.js/Express backend, seven licence-clean providers, 288 automated tests, founder-approved merges. Open to the right team; building properly until then.</p><p className="stack-line">Stack: React Native · Node.js · Express · Kotlin · REST APIs</p></div>
         <div className="job reveal"><p className="when">Apr 2025 — May 2025 · Remote</p>
           <h4>Full Stack Developer <span>· Falkondata</span></h4><p className="where">Falkon Data Solutions</p>
           <p>Built on <b>SimpleChime</b>, a healthcare CRM and appointment platform — full-stack features across React interfaces and Node.js APIs in a domain where uptime and accuracy are non-negotiable.</p><p className="stack-line">Stack: React · Node.js · Express · MongoDB · REST APIs</p></div>
         <div className="job reveal"><p className="when">Nov 2022 — Feb 2025 · Hyderabad</p>
-          <h4>Full Stack (MERN) Developer <span>· Intware Technology</span></h4><p className="where">Mobility products — Shahen</p>
-          <p>The deep end: <b>React Native rider and Captain/driver apps</b> plus the MERN services behind them. Scaled platforms from <b>10,000 to 20,000 users</b>, handled <b>10,000+ daily API requests</b>, held <b>99.9% uptime</b> and cut API response times by up to <b>50%</b>.</p><p className="stack-line">Stack: React Native · React · Node.js · MongoDB · Redux</p></div>
+          <h4>Full Stack (MERN) Developer <span>· Intware Technology</span></h4><p className="where">Mobility & media products — Shahen · Hit Radio</p>
+          <p>The deep end: <b>React Native rider and Captain/driver apps</b> plus the MERN services behind them. Scaled platforms from <b>10,000 to 20,000 users</b>, handled <b>10,000+ daily API requests</b>, held <b>99.9% uptime</b> and cut API response times by up to <b>50%</b>. Also shipped <b>Hit Radio</b>, a live streaming app with a CMS behind it — now at <b>100K+ downloads</b> on Google Play.</p><p className="stack-line">Stack: React Native · React · Node.js · MongoDB · Redux</p></div>
         <div className="job reveal"><p className="when">Sep 2021 — Nov 2022 · Nanded</p>
           <h4>Front End Developer <span>· Tekisky Pvt. Ltd.</span></h4><p className="where">E-commerce — Ever Shop</p>
           <p>Started in the browser and fell for it — crafting the <b>Ever Shop</b> e-commerce experience and learning that great front ends are equal parts engineering and empathy.</p><p className="stack-line">Stack: React · JavaScript · HTML · CSS · REST APIs</p></div>

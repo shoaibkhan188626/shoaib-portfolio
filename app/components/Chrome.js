@@ -95,7 +95,7 @@ export default function Chrome() {
         <a key={id} href={'#' + id} onClick={e => { e.preventDefault(); go(id); }}>{label}</a>)}</div>
       <div className="nav-actions">
         <span className="pill"><span className="dot" />Open to work · Immediate</span>
-        <button className="icon-btn" onClick={() => setPalette(true)} aria-label="Open command palette">
+        <button className="cmdk-btn" onClick={() => setPalette(true)} aria-label="Open command palette">
           <span className="kbd">Ctrl K</span>
         </button>
         <button className="icon-btn" onClick={toggleTheme}

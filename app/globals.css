@@ -603,3 +603,17 @@ html.js .sphere-fallback{display:none}
 .shots img:last-child{transform:translateY(22px)}
 .play-stats{font-family:var(--font-mono),ui-monospace,monospace;font-size:12px;
   letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:-8px 0 24px}
+
+/* sphere: solid black disc behind the globe, ascii around it */
+.skill-sphere::after{content:"";position:absolute;z-index:0;pointer-events:none;
+  left:50%;top:calc(50% - 22px);transform:translate(-50%,-50%);
+  width:min(64vw,440px);aspect-ratio:1;border-radius:50%;
+  background:var(--bg);box-shadow:0 0 90px 46px var(--bg)}
+
+/* Ctrl K pill: one border, no square chip poking out of a circle */
+.cmdk-btn{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);
+  display:grid;place-items:center;background:var(--surface);
+  transition:transform .3s,border-color .3s}
+.cmdk-btn:hover{border-color:var(--accent)}
+.cmdk-btn .kbd{border:0;padding:0}
+@media(max-width:640px){.cmdk-btn{display:none}}

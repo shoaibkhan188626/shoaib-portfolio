@@ -26,7 +26,7 @@ export const PROJECTS = [
       build:'Full-stack features across React interfaces and Node.js APIs for a healthcare CRM and appointment platform at Falkon Data Solutions, plus Playwright QA automation to guard the flows that matter.',
       arch:'REST APIs over MongoDB with careful validation at the edges; interfaces designed for front-desk speed — few clicks, clear states, no ambiguity about what is booked.',
       decisions:'Reliability over novelty: predictable data flow, tested critical paths, and honest error states instead of silent failures.',
-      results:'Production healthcare software shipped in a domain where uptime and accuracy are non-negotiable — and the seed of my own healthcare ecosystem work.' } },
+      results:'Production healthcare software shipped in a domain where uptime and accuracy are non-negotiable. My scope was full-stack features and QA automation within an existing product team — not the whole platform — and it seeded my own healthcare ecosystem work.' } },
   { id:'shahen', no:'№ 03', cat:'Mobility', title:'Shahen', em:'apps', sub:'Intware Technology · Rider + Captain/driver apps',
     desc:'Two-sided mobility, built for both ends of the trip: the Shahen user app and the Captain driver app in React Native, powered by Node.js services handling real daily demand.',
     tags:['React Native','Redux','Node.js','Express.js','JWT / OAuth'], cls:'v-mobility', glyph:'➤',
@@ -37,7 +37,7 @@ export const PROJECTS = [
       build:'React Native rider and Captain/driver apps plus the MERN services behind them, across two years at Intware Technology.',
       arch:'Redux for predictable cross-screen state, JWT/OAuth-secured APIs, Node.js/Express services with MongoDB, optimised until API response times dropped by up to 50%.',
       decisions:'Optimise the hot paths first, measure before and after, and never let a pretty screen hide a slow request.',
-      results:'Live on Google Play in Saudi Arabia — Shahen at 50K+ downloads and Shahen Captain at 10K+. Platforms scaled from 10,000 to 20,000 users, 10,000+ daily API requests, 99.9% uptime maintained.' } },
+      results:'Live on Google Play in Saudi Arabia — Shahen at 50K+ downloads and Shahen Captain at 10K+ (store totals). Separately, the platform\'s active user base grew from 10,000 to 20,000 during my time on it, handling 10,000+ daily API requests at 99.9% uptime. My scope: the rider and Captain apps and the MERN services behind them.' } },
   { id:'evershop', no:'№ 04', cat:'E-commerce', title:'Ever', em:'Shop', sub:'Tekisky Pvt. Ltd. · E-commerce storefront',
     desc:'Where it began — a complete e-commerce front end, obsessing over the details shoppers feel: speed, clarity, and a checkout flow that never gets in the way.',
     tags:['React','JavaScript','Tailwind CSS','Bootstrap'], cls:'v-shop', glyph:'✦',
@@ -60,7 +60,7 @@ export const PROJECTS = [
 ];
 
 export const METRICS = [
-  { v:20000, fmt:'comma', label:'Users on platforms I scaled — grown from 10,000' },
+  { v:20000, fmt:'comma', label:'Active users on platforms I scaled — grown from 10,000 (store downloads: 50K+ / 100K+)' },
   { v:10000, suffix:'+', fmt:'comma', label:'Daily API requests handled in production' },
   { v:99.9, suffix:'%', dec:1, label:'Uptime maintained across live services' },
   { v:50, prefix:'−', suffix:'%', label:'API response times, cut through optimisation' },
