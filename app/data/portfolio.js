@@ -69,7 +69,7 @@ export const REPOS = [
   { name:'ecom-backend', desc:'E-commerce backend services — catalogue, orders and APIs.', lang:'JavaScript', when:'22 Jan 2026' },
 ];
 
-export const SECTIONS = [['top','Top'],['impact','Impact'],['work','Work'],['github','GitHub'],['experience','Experience'],['craft','Craft'],['about','About'],['photography','Photography'],['contact','Contact']];
+export const SECTIONS = [['top','Top'],['impact','Impact'],['work','Work'],['github','GitHub'],['experience','Experience'],['craft','Craft'],['about','About'],['contact','Contact'],['photography','Photography']];
 
 /* Photography — Shoaib's own captures.
    Drop his photos into public/photography/ and add one entry per photo:

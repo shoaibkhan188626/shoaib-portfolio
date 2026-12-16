@@ -13,29 +13,40 @@ export function useClock() {
   return t;
 }
 
+const fmtMetric = (m, v) =>
+  (m.prefix || '') + (m.dec ? v.toFixed(m.dec) : Math.round(v).toLocaleString('en-IN')) + (m.suffix || '');
+
 export const Counter = memo(function Counter({ m }) {
-  const ref = useRef(null); const [val, setVal] = useState(0);
+  const ref = useRef(null);
+  const numRef = useRef(null);
   useEffect(() => {
-    const el = ref.current; if (!el) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setVal(m.v); return; }
-    let raf;
+    const el = ref.current, num = numRef.current;
+    if (!el || !num) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // final value already rendered
+    let raf = 0;
     const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; io.disconnect();
+      if (!e.isIntersecting) return;
+      io.disconnect();
       const t0 = performance.now();
-      const tick = t => { const k = Math.min(1, (t - t0) / 1600); const ease = 1 - Math.pow(1 - k, 4);
-        setVal(m.v * ease); if (k < 1) raf = requestAnimationFrame(tick); };
+      const tick = t => {
+        const k = Math.min(1, (t - t0) / 1400);
+        const ease = 1 - Math.pow(1 - k, 4);
+        num.textContent = fmtMetric(m, m.v * ease); // direct DOM write, no re-render
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
       raf = requestAnimationFrame(tick);
     }, { rootMargin: '-60px' });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [m.v]);
-  const shown = m.dec ? val.toFixed(m.dec) : Math.round(val).toLocaleString('en-IN');
-  return <div className="metric" ref={ref}><div className="num">{m.prefix||''}{shown}{m.suffix||''}</div><p>{m.label}</p></div>;
+  }, [m]);
+  return <div className="metric" ref={ref}>
+    <div className="num" ref={numRef}>{fmtMetric(m, m.v)}</div><p>{m.label}</p>
+  </div>;
 });
 
 export function Magnetic({ children, className, href, download, onClick }) {
   const ref = useRef(null);
-  let raf=0; const move = e => { if (raf) return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); ref.current.style.transform = `translate(${(clientX-r.left-r.width/2)*.18}px,${(clientY-r.top-r.height/2)*.28}px)`; }); };
+  let raf=0; const move = e => { if (raf || e.pointerType === 'touch') return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); ref.current.style.transform = `translate(${(clientX-r.left-r.width/2)*.12}px,${(clientY-r.top-r.height/2)*.18}px)`; }); };
   const leave = () => { ref.current.style.transform = ''; };
   const Tag = href ? 'a' : 'button';
   return <Tag ref={ref} href={href} download={download} onClick={onClick} className={className} onMouseMove={move} onMouseLeave={leave} style={{ transition:'transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s' }}>{children}</Tag>;
@@ -43,8 +54,8 @@ export function Magnetic({ children, className, href, download, onClick }) {
 
 export function Tilt({ children, className }) {
   const ref = useRef(null);
-  let raf=0; const move = e => { if (raf) return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); const x=(clientX-r.left)/r.width, y=(clientY-r.top)/r.height;
-    ref.current.style.transform = `perspective(1100px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg)`;
+  let raf=0; const move = e => { if (raf || e.pointerType === 'touch') return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); const x=(clientX-r.left)/r.width, y=(clientY-r.top)/r.height;
+    ref.current.style.transform = `perspective(1100px) rotateY(${(x-.5)*5}deg) rotateX(${(.5-y)*5}deg)`;
     ref.current.style.setProperty('--gx', x*100+'%'); ref.current.style.setProperty('--gy', y*100+'%'); }); };
   const leave = () => { ref.current.style.transform = ''; };
   return <div ref={ref} className={className} onMouseMove={move} onMouseLeave={leave} style={{ transition:'transform .35s cubic-bezier(.2,.8,.2,1)' }}>{children}<div className="glint" /></div>;
@@ -53,52 +64,67 @@ export function Tilt({ children, className }) {
 export function HeroCanvas() {
   const ref = useRef(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let renderer, raf = 0, disposed = false, visible = true, last = 0, cleanup = null;
-    const start = async () => {
-      const THREE = await import('three');
-      if (disposed || !ref.current) return;
-      const canvas = ref.current;
-      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:false, powerPreference:'low-power' });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
-      const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(58, 1, .1, 100); cam.position.z = 15;
-      const N = innerWidth < 700 ? 220 : 380;
-      const pos = new Float32Array(N*3), col = new Float32Array(N*3);
-      const teal = new THREE.Color(0x2dd4bf), gold = new THREE.Color(0xd4af6a);
-      for (let i=0;i<N;i++){ const r=4+Math.random()*8, th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
-        pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=r*Math.sin(ph)*Math.sin(th)*.62; pos[i*3+2]=r*Math.cos(ph)-2;
-        const c = i % 3 === 0 ? gold : teal; col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b; }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
-      geo.setAttribute('color', new THREE.BufferAttribute(col,3));
-      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size:.06, transparent:true, opacity:.7, vertexColors:true, depthWrite:false }));
-      scene.add(pts);
-      let mx=0,my=0;
-      const onMove = e => { mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); };
-      addEventListener('pointermove', onMove, { passive:true });
-      const resize = () => { const w=canvas.clientWidth,h=canvas.clientHeight; if(w&&h){ renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); } };
-      resize(); addEventListener('resize', resize);
-      const tick = t => { raf = 0; if (disposed || !visible || document.hidden) return;
-        if (t - last >= 33) { last = t;
-          pts.rotation.y = t*.000045 + mx*.5; pts.rotation.x = my*.35;
-          renderer.render(scene, cam); }
-        raf = requestAnimationFrame(tick); };
-      const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); });
-      io.observe(canvas);
-      document.addEventListener('visibilitychange', kick);
-      kick();
-      cleanup = () => { io.disconnect(); document.removeEventListener('visibilitychange', kick);
-        removeEventListener('pointermove', onMove); removeEventListener('resize', resize);
-        geo.dispose(); renderer.dispose(); };
+    const canvas = ref.current;
+    if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let raf = 0, visible = true, last = 0, w = 0, h = 0, mx = 0, my = 0;
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
+    const N = innerWidth < 700 ? 48 : 90;
+    const dots = Array.from({ length: N }, (_, i) => ({
+      x: Math.random(), y: Math.random(),
+      r: .8 + Math.random() * 1.7,
+      vx: (Math.random() - .5) * .00022,
+      vy: -(.00012 + Math.random() * .0003),
+      gold: i % 3 === 0,
+      a: .35 + Math.random() * .45,
+      depth: .4 + Math.random() * .6,
+    }));
+    const resize = () => {
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     };
-    const idle = window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 350);
-    return () => { disposed = true; cancelAnimationFrame(raf);
-      if (window.cancelIdleCallback) cancelIdleCallback(idle); else clearTimeout(idle);
-      cleanup?.(); };
+    resize();
+    const draw = t => {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      if (t - last >= 33) { // ~30fps is plenty for drifting dust
+        last = t;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x += d.vx; d.y += d.vy;
+          if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); }
+          if (d.x < -.02) d.x = 1.02; else if (d.x > 1.02) d.x = -.02;
+          const px = d.x * w + mx * 18 * d.depth;
+          const py = d.y * h + my * 12 * d.depth;
+          ctx.beginPath();
+          ctx.arc(px, py, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = d.gold
+            ? `rgba(212,175,106,${d.a})`
+            : `rgba(45,212,191,${d.a})`;
+          ctx.fill();
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw); };
+    const onMove = e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); });
+    io.observe(canvas);
+    addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', kick);
+    kick();
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      removeEventListener('pointermove', onMove);
+      removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', kick);
+    };
   }, []);
-  return <canvas ref={ref} className="three" aria-hidden="true" />;
+  return <canvas ref={ref} className="hero-canvas" aria-hidden="true" />;
 }
 
 export function Cursor() {
@@ -107,7 +133,7 @@ export function Cursor() {
     if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.body.classList.add('custom-cursor');
     let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf=0,hov=false;
-    const loop = () => { raf=0; rx+=(x-rx)*.16; ry+=(y-ry)*.16;
+    const loop = () => { raf=0; rx+=(x-rx)*.22; ry+=(y-ry)*.22;
       if (ring.current) ring.current.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
       if (Math.abs(x-rx)>.4 || Math.abs(y-ry)>.4) raf=requestAnimationFrame(loop); };
     const move = e => { x=e.clientX; y=e.clientY;
@@ -118,7 +144,7 @@ export function Cursor() {
     addEventListener('pointermove', move, { passive:true });
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); document.body.classList.remove('custom-cursor'); };
   }, []);
-  return <><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring}><span className="tick" /></div></>;
+  return <><div className="cursor-dot" ref={dot} /><div className="cursor-ring" ref={ring} /></>;
 }
 
 export const Constellation = memo(function Constellation() {
@@ -176,7 +202,7 @@ export const RoleLine = memo(function RoleLine() {
     const step = () => { const word = ROLES[ri];
       if (!del) { ci++; setRole(word.slice(0,ci)); if (ci===word.length){ del=true; timer=setTimeout(step,1900); return; } timer=setTimeout(step,52); }
       else { ci--; setRole(word.slice(0,ci)); if (ci===0){ del=false; ri=(ri+1)%ROLES.length; timer=setTimeout(step,320); return; } timer=setTimeout(step,26); } };
-    timer = setTimeout(step, 900); return () => clearTimeout(timer);
+    timer = setTimeout(step, 250); return () => clearTimeout(timer);
   }, []);
   return <div className="role-line">{role}<span className="caret" /></div>;
 });
@@ -194,3 +220,13 @@ export const ProgressBar = memo(function ProgressBar() {
   }, []);
   return <div className="progress" ref={ref} />;
 });
+
+export function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  return <button className="link-btn plain" style={{ marginLeft: 0 }}
+    onClick={() => {
+      navigator.clipboard?.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    }}>{copied ? 'Copied \u2713' : 'Copy'}</button>;
+}
