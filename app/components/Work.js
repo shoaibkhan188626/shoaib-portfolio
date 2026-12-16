@@ -31,6 +31,7 @@ export default function Work() {
         <button className="link-btn" onClick={() => setModal(p)}>Read the case study →</button>
         {p.link && <a className="link-btn plain" href={p.link} target="_blank" rel="noreferrer">View on GitHub ↗</a>}
         {p.play && <a className="link-btn plain" href={p.play} target="_blank" rel="noreferrer">View on Google Play ↗</a>}
+        {p.site && <a className="link-btn plain" href={p.site} target="_blank" rel="noreferrer">Visit live product ↗</a>}
       </div>
       <Tilt className={'visual reveal ' + p.cls}>
         <div className="art">{p.phone ? <WallSyncPhone /> : p.shots
