@@ -24,6 +24,7 @@ export default function Chrome() {
   const [palette, setPalette] = useState(false);
   const [terminal, setTerminal] = useState(false);
   const [active, setActive] = useState('top');
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => { setTheme(document.documentElement.dataset.theme || 'dark'); }, []);
 
@@ -56,7 +57,7 @@ export default function Chrome() {
     return () => io.disconnect();
   }, []);
 
-  const go = useCallback(id => { setPalette(false); goTo(id); }, []);
+  const go = useCallback(id => { setPalette(false); setMenu(false); goTo(id); }, []);
 
   useEffect(() => {
     let typed = '';
@@ -64,7 +65,7 @@ export default function Chrome() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault(); setPalette(p => !p); return;
       }
-      if (e.key === 'Escape') { setPalette(false); setTerminal(false); return; }
+      if (e.key === 'Escape') { setPalette(false); setTerminal(false); setMenu(false); return; }
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       typed = (typed + e.key.toLowerCase()).slice(-6);
@@ -101,8 +102,21 @@ export default function Chrome() {
         <button className="icon-btn" onClick={toggleTheme}
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           aria-pressed={theme === 'light'}>{theme === 'dark' ? '☀' : '☾'}</button>
+        <button className={'menu-btn' + (menu ? ' open' : '')} onClick={() => setMenu(m => !m)}
+          aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}
+          aria-controls="mobile-menu"><span /><span /></button>
       </div>
-    </div></nav>
+    </div>
+    {/* Origin-aware: the panel grows out of the menu button (top-right),
+        it never just appears. Mobile only — desktop keeps inline links. */}
+    <div id="mobile-menu" className={'mobile-menu' + (menu ? ' open' : '')}
+      aria-hidden={!menu}>
+      {SECTIONS.slice(1).map(([id, label]) =>
+        <a key={id} href={'#' + id} tabIndex={menu ? 0 : -1}
+          className={active === id ? 'active' : ''}
+          onClick={e => { e.preventDefault(); go(id); }}>{label}</a>)}
+    </div>
+    </nav>
 
     <div className="dots">{SECTIONS.map(([id, label]) =>
       <button key={id} className={active === id ? 'active' : ''} onClick={() => go(id)}

@@ -89,12 +89,42 @@ export const DecodeText = memo(function DecodeText({ text }) {
   return <span ref={ref} role="img" aria-label={text}>{text}</span>;
 });
 
+/* Magnetic button: the button leans a few px toward the cursor and the
+   label leans slightly further, so it feels pulled rather than pushed.
+   Displacement is capped (±6px / ±4px) — tasteful, never childish —
+   transform-only, rAF-throttled, pointer-fine only, and it springs
+   back on leave. Reduced-motion users get a plain button. */
 export function Magnetic({ children, className, href, download, onClick }) {
-  const ref = useRef(null);
-  let raf=0; const move = e => { if (raf || e.pointerType === 'touch') return; const {clientX,clientY}=e; raf=requestAnimationFrame(()=>{ raf=0; if(!ref.current) return; const r = ref.current.getBoundingClientRect(); ref.current.style.transform = `translate(${(clientX-r.left-r.width/2)*.12}px,${(clientY-r.top-r.height/2)*.18}px)`; }); };
-  const leave = () => { ref.current.style.transform = ''; };
+  const ref = useRef(null), labelRef = useRef(null), raf = useRef(0), ok = useRef(null);
+  const move = e => {
+    if (raf.current) return;
+    if (ok.current === null)
+      ok.current = matchMedia('(pointer:fine)').matches &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!ok.current) return;
+    const { clientX, clientY } = e;
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0;
+      const el = ref.current; if (!el) return;
+      const r = el.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (clientX - r.left - r.width / 2) / (r.width / 2)));
+      const dy = Math.max(-1, Math.min(1, (clientY - r.top - r.height / 2) / (r.height / 2)));
+      el.style.transform = `translate(${(dx * 6).toFixed(1)}px,${(dy * 4).toFixed(1)}px)`;
+      if (labelRef.current)
+        labelRef.current.style.transform = `translate(${(dx * 3).toFixed(1)}px,${(dy * 2).toFixed(1)}px)`;
+    });
+  };
+  const leave = () => {
+    cancelAnimationFrame(raf.current); raf.current = 0;
+    if (ref.current) ref.current.style.transform = '';
+    if (labelRef.current) labelRef.current.style.transform = '';
+  };
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
   const Tag = href ? 'a' : 'button';
-  return <Tag ref={ref} href={href} download={download} onClick={onClick} className={className} onMouseMove={move} onMouseLeave={leave} style={{ transition:'transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s' }}>{children}</Tag>;
+  return <Tag ref={ref} href={href} download={download} onClick={onClick}
+    className={'magnet ' + (className || '')} onMouseMove={move} onMouseLeave={leave}>
+    <span className="mag-label" ref={labelRef}>{children}</span>
+  </Tag>;
 }
 
 export function Tilt({ children, className }) {

@@ -3,7 +3,7 @@
    Only the first PAGE frames mount initially; more load as the sentinel
    approaches (or via the button). Lightbox still navigates the full
    filtered set and loads the full-size original on open. */
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { BASE, PHOTOS } from '../data/portfolio';
 
@@ -31,6 +31,9 @@ export default function Gallery() {
   const [visible, setVisible] = useState(PAGE);
   const [photo, setPhoto] = useState(null);
   const sentinelRef = useRef(null);
+  const filtersRef = useRef(null), pillRef = useRef(null);
+  const btnRefs = useRef({}), prevRect = useRef(null);
+  const [pillReady, setPillReady] = useState(false);
 
   const shownPhotos = useMemo(
     () => mood === 'All' ? PHOTOS : PHOTOS.filter(ph => (ph.moods || []).includes(mood)),
@@ -43,6 +46,43 @@ export default function Gallery() {
 
   const pickMood = m => { setMood(m); setVisible(PAGE); setPhoto(null); };
   const hasMore = visible < shownPhotos.length;
+
+  /* Tab pill glide: one accent pill lives behind the filter buttons and
+     travels to the active tab. The front edge arrives first and the
+     back edge catches up (mid-flight stretch via scaleX, transform
+     only). Until JS measures, the active button keeps its own accent
+     background, so no-JS looks exactly as before. */
+  useLayoutEffect(() => {
+    const box = filtersRef.current, pill = pillRef.current, btn = btnRefs.current[mood];
+    if (!box || !pill || !btn) return;
+    const place = animate => {
+      const r = { x: btn.offsetLeft, y: btn.offsetTop, w: btn.offsetWidth, h: btn.offsetHeight };
+      const prev = prevRect.current;
+      pill.style.width = r.w + 'px'; pill.style.height = r.h + 'px';
+      pill.style.transform = `translate(${r.x}px,${r.y}px)`;
+      prevRect.current = r;
+      if (!animate || !prev || (prev.x === r.x && prev.y === r.y && prev.w === r.w)) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dx = prev.x - r.x, s0 = prev.w / r.w;
+      const stretch = 1 + Math.min(.6, Math.abs(dx) / r.w * .55);
+      /* Moving right: right (front) edge lands first, left catches up.
+         Moving left: left edge lands first, right catches up. */
+      const midY = prev.y + (r.y - prev.y) * .55; // wrapped rows glide down too
+      const mid = dx < 0
+        ? { transform: `translate(${r.x + r.w - r.w * stretch}px,${midY}px) scaleX(${stretch})` }
+        : { transform: `translate(${r.x}px,${midY}px) scaleX(${stretch})` };
+      pill.animate([
+        { transform: `translate(${prev.x}px,${prev.y}px) scaleX(${s0})`, transformOrigin: 'left center' },
+        { ...mid, transformOrigin: 'left center', offset: .55 },
+        { transform: `translate(${r.x}px,${r.y}px) scaleX(1)`, transformOrigin: 'left center' },
+      ], { duration: 420, easing: 'cubic-bezier(.22,.9,.26,1)' });
+    };
+    place(true);
+    setPillReady(true);
+    const onResize = () => place(false);
+    addEventListener('resize', onResize);
+    return () => removeEventListener('resize', onResize);
+  }, [mood]);
 
   /* Grow the grid as the reader approaches the end of what's mounted. */
   useEffect(() => {
@@ -63,8 +103,11 @@ export default function Gallery() {
   }, [photo]);
 
   return <>
-    <div className="mood-filters reveal" role="tablist" aria-label="Filter photographs by mood">
+    <div className={'mood-filters reveal' + (pillReady ? ' pill-ready' : '')} ref={filtersRef}
+      role="tablist" aria-label="Filter photographs by mood">
+      <span className="mood-pill" ref={pillRef} aria-hidden="true" />
       {MOODS.map(m => <button key={m} role="tab" aria-selected={mood === m}
+        ref={el => { btnRefs.current[m] = el; }}
         className={'mood-btn' + (mood === m ? ' on' : '')} onClick={() => pickMood(m)}>
         {m}<span>{counts[m]}</span>
       </button>)}

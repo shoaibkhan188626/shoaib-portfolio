@@ -417,9 +417,9 @@ body::after{content:'';position:fixed;inset:0;z-index:95;pointer-events:none;opa
 
 /* photography mood filters */
 .mood-filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.mood-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 19px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:14px;font-weight:540;transition:all .3s}
+.mood-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 19px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:14px;font-weight:540;transition:color .3s,border-color .3s,background .3s}
 .mood-btn span{font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--accent)}
-.mood-btn:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+.mood-btn:hover{border-color:var(--accent);color:var(--text)}
 .mood-btn.on{background:var(--accent);border-color:var(--accent);color:#ffffff}
 .mood-btn.on span{background:rgba(255,255,255,.22);color:#ffffff}
 .gallery{margin-top:28px}
@@ -653,4 +653,62 @@ html.js .sphere-fallback{display:none}
 @media(prefers-reduced-motion:reduce){
   .gallery .frame{animation:none;transition:none}
   .check-draw circle,.check-draw path{animation:none;stroke-dashoffset:0}
+}
+
+/* ---- Reel transitions pass 2 (Dec 2026): magnetic button, tab pill
+   glide, origin-aware mobile menu. Transform/opacity only. ---- */
+
+/* Magnetic button: capped lean, label leans a touch further; the
+   transition is the spring back on leave. */
+.magnet{transition:transform .35s cubic-bezier(.2,.9,.25,1.12),box-shadow .3s,border-color .3s,color .3s}
+.magnet:hover{will-change:transform}
+.mag-label{display:inline-flex;align-items:center;gap:10px;transition:transform .4s cubic-bezier(.2,.9,.25,1.12)}
+
+/* Tab pill glide: accent pill behind the mood filters; buttons sit
+   above it. Before JS measures (.pill-ready), the active button keeps
+   its own accent background, so no-JS is unchanged. */
+.mood-filters{position:relative}
+.mood-pill{position:absolute;top:0;left:0;border-radius:999px;background:var(--accent);
+  opacity:0;pointer-events:none;will-change:transform}
+.mood-filters.pill-ready .mood-pill{opacity:1}
+.mood-filters .mood-btn{position:relative;z-index:1}
+.mood-filters.pill-ready .mood-btn.on{background:transparent;border-color:transparent}
+.mood-filters.pill-ready .mood-btn.on:hover{color:#ffffff}
+
+/* Origin-aware mobile menu: grows out of the menu button, top-right. */
+.menu-btn{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);place-items:center;position:relative}
+.menu-btn span{position:absolute;left:50%;width:16px;height:1.5px;background:var(--text);
+  transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.2,.9,.25,1.1)}
+.menu-btn span:first-child{top:calc(50% - 3.5px)}
+.menu-btn span:last-child{top:calc(50% + 3.5px)}
+.menu-btn.open span:first-child{top:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.menu-btn.open span:last-child{top:50%;transform:translate(-50%,-50%) rotate(-45deg)}
+.mobile-menu{display:none}
+@media(max-width:900px){
+  .menu-btn{display:grid}
+  .mobile-menu{display:flex;flex-direction:column;position:absolute;top:calc(100% + 10px);
+    right:clamp(16px,5vw,64px);min-width:min(260px,calc(100vw - 32px));padding:10px;
+    background:var(--nav);backdrop-filter:blur(14px);border:1px solid var(--border);
+    border-radius:20px;box-shadow:var(--shadow);
+    transform-origin:calc(100% - 20px) 0;
+    opacity:0;transform:translateY(-10px) scale(.88);visibility:hidden;pointer-events:none;
+    transition:opacity .26s ease,transform .34s cubic-bezier(.2,.9,.25,1.12),visibility 0s linear .34s}
+  .mobile-menu.open{opacity:1;transform:none;visibility:visible;pointer-events:auto;
+    transition:opacity .2s ease,transform .34s cubic-bezier(.2,.9,.25,1.12)}
+  .mobile-menu a{padding:12px 16px;border-radius:12px;font-size:16px;color:var(--muted);
+    opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),color .2s,background .2s}
+  .mobile-menu.open a{opacity:1;transform:none}
+  .mobile-menu.open a:nth-child(1){transition-delay:.03s}.mobile-menu.open a:nth-child(2){transition-delay:.06s}
+  .mobile-menu.open a:nth-child(3){transition-delay:.09s}.mobile-menu.open a:nth-child(4){transition-delay:.12s}
+  .mobile-menu.open a:nth-child(5){transition-delay:.15s}.mobile-menu.open a:nth-child(6){transition-delay:.18s}
+  .mobile-menu.open a:nth-child(7){transition-delay:.21s}.mobile-menu.open a:nth-child(8){transition-delay:.24s}
+  .mobile-menu a:hover,.mobile-menu a.active{color:var(--text);background:var(--surface2)}
+  .mobile-menu a.active{color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){
+  .magnet,.mag-label{transition:none}
+  .menu-btn span{transition:none}
+  .mobile-menu,.mobile-menu.open,.mobile-menu a{transition:none;transform:none}
+  .mobile-menu a{opacity:1}
 }
