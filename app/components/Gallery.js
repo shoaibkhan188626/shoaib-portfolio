@@ -15,6 +15,7 @@ const PAGE = 12;
 const Frame = memo(function Frame({ ph, i, onOpen }) {
   const thumb = ph.src.replace('photography/', 'photography/thumbs/').replace(/\.jpg$/, '.webp');
   return <button className={'frame f' + (i % 6)} onClick={() => onOpen(i)}
+    style={{ '--i': Math.min(i, 11) }}
     aria-label={'Open photo: ' + (ph.title || ('Frame ' + (i + 1)))}>
     <img src={BASE + '/' + thumb} alt={ph.title || 'Photograph by Shoaib Ullah Khan'}
       loading="lazy" decoding="async" fetchPriority="low" />

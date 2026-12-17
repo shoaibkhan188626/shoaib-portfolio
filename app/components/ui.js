@@ -13,35 +13,80 @@ export function useClock() {
   return t;
 }
 
-const fmtMetric = (m, v) =>
-  (m.prefix || '') + (m.dec ? v.toFixed(m.dec) : Math.round(v).toLocaleString('en-IN')) + (m.suffix || '');
+const fmtMetric = m =>
+  (m.prefix || '') + (m.dec ? m.v.toFixed(m.dec) : Math.round(m.v).toLocaleString('en-IN')) + (m.suffix || '');
 
+/* Number odometer: every digit is a 0-9 strip (twice, so it can roll a
+   full turn) clipped to one line; only transform animates, staggered
+   left-to-right. Final value is server-rendered and is the aria-label,
+   so no-JS / reduced-motion readers just see the number. */
 export const Counter = memo(function Counter({ m }) {
   const ref = useRef(null);
-  const numRef = useRef(null);
+  const text = fmtMetric(m);
   useEffect(() => {
-    const el = ref.current, num = numRef.current;
-    if (!el || !num) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // final value already rendered
+    const el = ref.current;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const strips = el.querySelectorAll('.odo-strip');
+    strips.forEach(s => { s.style.transition = 'none'; s.style.transform = 'translateY(0)'; });
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      const t0 = performance.now();
-      const tick = t => {
-        const k = Math.min(1, (t - t0) / 1400);
-        const ease = 1 - Math.pow(1 - k, 4);
-        num.textContent = fmtMetric(m, m.v * ease); // direct DOM write, no re-render
-        if (k < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(() => strips.forEach((s, i) => {
+        s.style.transition = `transform ${1050 + i * 110}ms cubic-bezier(.16,.84,.24,1)`;
+        s.style.transform = `translateY(${-s.dataset.y}em)`;
+      }));
     }, { rootMargin: '-60px' });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [m]);
   return <div className="metric" ref={ref}>
-    <div className="num" ref={numRef}>{fmtMetric(m, m.v)}</div><p>{m.label}</p>
+    <div className="num odo" role="img" aria-label={text}>
+      <span aria-hidden="true">{[...text].map((c, i) => {
+        if (!/\d/.test(c)) return <span key={i} className="odo-sep">{c}</span>;
+        const y = 10 + Number(c); // one full roll, landing on the digit
+        return <span key={i} className="odo-col">
+          <span className="odo-strip" data-y={y} style={{ transform: `translateY(${-y}em)` }}>
+            {[...'01234567890123456789'].map((d, j) => <span key={j}>{d}</span>)}
+          </span>
+        </span>;
+      })}</span>
+    </div><p>{m.label}</p>
   </div>;
+});
+
+/* Text decode: letters scramble, then resolve left-to-right into the
+   headline word. Direct DOM writes only; final text is server-rendered
+   and exposed via aria-label, so the scramble is purely visual. */
+const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@$';
+export const DecodeText = memo(function DecodeText({ text }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, last = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 720;
+      const tick = t => {
+        if (t - last >= 34) { // ~30fps scramble is plenty
+          last = t;
+          const k = Math.min(1, (t - t0) / dur);
+          const solved = Math.floor(k * text.length);
+          el.textContent = [...text].map((c, i) =>
+            i < solved || c === ' ' ? c
+              : DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)]).join('');
+          if (k >= 1) { el.textContent = text; return; }
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { rootMargin: '-60px' });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); if (el) el.textContent = text; };
+  }, [text]);
+  return <span ref={ref} role="img" aria-label={text}>{text}</span>;
 });
 
 export function Magnetic({ children, className, href, download, onClick }) {
@@ -214,12 +259,22 @@ export const ProgressBar = memo(function ProgressBar() {
   return <div className="progress" ref={ref} />;
 });
 
+/* Checkmark draw: circle closes, then the tick strokes itself in.
+   Pure stroke-dashoffset; the contact form opens a mailto (nothing is
+   sent from the page), so this copy success is the honest surface. */
+function CheckDraw() {
+  return <svg className="check-draw" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8 12.5l2.6 2.6L16 9.5" />
+  </svg>;
+}
+
 export function CopyEmail() {
   const [copied, setCopied] = useState(false);
-  return <button className="link-btn plain" style={{ marginLeft: 0 }}
+  return <button className="link-btn plain" style={{ marginLeft: 0 }} aria-live="polite"
     onClick={() => {
       navigator.clipboard?.writeText(EMAIL);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    }}>{copied ? 'Copied \u2713' : 'Copy'}</button>;
+    }}>{copied ? <><CheckDraw /> Copied</> : 'Copy'}</button>;
 }

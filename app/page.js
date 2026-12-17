@@ -11,7 +11,7 @@ import Gallery from './components/Gallery';
 import GitHubCards from './components/GitHubLive';
 import Ascii from './components/Ascii';
 import SkillSphere from './components/SkillSphere';
-import { Clock, RoleLine, Counter, Magnetic, HeroCanvas,
+import { Clock, RoleLine, Counter, DecodeText, Magnetic, HeroCanvas,
   ContactForm, CopyEmail } from './components/ui';
 
 /* Deterministic contribution-graph snapshot visual (labelled as such). */
@@ -86,7 +86,7 @@ export default function Page() {
       <div className="domain-marquee" aria-hidden="true"><div className="skill-track">{[0,1].map(d=><span key={d} className="skill-track-half">{['Healthcare','Mobility','Commerce','Media','WallSync','Photography'].map(x=><span key={x}>{x}<i>✦</i></span>)}</span>)}</div></div></div></div>
     <section id="impact"><div className="wrap">
       <p className="eyebrow reveal">01 · Impact</p>
-      <h2 className="title reveal">Impact,<br />in <em>numbers</em></h2>
+      <h2 className="title reveal">Impact,<br />in <em><DecodeText text="numbers" /></em></h2>
       <p className="lede reveal">Not vanity metrics — outcomes from production systems real people depend on every day.</p>
       <div className="metrics">{METRICS.map((m, i) => <Counter key={i} m={m} />)}</div>
     </div></section>

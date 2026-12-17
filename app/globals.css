@@ -621,3 +621,36 @@ html.js .sphere-fallback{display:none}
 .cmdk-btn:hover{border-color:var(--accent)}
 .cmdk-btn .kbd{border:0;padding:0}
 @media(max-width:640px){.cmdk-btn{display:none}}
+
+/* ---- Reel transitions pass (Dec 2026): odometer, decode, checkmark
+   draw, gallery depth. Transform/opacity/stroke only, no libraries. ---- */
+
+/* Number odometer (Impact metrics) */
+.odo{line-height:1;font-variant-numeric:tabular-nums}
+.odo-col{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.odo-strip{display:flex;flex-direction:column;will-change:transform}
+.odo-strip>span{display:block;height:1em;line-height:1;text-align:center}
+.odo-sep{display:inline-block;vertical-align:top}
+
+/* Checkmark draw (Copy email success) */
+.check-draw{flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.check-draw circle{stroke-dasharray:57;stroke-dashoffset:57;transform:rotate(-90deg);transform-origin:center;animation:checkCircle .45s cubic-bezier(.65,0,.35,1) forwards}
+.check-draw path{stroke-dasharray:12;stroke-dashoffset:12;animation:checkTick .3s cubic-bezier(.65,0,.35,1) .38s forwards}
+@keyframes checkCircle{to{stroke-dashoffset:0}}
+@keyframes checkTick{to{stroke-dashoffset:0}}
+
+/* Gallery depth: hovered/focused frame stays sharp and full-size while
+   siblings recede (scale + opacity only — blur over 12+ photos would
+   cost real frames). Entrance stagger replays on mood-filter change
+   because the grid remounts per mood. */
+.gallery .frame{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;animation:frameIn .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes frameIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){
+  .gallery:has(.frame:hover) .frame:not(:hover),
+  .gallery:has(.frame:focus-visible) .frame:not(:focus-visible){opacity:.62;transform:scale(.985)}
+  .gallery .frame:hover,.gallery .frame:focus-visible{opacity:1;transform:scale(1.012);z-index:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery .frame{animation:none;transition:none}
+  .check-draw circle,.check-draw path{animation:none;stroke-dashoffset:0}
+}
