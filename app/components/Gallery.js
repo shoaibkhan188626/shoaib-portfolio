@@ -26,6 +26,56 @@ const Frame = memo(function Frame({ ph, i, onOpen }) {
   </button>;
 });
 
+/* Before/after drag: one frame, flat desaturated rendering vs the
+   finished edit (same photo — the "before" is a CSS-filtered flat
+   version, labelled as such, not claimed as the camera RAW).
+   Pointer + touch drag via pointer capture, keyboard via slider role,
+   clip-path only so nothing reflows. */
+const BA_PHOTO = PHOTOS.find(ph => ph.src === 'photography/03.jpg') || PHOTOS[0];
+function BeforeAfter() {
+  const [pos, setPos] = useState(50);
+  const ref = useRef(null), dragging = useRef(false);
+  const setFromX = clientX => {
+    const r = ref.current.getBoundingClientRect();
+    setPos(Math.max(2, Math.min(98, (clientX - r.left) / r.width * 100)));
+  };
+  const onKey = e => {
+    const step = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowLeft') { setPos(p => Math.max(2, p - step)); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setPos(p => Math.min(98, p + step)); e.preventDefault(); }
+    else if (e.key === 'Home') { setPos(2); e.preventDefault(); }
+    else if (e.key === 'End') { setPos(98); e.preventDefault(); }
+  };
+  const src = BASE + '/' + BA_PHOTO.src;
+  return <figure className="ba reveal">
+    <div className="ba-frame" ref={ref} tabIndex={0} role="slider"
+      aria-label={'Before and after comparison: ' + BA_PHOTO.title +
+        '. Use left and right arrow keys to move the divider.'}
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)}
+      aria-valuetext={Math.round(pos) + '% before'}
+      onKeyDown={onKey}
+      onPointerDown={e => { dragging.current = true;
+        e.currentTarget.setPointerCapture(e.pointerId); setFromX(e.clientX); }}
+      onPointerMove={e => { if (dragging.current) setFromX(e.clientX); }}
+      onPointerUp={() => { dragging.current = false; }}
+      onPointerCancel={() => { dragging.current = false; }}>
+      <img className="ba-after" src={src} loading="lazy" decoding="async"
+        alt={BA_PHOTO.title + ' — finished edit'} draggable={false} />
+      <img className="ba-before" src={src} loading="lazy" decoding="async"
+        alt="" aria-hidden="true" draggable={false}
+        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+      <span className="ba-tag ba-tag-before" aria-hidden="true">Before · flat</span>
+      <span className="ba-tag ba-tag-after" aria-hidden="true">After · edit</span>
+      <span className="ba-divider" aria-hidden="true" style={{ left: pos + '%' }}>
+        <span className="ba-handle">‹ ›</span>
+      </span>
+    </div>
+    <figcaption>Drag the divider — <b>{BA_PHOTO.title}</b>: a flat,
+      desaturated rendering of the frame against the finished Lightroom
+      edit. Same capture, two decisions.</figcaption>
+  </figure>;
+}
+
 export default function Gallery() {
   const [mood, setMood] = useState('All');
   const [visible, setVisible] = useState(PAGE);
@@ -103,6 +153,7 @@ export default function Gallery() {
   }, [photo]);
 
   return <>
+    <BeforeAfter />
     <div className={'mood-filters reveal' + (pillReady ? ' pill-ready' : '')} ref={filtersRef}
       role="tablist" aria-label="Filter photographs by mood">
       <span className="mood-pill" ref={pillRef} aria-hidden="true" />

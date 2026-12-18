@@ -11,8 +11,8 @@ import Gallery from './components/Gallery';
 import GitHubCards from './components/GitHubLive';
 import Ascii from './components/Ascii';
 import SkillSphere from './components/SkillSphere';
-import { Clock, RoleLine, Counter, DecodeText, Magnetic, HeroCanvas,
-  ContactForm, CopyEmail } from './components/ui';
+import { Clock, RoleLine, Counter, DecodeText, Magnetic, MagneticType,
+  HeroCanvas, ContactForm, CopyEmail } from './components/ui';
 
 /* Deterministic contribution-graph snapshot visual (labelled as such). */
 const CONTRIB = Array.from({ length: 26 * 7 }, (_, i) => {
@@ -51,9 +51,9 @@ export default function Page() {
         <div className="hero-grid">
           <div>
             <p className="eyebrow hero-anim" style={{ animationDelay: '.05s' }}>Nanded, India · Remote worldwide</p>
-            <h1>
-              <span className="line"><span className="hero-line" style={{ animationDelay: '.1s' }}>SHOAIB</span></span>
-              <span className="line"><span className="hero-line" style={{ animationDelay: '.2s' }}><em>Ullah Khan</em></span></span>
+            <h1 aria-label="Shoaib Ullah Khan">
+              <span className="line" aria-hidden="true"><MagneticType text="SHOAIB" className="hero-line" style={{ animationDelay: '.1s' }} /></span>
+              <span className="line" aria-hidden="true"><MagneticType text="Ullah Khan" em className="hero-line" style={{ animationDelay: '.2s' }} /></span>
             </h1>
             <RoleLine />
             <p className="intro">Four years turning ambitious ideas into production software — healthcare platforms, mobility apps and commerce systems — platforms scaled to <b>20,000 active users</b> at <b>99.9% uptime</b>, with apps at 50K+ and 100K+ Play Store downloads. React is my home ground; Node.js is where I make it scale.</p>

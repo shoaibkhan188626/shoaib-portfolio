@@ -261,19 +261,117 @@ export const Clock = memo(function Clock({ className }) {
   const t = useClock();
   return <span className={className}>{t} IST</span>;
 });
-const ROLES = ['Full Stack MERN Developer','React \u00b7 React Native \u00b7 Node.js','crafting delightful interfaces','shipping like a founder'];
+/* Split-flap headline: the role word flips like an airport departure
+   board. Each character cell cycles through the flap alphabet and
+   settles left-to-right. Server-rendered first role is the aria-label;
+   flap cells are aria-hidden. Pauses off-screen and in hidden tabs;
+   reduced-motion keeps the first role static. */
+const ROLES = ['Full Stack MERN Developer', 'React Developer',
+  'React Native Developer', 'Node.js Developer'];
+const FLAP_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/+-';
 export const RoleLine = memo(function RoleLine() {
-  const [role, setRole] = useState('');
+  const [idx, setIdx] = useState(0);
+  const [display, setDisplay] = useState(ROLES[0]);
+  const ref = useRef(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setRole(ROLES[0]); return; }
-    let ri=0, ci=0, del=false, timer;
-    const step = () => { const word = ROLES[ri];
-      if (!del) { ci++; setRole(word.slice(0,ci)); if (ci===word.length){ del=true; timer=setTimeout(step,1900); return; } timer=setTimeout(step,52); }
-      else { ci--; setRole(word.slice(0,ci)); if (ci===0){ del=false; ri=(ri+1)%ROLES.length; timer=setTimeout(step,320); return; } timer=setTimeout(step,26); } };
-    timer = setTimeout(step, 250); return () => clearTimeout(timer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let timer = 0, ri = 0, visible = true, dead = false;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    if (ref.current) io.observe(ref.current);
+    const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+    const run = async () => {
+      await wait(2800);
+      while (!dead) {
+        if (!visible || document.hidden) { await wait(600); continue; }
+        const next = ROLES[(ri + 1) % ROLES.length];
+        const len = Math.max(ROLES[ri].length, next.length);
+        const t0 = performance.now(), dur = 780;
+        await new Promise(done => {
+          const tick = () => {
+            if (dead) return done();
+            const k = Math.min(1, (performance.now() - t0) / dur);
+            const settled = Math.floor(k * len);
+            setDisplay(Array.from({ length: len }, (_, i) => {
+              const target = next[i] || ' ';
+              if (i < settled || target === ' ') return target;
+              return FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
+            }).join(''));
+            if (k >= 1) { setDisplay(next); return done(); }
+            timer = setTimeout(tick, 46);
+          };
+          tick();
+        });
+        ri = (ri + 1) % ROLES.length;
+        if (!dead) setIdx(ri);
+        await wait(3000);
+      }
+    };
+    run();
+    return () => { dead = true; clearTimeout(timer); io.disconnect(); };
   }, []);
-  return <div className="role-line">{role}<span className="caret" /></div>;
+  return <div className="role-line flap-line" ref={ref} role="img"
+    aria-label={ROLES[idx]}>
+    <span aria-hidden="true">{[...display].map((c, i) =>
+      <span key={i} className={'flap-cell' + (c === ' ' ? ' flap-space' : '')}>{c === ' ' ? '\u00a0' : c}</span>)}</span>
+  </div>;
 });
+
+/* Magnetic type: hero name letters ease a few px away from the cursor
+   and spring back. Pointer-fine only, rAF-throttled, transform-only,
+   capped displacement so it reads as craft, not a toy. The inverting
+   cursor and magnetic CTAs are untouched. */
+export function MagneticType({ text, className, style, em }) {
+  const ref = useRef(null), raf = useRef(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !matchMedia('(pointer:fine)').matches ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const letters = [...el.querySelectorAll('.mag-letter')];
+    let px = -9999, py = -9999;
+    const R = 150, MAX = 7;
+    const apply = () => {
+      raf.current = 0;
+      const box = el.getBoundingClientRect();
+      if (px < box.left - R || px > box.right + R ||
+          py < box.top - R || py > box.bottom + R) {
+        letters.forEach(l => { l.style.transform = ''; });
+        return;
+      }
+      const centers = letters.map(l => {
+        const r = l.getBoundingClientRect();
+        return [r.left + r.width / 2, r.top + r.height / 2];
+      });
+      letters.forEach((l, i) => {
+        const dx = centers[i][0] - px, dy = centers[i][1] - py;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d >= R) { l.style.transform = ''; return; }
+        const f = (1 - d / R) ** 2 * MAX;
+        l.style.transform =
+          `translate(${(dx / d * f).toFixed(1)}px,${(dy / d * f).toFixed(1)}px)`;
+      });
+    };
+    const move = e => {
+      px = e.clientX; py = e.clientY;
+      if (!raf.current) raf.current = requestAnimationFrame(apply);
+    };
+    const leave = () => {
+      px = py = -9999;
+      if (!raf.current) raf.current = requestAnimationFrame(apply);
+    };
+    addEventListener('pointermove', move, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leave);
+    return () => {
+      removeEventListener('pointermove', move);
+      document.documentElement.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(raf.current);
+    };
+  }, []);
+  const inner = [...text].map((c, i) =>
+    <span key={i} className="mag-letter">{c === ' ' ? '\u00a0' : c}</span>);
+  return <span ref={ref} className={'mag-type ' + (className || '')} style={style}>
+    {em ? <em>{inner}</em> : inner}
+  </span>;
+}
 export const ProgressBar = memo(function ProgressBar() {
   const ref = useRef(null);
   useEffect(() => {
