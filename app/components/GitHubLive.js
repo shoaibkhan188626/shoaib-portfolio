@@ -40,7 +40,7 @@ export function useGitHub(enabled) {
   return state;
 }
 
-export default memo(function GitHubCards({ contrib }) {
+export default memo(function GitHubCards() {
   const ref = useRef(null); const [near, setNear] = useState(false);
   useEffect(() => { const el = ref.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin:'400px' });
@@ -50,15 +50,13 @@ export default memo(function GitHubCards({ contrib }) {
     <div className="card reveal">
       <h4>{live && user
         ? `${user.public_repos} public repositories`
-        : '318 contributions · last year'}</h4>
+        : 'Public repositories'}</h4>
       <p className="muted">
         {live && user
           ? <>{user.followers} followers · on GitHub since {new Date(user.created_at).getFullYear()}
               <br /><span className="live-dot" /> Live from the GitHub API · just now</>
-          : <>45 active days · Latest push Dec 2026 · WallSync<br />Snapshot · 16 Dec 2026</>}
+          : <>Live stats load from the GitHub API when this section scrolls into view; the repository list falls back to a dated snapshot if the API is unreachable.</>}
       </p>
-      <div className="contrib" aria-hidden="true">{contrib.map((l, i) => <i key={i} className={l ? 'l' + l : ''} />)}</div>
-      <p className="muted mono" style={{ fontSize: 12 }}>Less &nbsp;■ ■ ■ ■&nbsp; More</p>
       <p style={{ marginTop: 18 }}><a className="link-btn" href={GH} target="_blank" rel="noreferrer">View live on GitHub ↗</a></p>
     </div>
     <div className="card reveal">

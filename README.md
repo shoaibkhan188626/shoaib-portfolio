@@ -35,15 +35,14 @@ Live: https://shoaibkhan188626.github.io/shoaib-portfolio/
 npm install
 npm run dev
 npm run build   # static export to out/ (basePath /shoaib-portfolio)
+npm start       # preview the static export (serves out/; next start does
+                # not work with output: 'export')
 ```
 
-Note on photographs in the deployed repo: to avoid storing every original
-twice, the deploy bundle keeps the exported `photography/` folder at the
-repo root and only `public/photography/README.md` in the source tree. Before
-building from a fresh clone of the deployed repo, copy the root
-`photography/` folder into `public/photography/`.
+## Deploy
 
-## Deploy bundle
+Current flow (manual bundle): the GitHub Pages repo root holds the exported
+site plus the source tree, so Pages serves `index.html` directly.
 
 ```bash
 npm run build
@@ -51,5 +50,18 @@ python3 scripts/make-deploy.py   # writes deploy/ + portfolio-deploy.zip
 ```
 
 The bundle is the full repo root: exported site (`index.html`, `_next/`,
-`photography/`, `.nojekyll`) plus source (`app/`, `public/` minus duplicate
-photo originals, package files, this README).
+`photography/`, `.nojekyll`) plus source (`app/`, `scripts/`, `.github/`,
+`public/` minus duplicate photo originals, package files, this README).
+Photo originals live in `public/photography/` in the working source; the
+bundle script deduplicates them (exported root `photography/` is kept,
+`public/photography/` contributes only its README) — no manual copying is
+needed in either direction: build from the working source, and the script
+produces the deployable tree.
+
+Prepared future flow (not yet active): `.github/workflows/deploy.yml`
+builds from source and deploys `out/` via `actions/deploy-pages`, making
+`main` source-only. Activating it requires two deliberate steps: set
+GitHub Pages source to "GitHub Actions", and commit the photography
+originals under `public/photography/` in the repo. Until then the workflow
+file is inert documentation of the target state — do not enable it
+casually, or the live site will lose its gallery.

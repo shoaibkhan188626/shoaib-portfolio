@@ -36,7 +36,7 @@ export function Terminal({ close, go }) {
   useEffect(() => { bodyRef.current?.scrollTo(0, 99999); }, [lines]);
   const run = e => { e.preventDefault(); const c = cmd.trim().toLowerCase(); setCmd('');
     const out = { help:'whoami · skills · projects · photography · contact · hire --now · clear · exit',
-      whoami:'Shoaib Ullah Khan — Full Stack MERN Developer, Nanded, India. 4 years, 20,000 users, 99.9% uptime.',
+      whoami:'Shoaib Ullah Khan — Full Stack MERN Developer, Nanded, India. 4 years shipping healthcare, mobility and media products.',
       skills:'React · React Native · Node.js · Express · MongoDB · Redux · Jest · Docker · CI/CD',
       projects:'WallSync · SimpleChime · Shahen apps · Ever Shop · Hit Radio — scroll to Selected work.',
       photography:'My other craft — opening the gallery…',

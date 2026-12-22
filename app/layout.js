@@ -33,10 +33,10 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL('https://shoaibkhan188626.github.io/shoaib-portfolio/'),
   title: 'Shoaib Ullah Khan — Full Stack MERN Developer',
-  description: 'Full Stack MERN Developer. React, React Native, Node.js — 20,000 users, 99.9% uptime. Open to remote worldwide, immediate joiner.',
+  description: 'Full Stack MERN Developer. React, React Native, Node.js — production healthcare, mobility and media apps. Open to remote worldwide, immediate joiner.',
   openGraph: {
     title: 'Shoaib Ullah Khan — Full Stack MERN Developer',
-    description: 'React, React Native, Node.js — 20,000 users, 99.9% uptime. Open to remote worldwide, immediate joiner.',
+    description: 'React, React Native, Node.js — production healthcare, mobility and media apps. Open to remote worldwide, immediate joiner.',
     url: 'https://shoaibkhan188626.github.io/shoaib-portfolio/',
     siteName: 'Shoaib Ullah Khan',
     type: 'website',
@@ -45,7 +45,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Shoaib Ullah Khan — Full Stack MERN Developer',
-    description: 'React, React Native, Node.js — 20,000 users, 99.9% uptime. Open to remote worldwide, immediate joiner.',
+    description: 'React, React Native, Node.js — production healthcare, mobility and media apps. Open to remote worldwide, immediate joiner.',
     images: ['https://shoaibkhan188626.github.io/shoaib-portfolio/og-image.png'],
   },
 };

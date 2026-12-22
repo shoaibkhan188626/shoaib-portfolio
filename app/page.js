@@ -14,13 +14,6 @@ import SkillSphere from './components/SkillSphere';
 import { Clock, RoleLine, Counter, DecodeText, Magnetic, MagneticType,
   HeroCanvas, ContactForm, CopyEmail } from './components/ui';
 
-/* Deterministic contribution-graph snapshot visual (labelled as such). */
-const CONTRIB = Array.from({ length: 26 * 7 }, (_, i) => {
-  const x = Math.sin(i * 12.9898) * 43758.5453;
-  const r = x - Math.floor(x);
-  return r < .34 ? 0 : r < .55 ? 1 : r < .74 ? 2 : r < .9 ? 3 : 4;
-});
-
 export default function Page() {
   return <>
     <Chrome />
@@ -56,7 +49,7 @@ export default function Page() {
               <span className="line" aria-hidden="true"><MagneticType text="Ullah Khan" em className="hero-line" style={{ animationDelay: '.2s' }} /></span>
             </h1>
             <RoleLine />
-            <p className="intro">Four years turning ambitious ideas into production software — healthcare platforms, mobility apps and commerce systems — platforms scaled to <b>20,000 active users</b> at <b>99.9% uptime</b>, with apps at 50K+ and 100K+ Play Store downloads. React is my home ground; Node.js is where I make it scale.</p>
+            <p className="intro">Four years turning ambitious ideas into production software — a healthcare CRM, two-sided mobility apps and a live radio platform with <b>100K+ Play Store downloads</b> (store total). React is my home ground; Node.js is where I make it scale.</p>
             <div className="cta-row">
               <Magnetic className="btn primary" href="#work">Explore my work ↓</Magnetic>
               <Magnetic className="btn ghost" href={BASE + '/Shoaib-Ullah-Khan-Resume.pdf'} download>Download résumé · PDF</Magnetic>
@@ -71,7 +64,7 @@ export default function Page() {
             <div className="portrait-ring" />
             <div className="portrait"><img src={BASE + '/shoaib-portrait.webp'} fetchPriority="high" decoding="async" alt="Shoaib Ullah Khan in a suit and tie" /></div>
             <div className="chip c1 float"><b>~4 years</b><span>Shipping products</span></div>
-            <div className="chip c2 float"><b>20,000</b><span>Active users scaled to</span></div>
+            <div className="chip c2 float"><b>100K+</b><span>Play Store downloads · Hit Radio</span></div>
           </div>
         </div>
         <div className="avail">
@@ -87,7 +80,7 @@ export default function Page() {
     <section id="impact"><div className="wrap">
       <p className="eyebrow reveal">01 · Impact</p>
       <h2 className="title reveal">Impact,<br />in <em><DecodeText text="numbers" /></em></h2>
-      <p className="lede reveal">Not vanity metrics — outcomes from production systems real people depend on every day.</p>
+      <p className="lede reveal">Only numbers I can point to — shipped products, store totals and tests you can run.</p>
       <div className="metrics">{METRICS.map((m, i) => <Counter key={i} m={m} />)}</div>
     </div></section>
 
@@ -105,8 +98,8 @@ export default function Page() {
     <section id="github"><div className="wrap">
       <p className="eyebrow reveal">03 · GitHub</p>
       <h2 className="title reveal">GitHub,<br />in the <em>open</em></h2>
-      <p className="lede reveal">Public work, public receipts — the contribution graph and the repositories I've touched most recently.</p>
-      <GitHubCards contrib={CONTRIB} />
+      <p className="lede reveal">Public work, public receipts — live profile stats and the repositories I've touched most recently.</p>
+      <GitHubCards />
       <div className="proof reveal">
         <div><h4>Proof, <em>not praise.</em></h4>
           <p className="muted" style={{ color: 'var(--muted)', lineHeight: 1.75, marginTop: 14, fontWeight: 340 }}>I don't publish testimonials I can't point you to. Verify the work directly instead — the code, the profile and the résumé are all one click away. References available on request.</p></div>
@@ -124,14 +117,14 @@ export default function Page() {
       <p className="lede reveal">From first storefront to full-stack ownership — four years, three teams, and an independent build since — one standard: ship it properly.</p>
       <div className="timeline">
         <div className="job reveal"><p className="when">Jun 2025 — Now · Independent</p>
-          <h4>Founder-Developer <span>· WallSync</span></h4><p className="where">Independent product build</p>
-          <p>Building <b>WallSync</b> end to end since Falkondata — a React Native wallpaper app and its Node.js/Express backend, seven licence-clean providers, 288 automated tests, founder-approved merges. Open to the right team; building properly until then.</p><p className="stack-line">Stack: React Native · Node.js · Express · Kotlin · REST APIs</p></div>
+          <h4>Independent Product Build <span>· WallSync</span></h4><p className="where">Independent product build</p>
+          <p>Building <b>WallSync</b> end to end — a React Native wallpaper app and its Cloudflare Workers backend aggregating seven licence-clean providers, guarded by 550+ automated tests, licence validation and caching with honest failure handling. Open to the right team; building properly until then.</p><p className="stack-line">Stack: React Native · Cloudflare Workers · Kotlin · REST APIs</p></div>
         <div className="job reveal"><p className="when">Apr 2025 — May 2025 · Remote</p>
           <h4>Full Stack Developer <span>· Falkondata</span></h4><p className="where">Falkon Data Solutions</p>
           <p>Built on <b>SimpleChime</b>, a healthcare CRM and appointment platform — full-stack features across React interfaces and Node.js APIs in a domain where uptime and accuracy are non-negotiable.</p><p className="stack-line">Stack: React · Node.js · Express · MongoDB · REST APIs</p></div>
         <div className="job reveal"><p className="when">Nov 2022 — Feb 2025 · Hyderabad</p>
           <h4>Full Stack (MERN) Developer <span>· Intware Technology</span></h4><p className="where">Mobility & media products — Shahen · Hit Radio</p>
-          <p>The deep end: <b>React Native rider and Captain/driver apps</b> plus the MERN services behind them. Scaled platforms from <b>10,000 to 20,000 users</b>, handled <b>10,000+ daily API requests</b>, held <b>99.9% uptime</b> and cut API response times by up to <b>50%</b>. Also shipped <b>Hit Radio</b>, a live streaming app with a CMS behind it — now at <b>100K+ downloads</b> on Google Play.</p><p className="stack-line">Stack: React Native · React · Node.js · MongoDB · Redux</p></div>
+          <p>The deep end: <b>React Native rider and Captain/driver apps</b> for a Saudi truck-booking platform — geo-fencing, live tracking and payments — plus the MERN services behind them. Also shipped <b>Hit Radio</b>, a live streaming app with a CMS behind it — <b>100K+ downloads</b> on Google Play (store total).</p><p className="stack-line">Stack: React Native · React · Node.js · MongoDB · Redux</p></div>
         <div className="job reveal"><p className="when">Sep 2021 — Nov 2022 · Nanded</p>
           <h4>Front End Developer <span>· Tekisky Pvt. Ltd.</span></h4><p className="where">E-commerce — Ever Shop</p>
           <p>Started in the browser and fell for it — crafting the <b>Ever Shop</b> e-commerce experience and learning that great front ends are equal parts engineering and empathy.</p><p className="stack-line">Stack: React · JavaScript · HTML · CSS · REST APIs</p></div>
@@ -155,7 +148,7 @@ export default function Page() {
             [['React','home ground'],['JavaScript'],['Redux'],['Tailwind CSS'],['Material UI'],['Bootstrap']]],
           ['02','Mobile','Rider and driver apps shipped to real users, wired to the same APIs as the web.',
             [['React Native','shipped'],['Redux'],['REST integration'],['JWT / OAuth']]],
-          ['03','Back End','The scale layer — 10,000+ daily API requests held at 99.9% uptime.',
+          ['03','Back End','The service layer — REST APIs, auth and data modelling behind the apps above.',
             [['Node.js','scale'],['Express.js'],['REST APIs'],['MongoDB'],['SQL'],['Microservices']]],
           ['04','Delivery','Tested, containerised and shipped properly — not thrown over the wall.',
             [['Docker'],['Jenkins · CI/CD'],['Git / GitHub'],['Jest'],['Agile / Scrum']]],

@@ -47,6 +47,8 @@ def main():
     # Source tree.
     copy_tree(ROOT / "app", DEPLOY / "app")
     copy_tree(ROOT / "scripts", DEPLOY / "scripts")
+    if (ROOT / ".github").exists():
+        copy_tree(ROOT / ".github", DEPLOY / ".github")
     for name in ["jsconfig.json", "next.config.mjs", "package.json",
                  "package-lock.json", "README.md"]:
         shutil.copy2(ROOT / name, DEPLOY / name)
