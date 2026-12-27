@@ -1,18 +1,35 @@
 /* Server Component — static sections render to HTML at build time.
    Interactivity lives in small client islands:
    Chrome (nav/theme/palette/dots) · Work (case studies) ·
-   Gallery (filters/lightbox) · ui primitives (clock, counters, canvas) ·
+   Gallery (filters/lightbox) · ui primitives (clock, magnetic) ·
    GitHubLive (deferred API) · WallSyncPhone mockup.
    Content: app/data/portfolio.js */
-import { BASE, EMAIL, GH, LI, METRICS } from './data/portfolio';
+import { BASE, EMAIL, GH, LI } from './data/portfolio';
 import Chrome from './components/Chrome';
 import Work from './components/Work';
 import Gallery from './components/Gallery';
 import GitHubCards from './components/GitHubLive';
 import Ascii from './components/Ascii';
-import SkillSphere from './components/SkillSphere';
-import { Clock, RoleLine, Counter, DecodeText, Magnetic, MagneticType,
-  HeroCanvas, ContactForm, CopyEmail } from './components/ui';
+import { Clock, Magnetic, MagneticType, ContactForm, CopyEmail } from './components/ui';
+
+const RESUME = BASE + '/Shoaib-Ullah-Khan-Resume.pdf';
+
+const HERO_STATS = [
+  ['~4 yrs', 'shipping production apps'],
+  ['100K+', 'Play Store downloads · Hit Radio'],
+  ['550+', 'automated tests · WallSync'],
+];
+
+const SKILLS = [
+  ['01', 'Front End', 'Interfaces people remember — component systems, state architecture and motion with restraint.',
+    [['React', 'home ground'], ['JavaScript'], ['Redux'], ['Tailwind CSS'], ['Material UI'], ['Bootstrap']]],
+  ['02', 'Mobile', 'Rider and driver apps shipped to real users, wired to the same APIs as the web.',
+    [['React Native', 'shipped'], ['Redux'], ['REST integration'], ['JWT / OAuth']]],
+  ['03', 'Back End', 'The service layer — REST APIs, auth and data modelling behind the apps above.',
+    [['Node.js', 'scale'], ['Express.js'], ['REST APIs'], ['MongoDB'], ['SQL'], ['Microservices']]],
+  ['04', 'Delivery', 'Tested, containerised and shipped properly — not thrown over the wall.',
+    [['Docker'], ['Jenkins · CI/CD'], ['Git / GitHub'], ['Jest'], ['Agile / Scrum']]],
+];
 
 export default function Page() {
   return <>
@@ -22,98 +39,59 @@ export default function Page() {
         ~0.6s and never blocks content or interaction. */}
     <div className="preloader" aria-hidden="true">
       <div className="name">{'Shoaib Ullah Khan'.split('').map((c, i) =>
-        <span key={i} style={{ animationDelay: (.02 * i) + 's' }}>{c === ' ' ? ' ' : c}</span>)}</div>
+        <span key={i} style={{ animationDelay: (.02 * i) + 's' }}>{c === ' ' ? ' ' : c}</span>)}</div>
       <div className="bar"><i /></div>
       <div className="sub">Full Stack · MERN · React</div>
     </div>
 
     <header className="hero" id="top">
-      <HeroCanvas /><div className="hero-glow" />
+      <div className="hero-glow" />
       <Ascii variant="rings" cols={170} rows={52} className="ascii-hero" />
-      <svg className="global-arcs" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path className="arc arc-main" d="M-40 620 Q600 -140 1240 560"/>
-        <path className="arc arc-echo" d="M60 680 Q620 30 1160 630"/>
-        <path className="arc arc-faint" d="M-80 470 Q560 -260 1280 420"/>
-        <g className="arc-node"><circle className="halo" cx="600" cy="225" r="16"/><circle cx="600" cy="225" r="5"/></g>
-        <g className="arc-node"><circle className="halo" cx="190" cy="394" r="13"/><circle cx="190" cy="394" r="4"/></g>
-        <g className="arc-node"><circle className="halo" cx="1010" cy="355" r="13"/><circle cx="1010" cy="355" r="4"/></g>
-      </svg>
-      <div className="hero-corner tl">Portfolio © {new Date().getFullYear()}</div><div className="hero-corner tr">19.15° N · 77.32° E</div>
-      <div className="hero-corner bl">React · Node · React Native</div><div className="hero-corner br">Scroll ↓</div>
       <div className="wrap" style={{ width: '100%' }}>
         <div className="hero-grid">
           <div>
-            <p className="eyebrow hero-anim" style={{ animationDelay: '.05s' }}>Nanded, India · Remote worldwide</p>
+            <div className="hero-eyebrow hero-anim" style={{ animationDelay: '.05s' }}>
+              <img className="hero-avatar" src={BASE + '/shoaib-portrait.webp'} alt="" width="48" height="48" />
+              <p className="eyebrow">Nanded · Remote worldwide</p>
+            </div>
             <h1 aria-label="Shoaib Ullah Khan">
               <span className="line" aria-hidden="true"><MagneticType text="SHOAIB" className="hero-line" style={{ animationDelay: '.1s' }} /></span>
               <span className="line" aria-hidden="true"><MagneticType text="Ullah Khan" em className="hero-line" style={{ animationDelay: '.2s' }} /></span>
             </h1>
-            <RoleLine />
-            <p className="intro">Four years turning ambitious ideas into production software — a healthcare CRM, two-sided mobility apps and a live radio platform with <b>100K+ Play Store downloads</b> (store total). React is my home ground; Node.js is where I make it scale.</p>
+            <p className="role-line">Full Stack MERN Developer<span className="caret" aria-hidden="true" /></p>
+            <p className="intro">Four years turning ambitious ideas into production software — a healthcare CRM, two-sided mobility apps and a live radio platform. React is my home ground; Node.js is where I make it scale.</p>
+            <dl className="hero-stats">
+              {HERO_STATS.map(([v, l]) => <div key={l}><dt>{v}</dt><dd>{l}</dd></div>)}
+            </dl>
             <div className="cta-row">
               <Magnetic className="btn primary" href="#work">Explore my work ↓</Magnetic>
-              <Magnetic className="btn ghost" href={BASE + '/Shoaib-Ullah-Khan-Resume.pdf'} download>Download résumé · PDF</Magnetic>
-            </div>
-            <div className="hero-meta">
-              <span>Based · <b>Nanded, Maharashtra</b></span>
-              <span>Open to · <b>Remote worldwide + relocation</b></span>
-              <span>Availability · <b>Immediate joiner</b></span>
+              <a className="text-link" href={RESUME} download>Download résumé (PDF)</a>
             </div>
           </div>
           <div className="portrait-wrap hero-anim" style={{ animationDelay: '.3s' }}>
             <div className="portrait-ring" />
             <div className="portrait"><img src={BASE + '/shoaib-portrait.webp'} fetchPriority="high" decoding="async" alt="Shoaib Ullah Khan in a suit and tie" /></div>
-            <div className="chip c1 float"><b>~4 years</b><span>Shipping products</span></div>
-            <div className="chip c2 float"><b>100K+</b><span>Play Store downloads · Hit Radio</span></div>
           </div>
         </div>
         <div className="avail">
-          <span><b>Open to remote worldwide</b> · IST (UTC+5:30), flexible overlap across time zones</span>
+          <span><b>Open to remote worldwide + relocation</b> · IST (UTC+5:30), flexible overlap</span>
           <Clock className="clock" />
-          <span>Relocation open · Nanded, India</span>
         </div>
       </div>
     </header>
 
-    <div className="ethos"><Ascii variant="waves" cols={170} rows={30} className="ascii-ethos" /><div className="wrap"><p className="eyebrow">Ethos</p><p className="ethos-line reveal">I build for the <em>weird, hard problems</em> — where uptime, trust and craft actually matter.</p>
-      <div className="domain-marquee" aria-hidden="true"><div className="skill-track">{[0,1].map(d=><span key={d} className="skill-track-half">{['Healthcare','Mobility','Commerce','Media','WallSync','Photography'].map(x=><span key={x}>{x}<i>✦</i></span>)}</span>)}</div></div></div></div>
-    <section id="impact"><div className="wrap">
-      <p className="eyebrow reveal">01 · Impact</p>
-      <h2 className="title reveal">Impact,<br />in <em><DecodeText text="numbers" /></em></h2>
-      <p className="lede reveal">Only numbers I can point to — shipped products, store totals and tests you can run.</p>
-      <div className="metrics">{METRICS.map((m, i) => <Counter key={i} m={m} />)}</div>
-    </div></section>
+    <div className="ethos"><div className="wrap"><p className="eyebrow">Ethos</p><p className="ethos-line reveal">I build for the <em>weird, hard problems</em> — where uptime, trust and craft actually matter.</p></div></div>
 
     <section id="work"><div className="wrap">
-      <p className="eyebrow reveal">02 · Selected work</p>
-      <h2 className="title reveal">Selected<br /><em>work</em></h2>
+      <p className="eyebrow reveal">01 · Selected work</p>
+      <h2 className="title compact reveal">Selected work</h2>
       <p className="lede reveal">Healthcare, mobility, commerce, media — and one passion project I build for the love of it.</p>
       <Work />
     </div></section>
 
-    <section className="archive"><div className="wrap"><p className="eyebrow reveal">Index</p>
-      {[['WallSync','Product · Android + backend','2026'],['SimpleChime','Healthcare CRM','2025'],['Shahen','Mobility apps','2022—25'],['Ever Shop','E-commerce','2021—22'],['Photography','42 frames, own captures','Ongoing']].map(([t,c,y])=>
-      <div className="archive-row reveal" key={t}><b>{t}</b><span>{c}</span><span className="mono">{y}</span></div>)}
-      </div></section>
-    <section id="github"><div className="wrap">
-      <p className="eyebrow reveal">03 · GitHub</p>
-      <h2 className="title reveal">GitHub,<br />in the <em>open</em></h2>
-      <p className="lede reveal">Public work, public receipts — live profile stats and the repositories I've touched most recently.</p>
-      <GitHubCards />
-      <div className="proof reveal">
-        <div><h4>Proof, <em>not praise.</em></h4>
-          <p className="muted" style={{ color: 'var(--muted)', lineHeight: 1.75, marginTop: 14, fontWeight: 340 }}>I don't publish testimonials I can't point you to. Verify the work directly instead — the code, the profile and the résumé are all one click away. References available on request.</p></div>
-        <div className="links">
-          <a href={GH} target="_blank" rel="noreferrer">GitHub — code &amp; activity ↗</a>
-          <a href={LI} target="_blank" rel="noreferrer">LinkedIn — roles &amp; history ↗</a>
-          <a href={BASE + '/Shoaib-Ullah-Khan-Resume.pdf'} download>Résumé — PDF download ↓</a>
-        </div>
-      </div>
-    </div></section>
-
     <section id="experience"><div className="wrap">
-      <p className="eyebrow reveal">04 · Experience</p>
-      <h2 className="title reveal">The<br /><em>journey</em></h2>
+      <p className="eyebrow reveal">02 · Experience</p>
+      <h2 className="title compact reveal">The journey so far</h2>
       <p className="lede reveal">From first storefront to full-stack ownership — four years, three teams, and an independent build since — one standard: ship it properly.</p>
       <div className="timeline">
         <div className="job reveal"><p className="when">Jun 2025 — Now · Independent</p>
@@ -129,30 +107,38 @@ export default function Page() {
           <h4>Front End Developer <span>· Tekisky Pvt. Ltd.</span></h4><p className="where">E-commerce — Ever Shop</p>
           <p>Started in the browser and fell for it — crafting the <b>Ever Shop</b> e-commerce experience and learning that great front ends are equal parts engineering and empathy.</p><p className="stack-line">Stack: React · JavaScript · HTML · CSS · REST APIs</p></div>
       </div>
+
+      <div className="about-block">
+        <p className="quote reveal">“I don't just build features — I build the <em>feeling</em> that a product was made by someone who cared.”</p>
+        <div className="about-cols">
+          <p className="reveal">I'm a <b>perfectionist by temperament</b> and a pragmatist by experience. Four years across healthcare, mobility and commerce taught me that elegance and engineering aren't rivals — the cleanest interface usually sits on the cleanest architecture.</p>
+          <p className="reveal">Today I build <b>WallSync</b> end-to-end as my own product, and I'm looking for a team where that same ownership — design sensibility, API depth, testing discipline, CI/CD rigour — compounds into something users love.</p>
+        </div>
+        <div className="edu reveal"><span className="mono" style={{ fontSize: 12, letterSpacing: '.2em' }}>2016 — 2019 · FIRST CLASS</span>
+          <b>Bachelor of Computer Applications</b><span>Sabarmati University</span></div>
+      </div>
     </div></section>
 
-    <section id="craft" className="has-ascii"><Ascii variant="rain" cols={124} rows={34} className="ascii-craft" /><div className="wrap">
-      <p className="eyebrow reveal">05 · Craft</p>
-      <h2 className="title reveal">The<br /><em>craft</em></h2>
-      <p className="lede reveal">A focused toolkit, honed in production — every tool here has shipped real features to real users.</p>
-      <div className="skill-marquee reveal" aria-hidden="true"><div className="skill-track">
-        {[0,1].map(dup => <span key={dup} className="skill-track-half">
-          {['React','Node.js','React Native','JavaScript','Express','MongoDB','Redux','Docker','CI/CD','Jest'].map(skill =>
-            <span key={skill}>{skill}<i>/</i></span>)}
-        </span>)}
-      </div></div>
-      <SkillSphere />
+    <section id="github" className="proof-section"><div className="wrap">
+      <p className="eyebrow reveal">03 · Proof</p>
+      <div className="proof-head">
+        <h2 className="title compact reveal">Proof, not praise.</h2>
+        <div className="proof-links reveal">
+          <a href={GH} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href={LI} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href={RESUME} download>Résumé ↓</a>
+        </div>
+      </div>
+      <p className="lede reveal">No testimonials I can&apos;t point you to — the code, the profile and the résumé are one click away. References on request.</p>
+      <GitHubCards />
+    </div></section>
+
+    <section id="craft"><div className="wrap">
+      <p className="eyebrow reveal">04 · Craft</p>
+      <h2 className="title compact reveal">The toolkit</h2>
+      <p className="lede reveal">Honed in production — every tool here has shipped real features to real users.</p>
       <div className="skill-index">
-        {[
-          ['01','Front End','Interfaces people remember — component systems, state architecture and motion with restraint.',
-            [['React','home ground'],['JavaScript'],['Redux'],['Tailwind CSS'],['Material UI'],['Bootstrap']]],
-          ['02','Mobile','Rider and driver apps shipped to real users, wired to the same APIs as the web.',
-            [['React Native','shipped'],['Redux'],['REST integration'],['JWT / OAuth']]],
-          ['03','Back End','The service layer — REST APIs, auth and data modelling behind the apps above.',
-            [['Node.js','scale'],['Express.js'],['REST APIs'],['MongoDB'],['SQL'],['Microservices']]],
-          ['04','Delivery','Tested, containerised and shipped properly — not thrown over the wall.',
-            [['Docker'],['Jenkins · CI/CD'],['Git / GitHub'],['Jest'],['Agile / Scrum']]],
-        ].map(([no, name, context, skills]) =>
+        {SKILLS.map(([no, name, context, skills]) =>
           <article className="skill-row reveal" key={name} tabIndex={0}>
             <span className="s-no">{no}</span>
             <div className="s-main"><h3>{name}</h3><p>{context}</p></div>
@@ -164,40 +150,27 @@ export default function Page() {
       <p className="skill-note reveal">Depth where it counts — <b>React deepest</b>, Node.js close behind, everything else proven in production. No percentage bars; the work above is the evidence.</p>
     </div></section>
 
-    <section id="about"><div className="wrap">
-      <p className="eyebrow reveal">06 · About</p>
-      <h2 className="title reveal">Beyond the<br /><em>code</em></h2>
-      <p className="quote reveal">“I don't just build features — I build the <em>feeling</em> that a product was made by someone who cared.”</p>
-      <div className="about-cols">
-        <p className="reveal">I'm a <b>perfectionist by temperament</b> and a pragmatist by experience. Four years across healthcare, mobility and commerce taught me that elegance and engineering aren't rivals — the cleanest interface usually sits on the cleanest architecture.</p>
-        <p className="reveal">Today I build <b>WallSync</b> end-to-end as my own product, and I'm looking for a team where that same ownership — design sensibility, API depth, testing discipline, CI/CD rigour — compounds into something users love.</p>
-      </div>
-      <div className="edu reveal"><span className="mono" style={{ fontSize: 12, letterSpacing: '.2em' }}>2016 — 2019 · FIRST CLASS</span>
-        <b>Bachelor of Computer Applications</b><span>Sabarmati University</span></div>
+    <section id="photography"><div className="wrap">
+      <p className="eyebrow reveal">05 · Photography</p>
+      <h2 className="title compact reveal">Through my lens</h2>
+      <p className="lede reveal">My other craft — the same obsession with light, composition and detail, pointed at the real world. Every frame is my own capture, edited in Lightroom.</p>
+      <Gallery />
     </div></section>
 
-
-    <section id="contact" className="has-ascii"><Ascii variant="waves" cols={124} rows={30} className="ascii-contact" /><div className="wrap">
-      <p className="eyebrow reveal">07 · Contact</p>
+    <section id="contact" className="contact-section"><div className="wrap">
+      <p className="eyebrow reveal">06 · Contact</p>
       <div className="contact-grid">
         <div>
-          <h2 className="title reveal">Let's build<br />something <em>beautiful.</em></h2>
+          <h2 className="title reveal">Let&apos;s build<br />something <em>beautiful.</em></h2>
           <p className="lede reveal">Open to remote roles worldwide and relocation. Immediate joiner — my next commit could be for your team.</p>
           <div className="cta-row reveal">
             <Magnetic className="btn primary" href={'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Opportunity for Shoaib Ullah Khan')}>Start a conversation</Magnetic>
-            <Magnetic className="btn ghost" href={BASE + '/Shoaib-Ullah-Khan-Resume.pdf'} download>Download résumé · PDF</Magnetic>
+            <a className="text-link" href={RESUME} download>Download résumé (PDF)</a>
           </div>
           <div className="email-row reveal"><span className="addr">{EMAIL}</span><CopyEmail /></div>
         </div>
         <ContactForm />
       </div>
-    </div></section>
-
-    <section id="photography"><div className="wrap">
-      <p className="eyebrow reveal">08 · Photography</p>
-      <h2 className="title reveal">Through<br />my <em>lens</em></h2>
-      <p className="lede reveal">Photography is my other craft — the same obsession with light, composition and detail that shapes my interfaces, pointed at the real world. I shoot, I edit in Lightroom, and I chase the frames most people walk past. These are my own captures; click any frame to see it full-screen.</p>
-      <Gallery />
     </div></section>
 
     <footer><Ascii variant="rain" cols={170} rows={44} className="ascii-foot" /><div className="wrap"><div className="foot-mark" aria-hidden="true">SHOAIB<em>.</em></div></div><div className="wrap foot">

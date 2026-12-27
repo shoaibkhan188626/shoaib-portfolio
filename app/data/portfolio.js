@@ -19,7 +19,7 @@ export const PROJECTS = [
       results:'550+ automated tests green across app and backend. Seven providers, sub-second cached feeds, and a product I use on my own phone every day.' } },
   { id:'simplechime', no:'№ 02', cat:'Healthcare', title:'Simple', em:'Chime', sub:'Falkondata · Healthcare CRM & appointment platform',
     desc:'Full-stack work on a healthcare CRM and appointment platform — where reliability isn\'t a feature, it\'s the product. Built and refined the interfaces and APIs clinics rely on daily.',
-    tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-health', glyph:'✚',
+    tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-health', glyph:'S',
     shots:['/apps/simplechime.webp','/apps/simplechime2.webp'], shotAlt:'SimpleChime patient messaging on simplechime.com',
     stats:'Live product · US healthcare practices · Utah, USA',
     site:'https://www.simplechime.com/',
@@ -30,7 +30,7 @@ export const PROJECTS = [
       results:'Production healthcare software shipped in a domain where uptime and accuracy are non-negotiable. My scope was full-stack features and QA automation within an existing product team — not the whole platform — and it seeded my own healthcare ecosystem work.' } },
   { id:'shahen', no:'№ 03', cat:'Mobility', title:'Shahen', em:'apps', sub:'Intware Technology · Rider + Captain/driver apps',
     desc:'Two-sided mobility, built for both ends of the trip: the Shahen user app and the Captain driver app in React Native, powered by Node.js services handling real daily demand.',
-    tags:['React Native','Redux','Node.js','Express.js','JWT / OAuth'], cls:'v-mobility', glyph:'➤',
+    tags:['React Native','Redux','Node.js','Express.js','JWT / OAuth'], cls:'v-mobility', glyph:'S',
     shots:['/apps/shahen-user.webp','/apps/shahen-captain.webp'], shotAlt:'Shahen user and Captain apps on Google Play',
     stats:'Live on Google Play · Rider + Captain apps · Saudi Arabia',
     play:'https://play.google.com/store/apps/details?id=com.shahen',
@@ -41,7 +41,7 @@ export const PROJECTS = [
       results:'Live on Google Play in Saudi Arabia — the Shahen rider app and the Shahen Captain driver app, both still maintained and updated. My scope: the rider and Captain apps and the MERN services behind them.' } },
   { id:'evershop', no:'№ 04', cat:'E-commerce', title:'Ever', em:'Shop', sub:'Tekisky Pvt. Ltd. · E-commerce storefront',
     desc:'Where it began — a complete e-commerce front end, obsessing over the details shoppers feel: speed, clarity, and a checkout flow that never gets in the way.',
-    tags:['React','JavaScript','Tailwind CSS','Bootstrap'], cls:'v-shop', glyph:'✦',
+    tags:['React','JavaScript','Tailwind CSS','Bootstrap'], cls:'v-shop', glyph:'E',
     cs:{ problem:'Shoppers abandon slow, confusing storefronts in seconds. The front end is the business.',
       build:'A complete e-commerce front end at Tekisky — catalogue, product and checkout experiences in React.',
       arch:'Component-driven React with Tailwind CSS and Bootstrap, tuned for fast first paint and clear hierarchy.',
@@ -49,7 +49,7 @@ export const PROJECTS = [
       results:'The foundation of four years of front-end craft — and proof that great interfaces are equal parts engineering and empathy.' } },
   { id:'hitradio', no:'№ 05', cat:'Media · Streaming', title:'Hit', em:'Radio', sub:'Live streaming platform + CMS',
     desc:'A live radio streaming experience with a content management system behind it — letting a station publish, schedule and broadcast without touching code.',
-    tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-radio', glyph:'♪',
+    tags:['React','Node.js','MongoDB','REST APIs'], cls:'v-radio', glyph:'H',
     shots:['/apps/hitradio.webp','/apps/hitradio2.webp'], shotAlt:'HIT RADIO app on Google Play',
     stats:'Google Play · 100K+ downloads (store total) · Morocco',
     play:'https://play.google.com/store/apps/details?id=ma.player.hitradio',
@@ -78,7 +78,7 @@ export const REPOS = [
   { name:'ecom-backend', desc:'E-commerce backend services — catalogue, orders and APIs.', lang:'JavaScript', when:'22 Jan 2026' },
 ];
 
-export const SECTIONS = [['top','Top'],['impact','Impact'],['work','Work'],['github','GitHub'],['experience','Experience'],['craft','Craft'],['about','About'],['contact','Contact'],['photography','Photography']];
+export const SECTIONS = [['top','Top'],['work','Work'],['experience','Experience'],['github','Proof'],['craft','Craft'],['photography','Photography'],['contact','Contact']];
 
 /* Photography — Shoaib's own captures.
    Drop his photos into public/photography/ and add one entry per photo:
