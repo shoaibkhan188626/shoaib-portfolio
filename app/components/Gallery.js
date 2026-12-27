@@ -1,7 +1,6 @@
 'use client';
 /* Photography island: mood filters + progressive rendering.
-   Only the first PAGE frames mount initially; more load as the sentinel
-   approaches (or via the button). Lightbox still navigates the full
+   Only the first PAGE frames mount initially; more load on request (via the button). Lightbox still navigates the full
    filtered set and loads the full-size original on open. */
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -10,7 +9,7 @@ import { BASE, PHOTOS } from '../data/portfolio';
 const Lightbox = dynamic(() => import('./overlays').then(m => m.Lightbox), { ssr: false });
 
 const MOODS = ['All', 'Golden hour', 'Monochrome', 'Street', 'Flora'];
-const PAGE = 12;
+const PAGE = 8;
 
 const Frame = memo(function Frame({ ph, i, onOpen }) {
   const thumb = ph.src.replace('photography/', 'photography/thumbs/').replace(/\.jpg$/, '.webp');
@@ -26,61 +25,11 @@ const Frame = memo(function Frame({ ph, i, onOpen }) {
   </button>;
 });
 
-/* Before/after drag: one frame, flat desaturated rendering vs the
-   finished edit (same photo — the "before" is a CSS-filtered flat
-   version, labelled as such, not claimed as the camera RAW).
-   Pointer + touch drag via pointer capture, keyboard via slider role,
-   clip-path only so nothing reflows. */
-const BA_PHOTO = PHOTOS.find(ph => ph.src === 'photography/03.jpg') || PHOTOS[0];
-function BeforeAfter() {
-  const [pos, setPos] = useState(50);
-  const ref = useRef(null), dragging = useRef(false);
-  const setFromX = clientX => {
-    const r = ref.current.getBoundingClientRect();
-    setPos(Math.max(2, Math.min(98, (clientX - r.left) / r.width * 100)));
-  };
-  const onKey = e => {
-    const step = e.shiftKey ? 10 : 2;
-    if (e.key === 'ArrowLeft') { setPos(p => Math.max(2, p - step)); e.preventDefault(); }
-    else if (e.key === 'ArrowRight') { setPos(p => Math.min(98, p + step)); e.preventDefault(); }
-    else if (e.key === 'Home') { setPos(2); e.preventDefault(); }
-    else if (e.key === 'End') { setPos(98); e.preventDefault(); }
-  };
-  const src = BASE + '/' + BA_PHOTO.src;
-  return <figure className="ba reveal">
-    <div className="ba-frame" ref={ref} tabIndex={0} role="slider"
-      aria-label={'Before and after comparison: ' + BA_PHOTO.title +
-        '. Use left and right arrow keys to move the divider.'}
-      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)}
-      aria-valuetext={Math.round(pos) + '% before'}
-      onKeyDown={onKey}
-      onPointerDown={e => { dragging.current = true;
-        e.currentTarget.setPointerCapture(e.pointerId); setFromX(e.clientX); }}
-      onPointerMove={e => { if (dragging.current) setFromX(e.clientX); }}
-      onPointerUp={() => { dragging.current = false; }}
-      onPointerCancel={() => { dragging.current = false; }}>
-      <img className="ba-after" src={src} loading="lazy" decoding="async"
-        alt={BA_PHOTO.title + ' — finished edit'} draggable={false} />
-      <img className="ba-before" src={src} loading="lazy" decoding="async"
-        alt="" aria-hidden="true" draggable={false}
-        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
-      <span className="ba-tag ba-tag-before" aria-hidden="true">Before · flat</span>
-      <span className="ba-tag ba-tag-after" aria-hidden="true">After · edit</span>
-      <span className="ba-divider" aria-hidden="true" style={{ left: pos + '%' }}>
-        <span className="ba-handle">‹ ›</span>
-      </span>
-    </div>
-    <figcaption>Drag the divider — <b>{BA_PHOTO.title}</b>: a flat,
-      desaturated rendering of the frame against the finished Lightroom
-      edit. Same capture, two decisions.</figcaption>
-  </figure>;
-}
 
 export default function Gallery() {
   const [mood, setMood] = useState('All');
   const [visible, setVisible] = useState(PAGE);
   const [photo, setPhoto] = useState(null);
-  const sentinelRef = useRef(null);
   const filtersRef = useRef(null), pillRef = useRef(null);
   const btnRefs = useRef({}), prevRect = useRef(null);
   const [pillReady, setPillReady] = useState(false);
@@ -134,17 +83,6 @@ export default function Gallery() {
     return () => removeEventListener('resize', onResize);
   }, [mood]);
 
-  /* Grow the grid as the reader approaches the end of what's mounted. */
-  useEffect(() => {
-    const el = sentinelRef.current;
-    if (!el || !hasMore || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) setVisible(v => v + PAGE);
-    }, { rootMargin: '600px 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [hasMore, mood]);
-
   useEffect(() => {
     if (photo === null) return;
     const onKey = e => { if (e.key === 'Escape') setPhoto(null); };
@@ -153,7 +91,6 @@ export default function Gallery() {
   }, [photo]);
 
   return <>
-    <BeforeAfter />
     <div className={'mood-filters reveal' + (pillReady ? ' pill-ready' : '')} ref={filtersRef}
       role="tablist" aria-label="Filter photographs by mood">
       <span className="mood-pill" ref={pillRef} aria-hidden="true" />
@@ -167,9 +104,9 @@ export default function Gallery() {
       {shownPhotos.slice(0, visible).map((ph, i) =>
         <Frame key={ph.src} ph={ph} i={i} onOpen={setPhoto} />)}
     </div>
-    {hasMore && <div className="gallery-more" ref={sentinelRef}>
-      <button className="link-btn" onClick={() => setVisible(v => v + PAGE)}>
-        Show more frames ({shownPhotos.length - visible} remaining) ↓
+    {hasMore && <div className="gallery-more">
+      <button className="link-btn" onClick={() => setVisible(shownPhotos.length)}>
+        View all {shownPhotos.length} frames ↓
       </button>
     </div>}
     {photo !== null && shownPhotos[photo] &&
