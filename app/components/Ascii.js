@@ -14,7 +14,9 @@ function field(variant, x, y, cols, rows, t) {
     const cx = cols * 0.68, cy = rows * 0.42;
     const dx = (x - cx) * 0.52, dy = y - cy;
     const r = Math.sqrt(dx * dx + dy * dy);
-    return (Math.sin(r * 0.62 - t * 1.6 + Math.sin(x * 0.045 + t * 0.4) * 2.4) + 1) / 2;
+    /* Density floor so the field covers the full hero — no empty bands
+       on the right/bottom where the ring value happens to bottom out. */
+    return 0.3 + 0.7 * ((Math.sin(r * 0.62 - t * 1.6 + Math.sin(x * 0.045 + t * 0.4) * 2.4) + 1) / 2);
   }
   if (variant === 'rain') {
     const v = Math.sin((x + y * 2.6) * 0.32 - t * 2.2) * Math.cos(y * 0.21 - x * 0.028 + t * 0.3);

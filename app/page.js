@@ -50,7 +50,7 @@ export default function Page() {
 
     <header className="hero" id="top">
       <div className="hero-glow" />
-      <Ascii variant="rings" cols={170} rows={52} className="ascii-hero" />
+      <Ascii variant="rings" cols={210} rows={84} className="ascii-hero" />
       <DotField />
       <div className="wrap" style={{ width: '100%' }}>
         <div className="hero-grid">
