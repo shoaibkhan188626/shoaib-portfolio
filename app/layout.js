@@ -1,15 +1,8 @@
 import './globals.css';
-import { EB_Garamond, Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 
-/* Self-hosted at build time by next/font — no runtime Google Fonts
-   stylesheet, no extra DNS/TLS round-trips, font-display: swap. */
-const garamond = EB_Garamond({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  display: 'swap',
-  variable: '--font-garamond',
-});
+/* Inter/JetBrains self-hosted by next/font. EB Garamond via Google
+   Fonts stylesheet (next/font axes config breaks the build). */
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -53,8 +46,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning
-      className={`${garamond.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+      className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: `(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){}})();` }} />
       </head>
       <body>{children}</body>
