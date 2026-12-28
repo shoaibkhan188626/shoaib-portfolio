@@ -84,7 +84,7 @@ export function Lightbox({ photos, index, setIndex, close }) {
       aria-label={ph.title || 'Photograph by Shoaib Ullah Khan'}
       style={{ '--lb-ratio': ratio, '--lb-reserve': ratio < 0.85 ? '272px' : '196px' }}>
       <button className="close-x lightbox-close" onClick={close} aria-label="Close photo">✕</button>
-      <div className="lightbox-media" style={{ aspectRatio: `${ph.w || 4} / ${ph.h || 3}` }}>
+      <div className={'lightbox-media ' + (loaded ? 'is-loaded' : 'is-loading')} style={{ aspectRatio: `${ph.w || 4} / ${ph.h || 3}` }}>
         <img className="lightbox-thumb" src={BASE+'/'+thumb} alt="" aria-hidden="true" />
         <img key={ph.src} className={'lightbox-img' + (loaded ? ' is-loaded' : '')}
           src={BASE+'/'+ph.src} alt={ph.title||'Photograph by Shoaib Ullah Khan'}

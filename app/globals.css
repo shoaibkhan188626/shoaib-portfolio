@@ -814,16 +814,20 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
    steps() so the filter repaints a few times a second, not per
    frame. Everything here is gated on no-preference; reduced-motion
    users get the static palette and instant icon swaps. */
-@keyframes hueDrift{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(16deg)}}
+@keyframes hueDrift{from{filter:hue-rotate(-55deg) saturate(1.5)}to{filter:hue-rotate(75deg) saturate(1.7)}}
+@keyframes morphIdle{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(2px,-2px) scale(1.18)}}
 @media(prefers-reduced-motion:no-preference){
-  .hero-glow{animation:hueDrift 18s steps(90) infinite alternate}
-  .portrait-ring{animation:hueDrift 16s steps(80) infinite alternate}
-  .btn.primary{animation:hueDrift 14s ease-in-out infinite alternate}
-  .progress{animation:hueDrift 12s ease-in-out infinite alternate}
-  .eyebrow::after{animation:hueDrift 16s ease-in-out infinite alternate}
-  .mood-pill{animation:hueDrift 12s ease-in-out infinite alternate}
+  .hero-glow{animation:hueDrift 7s ease-in-out infinite alternate;opacity:1}
+  .portrait-ring{animation:hueDrift 6s ease-in-out infinite alternate;border-width:3px}
+  .btn.primary{animation:hueDrift 5s ease-in-out infinite alternate}
+  .progress{animation:hueDrift 4s ease-in-out infinite alternate;height:4px}
+  .eyebrow::after{animation:hueDrift 5s ease-in-out infinite alternate;height:3px}
+  .hero h1 em,.eyebrow{animation:hueDrift 6s ease-in-out infinite alternate}
+  .logo .mark{animation:hueDrift 6s ease-in-out infinite alternate}
+  .morph-arrow svg{animation:morphIdle 1.8s ease-in-out infinite}
+  .mood-pill{animation:hueDrift 5s ease-in-out infinite alternate}
   .logo .mark{transition:filter .45s ease}
-  .logo:hover .mark,.logo:focus-visible .mark{filter:hue-rotate(28deg)}
+  .logo:hover .mark,.logo:focus-visible .mark{filter:hue-rotate(120deg) saturate(2)}
 }
 
 /* Morphing arrow: two identical NE arrows in a clipped box; on
@@ -831,7 +835,7 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
    exits top-right while the second enters from bottom-left.
    Direction is a rotation of the whole icon (e/s/n). Transform
    only, no layout, no JS. */
-.morph-arrow{display:inline-block;width:.95em;height:.95em;flex:none;vertical-align:-.12em}
+.morph-arrow{display:inline-block;width:1.45em;height:1.45em;color:var(--accent);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 80%,transparent));flex:none;vertical-align:-.12em}
 .morph-arrow svg{display:block;width:100%;height:100%;overflow:hidden}
 .morph-arrow .ma-a,.morph-arrow .ma-b{transition:transform .45s cubic-bezier(.65,0,.35,1)}
 .morph-arrow .ma-b{transform:translate(-15px,15px)}
@@ -842,7 +846,7 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
 :is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-b{transform:translate(0,0)}
 .proof-links a{display:inline-flex;align-items:center;gap:6px}
 .gh-repo b{display:flex;align-items:center;gap:6px}
-.s-arrow.morph-arrow{width:26px;height:26px}
+.s-arrow.morph-arrow{width:40px;height:40px;opacity:1}
 
 /* Theme toggle: sun and moon stacked in one cell, morphing through
    rotate/scale/opacity instead of swapping. aria-pressed carries
@@ -855,7 +859,7 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
 .theme-toggle[aria-pressed="true"] .icon-moon{transform:none;opacity:1}
 
 @media(prefers-reduced-motion:reduce){
-  .morph-arrow .ma-a,.morph-arrow .ma-b{transition:none}
+  .morph-arrow svg{animation:none}.morph-arrow .ma-a,.morph-arrow .ma-b{transition:none}
   :is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-a{transform:none}
   :is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-b{transform:translate(-15px,15px)}
   .theme-icon svg{transition:none}
@@ -871,16 +875,16 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
 @property --my{syntax:'<length>';inherits:true;initial-value:-400px}
 .dot-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   --mx:-400px;--my:-400px;opacity:0;transition:opacity 1.2s ease;
-  background-image:radial-gradient(circle,color-mix(in srgb,var(--text) 16%,transparent) 1.1px,transparent 1.25px);
-  background-size:26px 26px;
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent) 2.2px,transparent 2.6px);
+  background-size:22px 22px;
   -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);
   mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
 .dot-field.in{opacity:1}
 .dot-field::after{content:'';position:absolute;inset:0;
-  background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 72%,transparent) 1.4px,transparent 1.55px);
-  background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(300px circle at var(--mx) var(--my),#000 0%,transparent 72%);
-  mask-image:radial-gradient(300px circle at var(--mx) var(--my),#000 0%,transparent 72%)}
+  background-image:radial-gradient(circle,var(--accent) 3.4px,transparent 4px);
+  background-size:22px 22px;filter:drop-shadow(0 0 8px var(--accent));
+  -webkit-mask-image:radial-gradient(520px circle at var(--mx) var(--my),#000 0%,transparent 75%);
+  mask-image:radial-gradient(520px circle at var(--mx) var(--my),#000 0%,transparent 75%)}
 @media(prefers-reduced-motion:no-preference){
   .dot-field{transition:opacity 1.2s ease,--mx .22s ease-out,--my .22s ease-out}
 }
@@ -890,4 +894,25 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
 }
 @media(pointer:coarse){
   .dot-field::after{display:none}
+}
+
+/* Dot reveal on ALL photos + album-open loading */
+@keyframes dotSweep{from{background-position:0 0}to{background-position:44px 22px}}
+@keyframes dotPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.gallery .frame::before,.portrait::after,.ws-tile::after,.shots::after,.lightbox-media::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background-image:radial-gradient(circle,var(--accent) 2.6px,transparent 3.2px);
+  background-size:22px 22px;opacity:.28;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(420px circle at 50% 45%,#000,transparent 72%);
+  mask-image:radial-gradient(420px circle at 50% 45%,#000,transparent 72%);
+  transition:opacity .35s ease}
+.ws-tile{position:relative}.shots{position:relative;overflow:hidden;border-radius:inherit}
+.gallery .frame:is(:hover,:focus-visible)::before,.portrait:hover::after,.ws-tile:hover::after,.shots:hover::after{opacity:.95;animation:dotSweep 1.2s linear infinite}
+.lightbox-media.is-loading::after{opacity:1;z-index:2;animation:dotSweep .7s linear infinite,dotPulse 1s ease-in-out infinite;
+  background-image:radial-gradient(circle,var(--accent) 4px,transparent 4.8px);background-size:24px 24px;
+  -webkit-mask-image:none;mask-image:none}
+.lightbox-media.is-loaded::after{opacity:.22}
+.lightbox-loader{width:96px;height:96px;margin:-48px 0 0 -48px;border:none;border-radius:24px;background:radial-gradient(circle,var(--accent) 4px,transparent 4.8px);background-size:24px 24px;animation:dotSweep .7s linear infinite,dotPulse .9s ease-in-out infinite;box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+  .gallery .frame::before,.portrait::after,.ws-tile::after,.shots::after,.lightbox-media::after,.lightbox-loader{animation:none!important}
 }
