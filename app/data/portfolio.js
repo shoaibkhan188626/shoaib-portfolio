@@ -58,6 +58,22 @@ export const PROJECTS = [
       arch:'React client over Node.js/MongoDB REST APIs, with content modelled so non-technical staff can run the station.',
       decisions:'Design the CMS for the people who use it daily, not for the people who built it.',
       results:'Live on Google Play as HIT RADIO — OFFICIEL with 100K+ downloads (store total). A station that publishes, schedules and broadcasts without touching code.' } },
+  { id:'aurelia', no:'№ 06', cat:'Mobile · Music', title:'Aure', em:'lia', sub:'Kat Music · React Native Bauhaus music player · Personal product',
+    desc:'A Bauhaus-inspired Android music player with a signature ring interface, native modules, offline library and complex playback state.',
+    tags:['React Native','Kotlin','Native Modules','Offline-first'], cls:'v-radio', glyph:'A', link:GH+'/kat-music',
+    cs:{ problem:'Music players are either cluttered or soulless.', build:'React Native player with native Android integration and a Bauhaus ring signature.', arch:'Native modules, offline-first library, disciplined queue/state management.', decisions:'Craft and performance over feature bloat.', results:'Shipped APK builds (v15.8.x) with hundreds of automated tests.' } },
+  { id:'katbridge', no:'№ 07', cat:'Cross-platform · AI', title:'Kat', em:'Bridge', sub:'PC + Android + desktop GUI · Personal product',
+    desc:'Cross-platform bridge connecting PC, Android phone and a Tauri desktop GUI over Tailscale, with HMAC-signed commands and AI integration.',
+    tags:['Tauri','Android','Tailscale','HMAC','AI Agents'], cls:'v-mobility', glyph:'K',
+    cs:{ problem:'My devices could not act as one system.', build:'PC service, Android app and desktop GUI with secure pairing.', arch:'HMAC request signing, metadata-only ops log, Tailscale-only transport.', decisions:'Least privilege; no permanent admin.', results:'Paired Android + PC service with watchdog and signed command path.' } },
+  { id:'ecommerce-backend', no:'№ 08', cat:'Backend · Commerce', title:'E-Commerce', em:'Backend', sub:'White-label multi-vendor microservices · Personal product',
+    desc:'Sellable multi-vendor, multi-tenant e-commerce backend — eight services, GST invoicing, coupons, shipping and returns/RMA design.',
+    tags:['Node.js','Microservices','MongoDB','Redis','Docker','RabbitMQ'], cls:'v-shop', glyph:'E', link:GH+'/ecome_microservice_BE',
+    cs:{ problem:'Multi-vendor commerce breaks on unhappy paths first.', build:'Eight-service backend with 89 API routes.', arch:'Event-driven services, Docker, CI checks.', decisions:'Design cancellations, returns and refunds before the happy path.', results:'208 automated tests and 8/8 Docker builds green.' } },
+  { id:'islandsfly', no:'№ 09', cat:'Travel · Web', title:'Islands', em:'Fly', sub:'Maldives travel booking prototype',
+    desc:'Travel booking prototype for the Maldives — hotel booking admin, customer booking flows, itinerary and transport management.',
+    tags:['React','Vite','Tailwind CSS','Framer Motion'], cls:'v-health', glyph:'I', site:'https://islands-fly.vercel.app',
+    cs:{ problem:'Island travel booking is fragmented across stays and transfers.', build:'Booking flows plus admin for hotels, itineraries and transport.', arch:'React + Vite front end with motion-led UX.', decisions:'Prototype honestly labelled; flow clarity first.', results:'Live prototype on Vercel.' } },
 ];
 
 export const METRICS = [

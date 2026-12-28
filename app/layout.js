@@ -1,14 +1,14 @@
 import './globals.css';
-import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
+import { EB_Garamond, Inter, JetBrains_Mono } from 'next/font/google';
 
 /* Self-hosted at build time by next/font — no runtime Google Fonts
    stylesheet, no extra DNS/TLS round-trips, font-display: swap. */
-const fraunces = Fraunces({
+const garamond = EB_Garamond({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   axes: ['opsz'],
   display: 'swap',
-  variable: '--font-fraunces',
+  variable: '--font-garamond',
 });
 const inter = Inter({
   subsets: ['latin'],
@@ -53,7 +53,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning
-      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+      className={`${garamond.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){}})();` }} />
       </head>

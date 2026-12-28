@@ -22,13 +22,17 @@ const HERO_STATS = [
 
 const SKILLS = [
   ['01', 'Front End', 'Interfaces people remember — component systems, state architecture and motion with restraint.',
-    [['React', 'home ground'], ['JavaScript'], ['Redux'], ['Tailwind CSS'], ['Material UI'], ['Bootstrap']]],
-  ['02', 'Mobile', 'Rider and driver apps shipped to real users, wired to the same APIs as the web.',
-    [['React Native', 'shipped'], ['Redux'], ['REST integration'], ['JWT / OAuth']]],
+    [['React', 'home ground'], ['Next.js'], ['TypeScript'], ['JavaScript'], ['TanStack Query'], ['Redux Toolkit'], ['Zustand'], ['Tailwind CSS'], ['SSR / SSG / ISR'], ['Vite / Webpack']]],
+  ['02', 'Mobile & Desktop', 'Rider, driver and music apps shipped to real users, wired to the same APIs as the web.',
+    [['React Native', 'shipped'], ['Android SDK'], ['Native Modules'], ['Kotlin'], ['Tauri'], ['Offline-first'], ['JWT / OAuth']]],
   ['03', 'Back End', 'The service layer — REST APIs, auth and data modelling behind the apps above.',
-    [['Node.js', 'scale'], ['Express.js'], ['REST APIs'], ['MongoDB'], ['SQL'], ['Microservices']]],
-  ['04', 'Delivery', 'Tested, containerised and shipped properly — not thrown over the wall.',
-    [['Docker'], ['Jenkins · CI/CD'], ['Git / GitHub'], ['Jest'], ['Agile / Scrum']]],
+    [['Node.js', 'scale'], ['Express.js'], ['NestJS'], ['GraphQL'], ['Socket.IO'], ['Microservices'], ['Swagger / OpenAPI'], ['Webhooks'], ['Background jobs']]],
+  ['04', 'Data & Cloud', 'Databases, caching and edge/serverless deployment.',
+    [['MongoDB'], ['PostgreSQL'], ['Prisma ORM'], ['Mongoose'], ['Redis'], ['SQL'], ['Cloudflare Workers / D1 / KV'], ['AWS Lambda / API Gateway / IAM']]],
+  ['05', 'AI & Automation', 'AI-powered features built into real products, not demos.',
+    [['LLM Integration'], ['OpenAI API'], ['RAG'], ['AI Agents'], ['Agentic Workflows'], ['MCP'], ['Prompt Engineering'], ['Vector Databases'], ['Semantic Search'], ['Function Calling']]],
+  ['06', 'Delivery & Quality', 'Tested, containerised and shipped properly — not thrown over the wall.',
+    [['Docker'], ['GitHub Actions'], ['Jenkins · CI/CD'], ['Jest'], ['Playwright'], ['React Testing Library'], ['Supertest'], ['Nginx / Linux'], ['SOLID / Clean Architecture']]],
 ];
 
 export default function Page() {
@@ -59,7 +63,7 @@ export default function Page() {
               <span className="line" aria-hidden="true"><MagneticType text="Ullah Khan" em className="hero-line" style={{ animationDelay: '.2s' }} /></span>
             </h1>
             <p className="role-line">Full Stack MERN Developer<span className="caret" aria-hidden="true" /></p>
-            <p className="intro">Four years turning ambitious ideas into production software — a healthcare CRM, two-sided mobility apps and a live radio platform. React is my home ground; Node.js is where I make it scale.</p>
+            <p className="intro">Four years turning ambitious ideas into production software — a healthcare CRM, two-sided mobility apps, a live radio platform and AI-powered products. React is my home ground; Node.js is where I make it scale.</p>
             <dl className="hero-stats">
               {HERO_STATS.map(([v, l]) => <div key={l}><dt>{v}</dt><dd>{l}</dd></div>)}
             </dl>
