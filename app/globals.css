@@ -805,3 +805,89 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
 .gh-meta{font-family:var(--font-mono),ui-monospace,monospace;font-size:11.5px;color:var(--muted)}
 @media(max-width:960px){.gh-strip{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.gh-strip{grid-template-columns:1fr}}
+
+/* ---- Hue rotation + morphing icons (Dec 2026) ----
+   Hue drift stays inside the warm brass/red family (-12deg..+16deg,
+   never a rainbow cycle) and only touches accent gradient/glow
+   surfaces: hero glow, primary CTA gradient, scroll progress,
+   eyebrow rules, portrait ring, mood pill. Large surfaces use
+   steps() so the filter repaints a few times a second, not per
+   frame. Everything here is gated on no-preference; reduced-motion
+   users get the static palette and instant icon swaps. */
+@keyframes hueDrift{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(16deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-glow{animation:hueDrift 18s steps(90) infinite alternate}
+  .portrait-ring{animation:hueDrift 16s steps(80) infinite alternate}
+  .btn.primary{animation:hueDrift 14s ease-in-out infinite alternate}
+  .progress{animation:hueDrift 12s ease-in-out infinite alternate}
+  .eyebrow::after{animation:hueDrift 16s ease-in-out infinite alternate}
+  .mood-pill{animation:hueDrift 12s ease-in-out infinite alternate}
+  .logo .mark{transition:filter .45s ease}
+  .logo:hover .mark,.logo:focus-visible .mark{filter:hue-rotate(28deg)}
+}
+
+/* Morphing arrow: two identical NE arrows in a clipped box; on
+   hover/focus of the parent link, button or skill row the first
+   exits top-right while the second enters from bottom-left.
+   Direction is a rotation of the whole icon (e/s/n). Transform
+   only, no layout, no JS. */
+.morph-arrow{display:inline-block;width:.95em;height:.95em;flex:none;vertical-align:-.12em}
+.morph-arrow svg{display:block;width:100%;height:100%;overflow:hidden}
+.morph-arrow .ma-a,.morph-arrow .ma-b{transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.morph-arrow .ma-b{transform:translate(-15px,15px)}
+.morph-e{transform:rotate(45deg)}
+.morph-s{transform:rotate(135deg)}
+.morph-n{transform:rotate(-45deg)}
+:is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-a{transform:translate(15px,-15px)}
+:is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-b{transform:translate(0,0)}
+.proof-links a{display:inline-flex;align-items:center;gap:6px}
+.gh-repo b{display:flex;align-items:center;gap:6px}
+.s-arrow.morph-arrow{width:26px;height:26px}
+
+/* Theme toggle: sun and moon stacked in one cell, morphing through
+   rotate/scale/opacity instead of swapping. aria-pressed carries
+   the state (true = light theme, moon shown). */
+.theme-toggle:hover{transform:none}
+.theme-icon{display:grid;place-items:center}
+.theme-icon svg{grid-area:1/1;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .35s ease}
+.theme-toggle .icon-moon{transform:rotate(90deg) scale(.5);opacity:0}
+.theme-toggle[aria-pressed="true"] .icon-sun{transform:rotate(-90deg) scale(.5);opacity:0}
+.theme-toggle[aria-pressed="true"] .icon-moon{transform:none;opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  .morph-arrow .ma-a,.morph-arrow .ma-b{transition:none}
+  :is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-a{transform:none}
+  :is(a,button,.skill-row):is(:hover,:focus-visible) .morph-arrow .ma-b{transform:translate(-15px,15px)}
+  .theme-icon svg{transition:none}
+}
+
+/* Dot-field reveal (hero): faint grid scrolls in (.in from
+   DotField's IntersectionObserver); the accent layer (::after) is
+   masked to a soft circle at --mx/--my, which DotField updates on
+   pointermove (fine pointer, no-preference only). @property lets
+   the mask centre transition, giving a slight trailing ease where
+   supported; elsewhere it simply tracks. */
+@property --mx{syntax:'<length>';inherits:true;initial-value:-400px}
+@property --my{syntax:'<length>';inherits:true;initial-value:-400px}
+.dot-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  --mx:-400px;--my:-400px;opacity:0;transition:opacity 1.2s ease;
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--text) 16%,transparent) 1.1px,transparent 1.25px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);
+  mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+.dot-field.in{opacity:1}
+.dot-field::after{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 72%,transparent) 1.4px,transparent 1.55px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(300px circle at var(--mx) var(--my),#000 0%,transparent 72%);
+  mask-image:radial-gradient(300px circle at var(--mx) var(--my),#000 0%,transparent 72%)}
+@media(prefers-reduced-motion:no-preference){
+  .dot-field{transition:opacity 1.2s ease,--mx .22s ease-out,--my .22s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+  .dot-field{opacity:1;transition:none}
+  .dot-field::after{display:none}
+}
+@media(pointer:coarse){
+  .dot-field::after{display:none}
+}

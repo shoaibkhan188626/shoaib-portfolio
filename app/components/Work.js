@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { BASE, PROJECTS } from '../data/portfolio';
-import { Tilt } from './ui';
+import { Tilt, MorphArrow } from './ui';
 import WallSyncPhone from './WallSyncPhone';
 
 const CaseStudy = dynamic(() => import('./overlays').then(m => m.CaseStudy), { ssr: false });
@@ -28,10 +28,10 @@ export default function Work() {
         <p className="desc">{p.desc}</p>
         <div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
         {p.stats && <p className="play-stats">{p.stats}</p>}
-        <button className="link-btn" onClick={() => setModal(p)}>Read the case study →</button>
-        {p.link && <a className="link-btn plain" href={p.link} target="_blank" rel="noreferrer">View on GitHub ↗</a>}
-        {p.play && <a className="link-btn plain" href={p.play} target="_blank" rel="noreferrer">View on Google Play ↗</a>}
-        {p.site && <a className="link-btn plain" href={p.site} target="_blank" rel="noreferrer">Visit live product ↗</a>}
+        <button className="link-btn" onClick={() => setModal(p)}>Read the case study <MorphArrow dir="e" /></button>
+        {p.link && <a className="link-btn plain" href={p.link} target="_blank" rel="noreferrer">View on GitHub <MorphArrow /></a>}
+        {p.play && <a className="link-btn plain" href={p.play} target="_blank" rel="noreferrer">View on Google Play <MorphArrow /></a>}
+        {p.site && <a className="link-btn plain" href={p.site} target="_blank" rel="noreferrer">Visit live product <MorphArrow /></a>}
       </div>
       <Tilt className={'visual reveal ' + p.cls}>
         <div className="art">{p.phone ? <WallSyncPhone /> : p.shots

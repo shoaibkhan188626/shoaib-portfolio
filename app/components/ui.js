@@ -397,6 +397,68 @@ function CheckDraw() {
   </svg>;
 }
 
+/* Morphing arrow icon (CSS in globals.css): the arrow exits and a
+   twin enters on parent hover/focus. dir rotates the NE base arrow:
+   'ne' external, 'e' forward, 's' down, 'n' up. Decorative only. */
+export function MorphArrow({ dir = 'ne', className = '' }) {
+  const arrow = <path d="M5 19L19 5M9.5 5H19v9.5" />;
+  return <span className={'morph-arrow morph-' + dir + (className ? ' ' + className : '')} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round">
+      <g className="ma-a">{arrow}</g>
+      <g className="ma-b">{arrow}</g>
+    </svg>
+  </span>;
+}
+
+/* Dot-field reveal (hero only): a faint dot grid fades in when the
+   hero scrolls into view; a brighter accent grid is masked to a
+   soft circle that follows the pointer. Pointer tracking is
+   rAF-throttled, fine-pointer + no-preference only, and only sets
+   two CSS variables — the mask does the rest. Reduced-motion and
+   touch get the static faint grid, no tracking. */
+export function DotField() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) el.classList.add('in');
+    let io;
+    if (!reduced && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { el.classList.add('in'); io.disconnect(); }
+      }, { threshold: .15 });
+      io.observe(el);
+    }
+    const hero = el.parentElement;
+    if (reduced || !hero || !matchMedia('(pointer: fine)').matches) {
+      return () => io && io.disconnect();
+    }
+    let raf = 0, x = -400, y = -400;
+    const apply = () => {
+      raf = 0;
+      el.style.setProperty('--mx', x + 'px');
+      el.style.setProperty('--my', y + 'px');
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    const onMove = e => {
+      const r = hero.getBoundingClientRect();
+      x = e.clientX - r.left; y = e.clientY - r.top; queue();
+    };
+    const onLeave = () => { x = -400; y = -400; queue(); };
+    hero.addEventListener('pointermove', onMove, { passive: true });
+    hero.addEventListener('pointerleave', onLeave);
+    return () => {
+      io && io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+  return <div ref={ref} className="dot-field" aria-hidden="true" />;
+}
+
 export function CopyEmail() {
   const [copied, setCopied] = useState(false);
   return <button className="link-btn plain" style={{ marginLeft: 0 }} aria-live="polite"

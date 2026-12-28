@@ -5,6 +5,7 @@
    app/data/portfolio.js if the API is unreachable or rate-limited. */
 import { memo, useEffect, useRef, useState } from 'react';
 import { GH, REPOS } from '../data/portfolio';
+import { MorphArrow } from './ui';
 
 const SHOWN = 3;
 
@@ -56,7 +57,7 @@ export default memo(function GitHubCards() {
       {live && <span className="gh-live"><span className="live-dot" />Live from GitHub</span>}
     </div>
     {repos.map(r => <a className="gh-repo" key={r.name} href={r.url || GH + '/' + r.name} target="_blank" rel="noreferrer">
-      <b>{r.name} <span aria-hidden="true">↗</span></b>
+      <b>{r.name} <MorphArrow /></b>
       <p>{r.desc}</p>
       <span className="gh-meta">{[r.lang, 'Updated ' + r.when].filter(Boolean).join(' · ')}</span>
     </a>)}

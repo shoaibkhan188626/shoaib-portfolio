@@ -10,7 +10,7 @@ import Work from './components/Work';
 import Gallery from './components/Gallery';
 import GitHubCards from './components/GitHubLive';
 import Ascii from './components/Ascii';
-import { Clock, Magnetic, MagneticType, ContactForm, CopyEmail } from './components/ui';
+import { Clock, Magnetic, MagneticType, ContactForm, CopyEmail, MorphArrow, DotField } from './components/ui';
 
 const RESUME = BASE + '/Shoaib-Ullah-Khan-Resume.pdf';
 
@@ -51,6 +51,7 @@ export default function Page() {
     <header className="hero" id="top">
       <div className="hero-glow" />
       <Ascii variant="rings" cols={170} rows={52} className="ascii-hero" />
+      <DotField />
       <div className="wrap" style={{ width: '100%' }}>
         <div className="hero-grid">
           <div>
@@ -68,7 +69,7 @@ export default function Page() {
               {HERO_STATS.map(([v, l]) => <div key={l}><dt>{v}</dt><dd>{l}</dd></div>)}
             </dl>
             <div className="cta-row">
-              <Magnetic className="btn primary" href="#work">Explore my work ↓</Magnetic>
+              <Magnetic className="btn primary" href="#work">Explore my work <MorphArrow dir="s" /></Magnetic>
               <a className="text-link" href={RESUME} download>Download résumé (PDF)</a>
             </div>
           </div>
@@ -128,9 +129,9 @@ export default function Page() {
       <div className="proof-head">
         <h2 className="title compact reveal">Proof, not praise.</h2>
         <div className="proof-links reveal">
-          <a href={GH} target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href={LI} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href={RESUME} download>Résumé ↓</a>
+          <a href={GH} target="_blank" rel="noreferrer">GitHub <MorphArrow /></a>
+          <a href={LI} target="_blank" rel="noreferrer">LinkedIn <MorphArrow /></a>
+          <a href={RESUME} download>Résumé <MorphArrow dir="s" /></a>
         </div>
       </div>
       <p className="lede reveal">No testimonials I can&apos;t point you to — the code, the profile and the résumé are one click away. References on request.</p>
@@ -148,7 +149,7 @@ export default function Page() {
             <div className="s-main"><h3>{name}</h3><p>{context}</p></div>
             <ul className="s-list">{skills.map(([skill, note]) =>
               <li key={skill}>{skill}{note && <em>{note}</em>}</li>)}</ul>
-            <span className="s-arrow" aria-hidden="true">↗</span>
+            <MorphArrow className="s-arrow" />
           </article>)}
       </div>
       <p className="skill-note reveal">Depth where it counts — <b>React deepest</b>, Node.js close behind, everything else proven in production. No percentage bars; the work above is the evidence.</p>
@@ -183,7 +184,7 @@ export default function Page() {
       <span style={{ display: 'flex', gap: 24 }}>
         <a href={GH} target="_blank" rel="noreferrer">GitHub</a>
         <a href={LI} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">Back to top <MorphArrow dir="n" /></a>
       </span>
     </div></footer>
   </>;

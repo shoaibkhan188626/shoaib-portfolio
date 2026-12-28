@@ -5,6 +5,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { BASE, PHOTOS } from '../data/portfolio';
+import { MorphArrow } from './ui';
 
 const Lightbox = dynamic(() => import('./overlays').then(m => m.Lightbox), { ssr: false });
 
@@ -106,7 +107,7 @@ export default function Gallery() {
     </div>
     {hasMore && <div className="gallery-more">
       <button className="link-btn" onClick={() => setVisible(shownPhotos.length)}>
-        View all {shownPhotos.length} frames ↓
+        View all {shownPhotos.length} frames <MorphArrow dir="s" />
       </button>
     </div>}
     {photo !== null && shownPhotos[photo] &&
