@@ -873,7 +873,7 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
    supported; elsewhere it simply tracks. */
 @property --mx{syntax:'<length>';inherits:true;initial-value:-400px}
 @property --my{syntax:'<length>';inherits:true;initial-value:-400px}
-.dot-field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+.dot-field{display:none;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   --mx:-400px;--my:-400px;opacity:0;transition:opacity 1.2s ease;
   background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent) 2.2px,transparent 2.6px);
   background-size:22px 22px;
@@ -902,16 +902,16 @@ h2.title.compact{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
 .gallery .frame::before,.portrait::after,.ws-tile::after,.shots::after,.lightbox-media::after{
   content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
   background-image:radial-gradient(circle,var(--accent) 2.6px,transparent 3.2px);
-  background-size:22px 22px;opacity:.28;mix-blend-mode:screen;
+  background-size:22px 22px;opacity:0;mix-blend-mode:screen;
   -webkit-mask-image:radial-gradient(420px circle at 50% 45%,#000,transparent 72%);
   mask-image:radial-gradient(420px circle at 50% 45%,#000,transparent 72%);
   transition:opacity .35s ease}
 .ws-tile{position:relative}.shots{position:relative;overflow:hidden;border-radius:inherit}
-.gallery .frame:is(:hover,:focus-visible)::before,.portrait:hover::after,.ws-tile:hover::after,.shots:hover::after{opacity:.95;animation:dotSweep 1.2s linear infinite}
+.gallery .frame:is(:hover,:focus-visible)::before,.portrait:hover::after,.ws-tile:hover::after,.shots:hover::after{opacity:0;animation:none}
 .lightbox-media.is-loading::after{opacity:1;z-index:2;animation:dotSweep .7s linear infinite,dotPulse 1s ease-in-out infinite;
   background-image:radial-gradient(circle,var(--accent) 4px,transparent 4.8px);background-size:24px 24px;
   -webkit-mask-image:none;mask-image:none}
-.lightbox-media.is-loaded::after{opacity:.22}
+.lightbox-media.is-loaded::after{opacity:0}
 .lightbox-loader{width:96px;height:96px;margin:-48px 0 0 -48px;border:none;border-radius:24px;background:radial-gradient(circle,var(--accent) 4px,transparent 4.8px);background-size:24px 24px;animation:dotSweep .7s linear infinite,dotPulse .9s ease-in-out infinite;box-shadow:none}
 @media(prefers-reduced-motion:reduce){
   .gallery .frame::before,.portrait::after,.ws-tile::after,.shots::after,.lightbox-media::after,.lightbox-loader{animation:none!important}
